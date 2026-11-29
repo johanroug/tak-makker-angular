@@ -65,6 +65,7 @@ test('Live checkout uses exactly one manual tax rate and no Stripe Tax lookup', 
       assert.equal(path, '/v1/checkout/sessions');
       assert.equal(options.method, 'POST');
       assert.equal(options.body.get('mode'), 'subscription');
+      assert.equal(options.body.get('adaptive_pricing[enabled]'), 'false');
       assert.equal(options.body.get('automatic_tax[enabled]'), 'false');
       assert.deepEqual([...options.body].filter(([key]) => key.includes('tax_rates')),
         [['subscription_data[default_tax_rates][0]', 'txr_fixture']]);

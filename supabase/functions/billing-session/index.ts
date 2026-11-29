@@ -99,7 +99,8 @@ Deno.serve(async (request) => {
     if (lease.sessionId) {
       const session = await stripe(`checkout/sessions/${encodeURIComponent(lease.sessionId)}`);
       if (session.customer !== customerId) throw new BillingError('Ugyldig betalingssession.', 503);
-      if (session.status === 'open' && session.expires_at * 1000 > Date.now()) {
+      if (session.status === 'open' && session.expires_at * 1000 > Date.now() &&
+          session.currency === 'dkk' && session.adaptive_pricing?.enabled === false) {
         await save();
         return Response.json({ url: session.url }, { headers });
       }
@@ -116,6 +117,7 @@ Deno.serve(async (request) => {
     // Let Stripe set its default expiry. A moving timestamp breaks safe retries.
     const params = {
       mode: 'subscription', customer: customerId!,
+      'adaptive_pricing[enabled]': 'false',
       'automatic_tax[enabled]': 'false',
       'line_items[0][price]': priceId, 'line_items[0][quantity]': '1',
       'subscription_data[metadata][company_id]': companyId!,

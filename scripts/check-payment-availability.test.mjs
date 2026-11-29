@@ -18,3 +18,14 @@ test('live sessions need the explicit live switch and a live key', () => {
   assert.equal(paymentsEnabled(origin, 'sk_live_dummy', true), true);
   assert.equal(paymentsEnabled(origin, '', true), false);
 });
+
+test('restricted keys follow the same environment rules as standard secret keys', () => {
+  const publicOrigin = 'https://xn--hovedetpsmmet-wfb00a.dk';
+  const localhost = 'http://127.0.0.1:4201';
+  assert.equal(paymentsEnabled(publicOrigin, 'rk_test_dummy', true), false);
+  assert.equal(paymentsEnabled(localhost, 'rk_test_dummy', false), true);
+  assert.equal(paymentsEnabled(publicOrigin, 'rk_live_dummy', false), false);
+  assert.equal(paymentsEnabled(publicOrigin, 'rk_live_dummy', true), true);
+  assert.equal(paymentsEnabled(localhost, 'rk_live_dummy', true), false);
+  assert.equal(paymentsEnabled(publicOrigin, 'pk_live_dummy', true), false);
+});

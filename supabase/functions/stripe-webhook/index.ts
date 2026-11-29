@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js';
-import { stripe, stripeKey, subscriptionState, verifyStripeSignature } from '../_shared/billing/stripe.ts';
+import { stripe, stripeKey, stripeKeyMode, subscriptionState, verifyStripeSignature } from '../_shared/billing/stripe.ts';
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return new Response(null, { status: 405 });
@@ -12,7 +12,8 @@ Deno.serve(async (request) => {
   let lease: any;
   try {
     const event = JSON.parse(body);
-    if (event.livemode !== stripeKey().startsWith('sk_live_')) return new Response('Wrong Stripe environment', { status: 400 });
+    const livemode = stripeKeyMode(stripeKey()) === 'live';
+    if (event.livemode !== livemode) return new Response('Wrong Stripe environment', { status: 400 });
     const handled = ['checkout.session.completed','invoice.paid','invoice.payment_failed',
       'customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'];
     if (!handled.includes(event.type)) return Response.json({ received: true });
@@ -20,14 +21,18 @@ Deno.serve(async (request) => {
     const subscriptionId = event.type.startsWith('customer.subscription.') ? object.id :
       object.subscription ?? object.parent?.subscription_details?.subscription;
     if (typeof subscriptionId !== 'string' || typeof object.customer !== 'string') return Response.json({ received: true });
-    const { data, error } = await admin.rpc('claim_stripe_billing_sync', { p_customer_id: object.customer });
+    const { data, error } = await admin.rpc('claim_stripe_billing_sync', {
+      p_customer_id: object.customer, p_livemode: livemode,
+    });
     if (error || !data) throw new Error('Sync busy');
     if (data.unknown) return Response.json({ received: true });
     lease = data;
     // Serialize per company, then retrieve current state: webhook arrival order
     // must not replay an old invoice or overwrite a newer cancellation.
     const subscription = await stripe(`subscriptions/${encodeURIComponent(subscriptionId)}?expand[]=latest_invoice`);
-    if (subscription.customer !== object.customer || typeof subscription.created !== 'number') throw new Error('Customer mismatch');
+    if (subscription.livemode !== livemode || subscription.customer !== object.customer ||
+        typeof subscription.created !== 'number') throw new Error('Subscription mismatch');
+    if (typeof subscription.latest_invoice === 'string') throw new Error('Latest invoice was not expanded');
     const state = subscriptionState(subscription, Deno.env.get('STRIPE_PRICE_ID') ?? '');
     const { error: syncError } = await admin.rpc('apply_stripe_billing_sync', {
       p_company_id: lease.companyId, p_token: lease.token, p_event_id: event.id,

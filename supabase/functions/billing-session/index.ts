@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js';
-import { appOrigin, BillingError, checkoutIdempotencyKey, paymentsEnabled, stripe, stripeKey, validatePlan } from '../_shared/billing/stripe.ts';
+import { appOrigin, BillingError, checkoutIdempotencyKey, paymentsEnabled, stripe, stripeKeyMode, validatePlan, validateTaxRate } from '../_shared/billing/stripe.ts';
 
 Deno.serve(async (request) => {
   let origin: string;
@@ -8,13 +8,15 @@ Deno.serve(async (request) => {
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
   if (request.method === 'OPTIONS') return new Response(null, { headers });
-  const paymentEnabled = paymentsEnabled(origin, Deno.env.get('STRIPE_SECRET_KEY') ?? '',
+  const key = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
+  const livemode = stripeKeyMode(key) === 'live';
+  const paymentEnabled = paymentsEnabled(origin, key,
     Deno.env.get('STRIPE_ALLOW_LIVE') === 'true');
   // Public status exposes configuration readiness, never secrets or customer data.
   if (request.method === 'GET') return Response.json({
     checkoutReady: paymentEnabled && !!Deno.env.get('STRIPE_PRICE_ID') &&
       !!Deno.env.get('STRIPE_WEBHOOK_SECRET') && !!Deno.env.get('STRIPE_TAX_RATE_ID'),
-    testMode: !(Deno.env.get('STRIPE_SECRET_KEY') ?? '').startsWith('sk_live_'),
+    testMode: !livemode,
   }, { headers });
   if (request.method !== 'POST') return new Response(null, { status: 405, headers });
   if (!paymentEnabled) return Response.json({ error: 'Abonnementer åbner snart. Du kan fortsat bruge dine gratis forespørgsler.' },
@@ -34,17 +36,10 @@ Deno.serve(async (request) => {
     if (release) token = undefined;
   };
   const portal = async () => {
-    const configs = await stripe('billing_portal/configurations?active=true&limit=100');
-    let config = configs.data.find((entry: any) => entry.metadata?.app === 'hovedet-paa-soemmet-v1');
-    if (!config) config = await stripe('billing_portal/configurations', {
-      'metadata[app]': 'hovedet-paa-soemmet-v1',
-      'features[payment_method_update][enabled]': 'true',
-      'features[invoice_history][enabled]': 'true',
-      'features[subscription_cancel][enabled]': 'true',
-      'features[subscription_cancel][mode]': 'at_period_end',
-    }, 'hovedet-paa-soemmet-portal-v1');
+    const configuration = Deno.env.get('STRIPE_PORTAL_CONFIGURATION_ID');
     const session = await stripe('billing_portal/sessions', {
-      customer: customerId!, configuration: config.id, return_url: `${origin}/company-profile#subscription`,
+      customer: customerId!, return_url: `${origin}/company-profile#subscription`,
+      ...(configuration ? { configuration } : {}),
     });
     await save();
     return Response.json({ url: session.url }, { headers });
@@ -62,13 +57,13 @@ Deno.serve(async (request) => {
     const { data: usage, error: accessError } = await user.rpc('get_company_billing',
       body.companyId ? { p_company_id: body.companyId } : {});
     if (accessError || !usage?.companyId) throw new BillingError('Ingen adgang til virksomhedens abonnement.', 403);
-    stripeKey();
     companyId = usage.companyId;
     const { data: lease, error: leaseError } = await admin.rpc('claim_company_checkout', {
-      p_company_id: companyId, p_user_id: identity.user.id,
+      p_company_id: companyId, p_user_id: identity.user.id, p_livemode: livemode,
     });
     if (leaseError) throw new BillingError('Kunne ikke gøre betalingen klar.', 503);
     if (!lease) throw new BillingError('En betaling er ved at blive gjort klar. Prøv igen om lidt.', 409);
+    if (lease.wrongEnvironment) throw new BillingError('Virksomhedens betalingsopsætning tilhører et andet Stripe-miljø.', 409);
     token = lease.token;
     let attempt = lease.attempt;
     customerId = lease.customerId;
@@ -82,14 +77,9 @@ Deno.serve(async (request) => {
     if (!priceId || !taxRateId || !Deno.env.get('STRIPE_WEBHOOK_SECRET'))
       throw new BillingError('Abonnementer er snart klar. Betalingsopsætningen mangler at blive afsluttet.', 503);
     const price = await stripe(`prices/${encodeURIComponent(priceId)}`);
-    validatePlan(price);
-    if (price.tax_behavior !== 'exclusive') {
-      const settings = await stripe('tax/settings');
-      if (settings.defaults?.tax_behavior !== 'exclusive') throw new BillingError('Prisen skal være ekskl. moms.', 503);
-    }
+    validatePlan(price, livemode);
     const tax = await stripe(`tax_rates/${encodeURIComponent(taxRateId)}`);
-    if (!tax.active || tax.inclusive || tax.percentage !== 25 || tax.country !== 'DK')
-      throw new BillingError('Dansk moms er ikke korrekt konfigureret.', 503);
+    validateTaxRate(tax, livemode);
     if (!customerId) {
       const { data: company, error } = await user.from('companies').select('name,cvr,email,address').eq('id', companyId).single();
       if (error || !company?.name?.trim() || !/^\d{8}$/.test(company.cvr ?? ''))
@@ -126,6 +116,7 @@ Deno.serve(async (request) => {
     // Let Stripe set its default expiry. A moving timestamp breaks safe retries.
     const params = {
       mode: 'subscription', customer: customerId!,
+      'automatic_tax[enabled]': 'false',
       'line_items[0][price]': priceId, 'line_items[0][quantity]': '1',
       'subscription_data[metadata][company_id]': companyId!,
       'subscription_data[default_tax_rates][0]': taxRateId,

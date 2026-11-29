@@ -133,7 +133,13 @@ export class BillingService implements OnDestroy {
   }
 
   async load(companyId?: string, force = false): Promise<void> {
-    await supabase.auth.getSession();
+    const version = this.version;
+    try {
+      await supabase.auth.getSession();
+    } catch {
+      if (version === this.version) this.error.set('Kunne ikke hente abonnement og forbrug. Prøv igen.');
+      return;
+    }
     const usage = this.usage();
     if (!force && usage && (!companyId || usage.companyId === companyId) && Date.now() < this.validUntil) return;
     const key = companyId ?? usage?.companyId;

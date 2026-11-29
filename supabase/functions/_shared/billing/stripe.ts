@@ -2,11 +2,18 @@ export const STRIPE_VERSION = '2026-10-28.endive';
 export const PLAN_AMOUNT = 29900;
 export const PAID_LIMIT = 200;
 
+export function stripeKeyMode(key: string): 'test' | 'live' | null {
+  if (/^(sk|rk)_test_/.test(key)) return 'test';
+  if (/^(sk|rk)_live_/.test(key)) return 'live';
+  return null;
+}
+
 export function paymentsEnabled(origin: string, secretKey: string, allowLive: boolean): boolean {
-  if (secretKey.startsWith('sk_test_'))
+  const mode = stripeKeyMode(secretKey);
+  if (mode === 'test')
     return ['http://localhost:4200', 'http://127.0.0.1:4200',
       'http://localhost:4201', 'http://127.0.0.1:4201'].includes(origin);
-  return allowLive && secretKey.startsWith('sk_live_');
+  return allowLive && mode === 'live' && origin.startsWith('https://');
 }
 
 export async function checkoutIdempotencyKey(companyId: string, attempt: string, params: Record<string, string>): Promise<string> {
@@ -23,8 +30,7 @@ export class BillingError extends Error {
 
 export function stripeKey(): string {
   const key = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
-  if (!key.startsWith('sk_test_') && !(Deno.env.get('STRIPE_ALLOW_LIVE') === 'true' && key.startsWith('sk_live_')))
-    throw new BillingError('Stripe er ikke klar til betaling endnu.', 503);
+  if (!stripeKeyMode(key)) throw new BillingError('Stripe er ikke klar til betaling endnu.', 503);
   return key;
 }
 
@@ -45,7 +51,7 @@ export async function stripe(path: string, params?: Record<string, string>, idem
     // Never expose the provider body, which can echo submitted customer data.
     const resource = path.split(/[/?]/)[0];
     const labels: Record<string, string> = {
-      prices: 'abonnementsprisen', tax_rates: 'momssatsen', tax: 'momsindstillingerne',
+      prices: 'abonnementsprisen', tax_rates: 'momssatsen',
       customers: 'kunden', subscriptions: 'abonnementet', checkout: 'betalingssiden',
       billing_portal: 'kundeportalen',
     };
@@ -70,13 +76,21 @@ export async function stripe(path: string, params?: Record<string, string>, idem
   return response.json();
 }
 
-export function validatePlan(price: any): void {
+export function validatePlan(price: any, livemode: boolean): void {
   if (!price?.active || price.currency !== 'dkk' || price.unit_amount !== PLAN_AMOUNT ||
       price.recurring?.interval !== 'month' || price.recurring?.interval_count !== 1 ||
-      price.recurring?.usage_type !== 'licensed' || price.billing_scheme !== 'per_unit' ||
-      price.tax_behavior === 'inclusive')
+      price.recurring?.usage_type !== 'licensed' || price.billing_scheme !== 'per_unit')
     throw new BillingError('Abonnementsprisen er ikke korrekt konfigureret.', 503);
-  if (price.livemode !== stripeKey().startsWith('sk_live_')) throw new BillingError('Stripe-miljøerne stemmer ikke overens.', 503);
+  // Legacy Sandbox prices can use the explicit manual exclusive rate.
+  if (price.tax_behavior !== 'exclusive' && (livemode || price.tax_behavior !== 'unspecified'))
+    throw new BillingError('Stripe-prisen skal eksplicit være sat til ekskl. moms.', 503);
+  if (price.livemode !== livemode) throw new BillingError('Stripe-miljøerne stemmer ikke overens.', 503);
+}
+
+export function validateTaxRate(tax: any, livemode: boolean): void {
+  if (tax?.active !== true || tax.inclusive !== false || tax.percentage !== 25 || tax.country !== 'DK')
+    throw new BillingError('Dansk moms er ikke korrekt konfigureret.', 503);
+  if (tax.livemode !== livemode) throw new BillingError('Stripe-miljøerne stemmer ikke overens.', 503);
 }
 
 export function subscriptionState(subscription: any, priceId: string) {

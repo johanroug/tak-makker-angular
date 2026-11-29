@@ -9,31 +9,37 @@ begin
   insert into public.company_members(company_id,user_id) values(v_company,v_user);
   perform set_config('request.jwt.claim.sub',v_user::text,true);
   select id into v_project from public.create_project(v_company);
-  v_lease:=public.claim_company_checkout(v_company,v_user);
-  if public.claim_company_checkout(v_company,v_user) is not null then raise exception 'Concurrent checkout allowed'; end if;
+  v_lease:=public.claim_company_checkout(v_company,v_user,false);
+  if public.claim_company_checkout(v_company,v_user,false) is not null then raise exception 'Concurrent checkout allowed'; end if;
   if not public.save_company_checkout(v_company,(v_lease->>'token')::uuid,v_customer) then raise exception 'Customer save failed'; end if;
   if public.save_company_checkout(v_company,(v_lease->>'token')::uuid,'cus_wrong') then raise exception 'Expired checkout lease accepted'; end if;
-  if has_function_privilege('authenticated','public.claim_company_checkout(uuid,uuid)','execute') or
-     has_function_privilege('authenticated','public.claim_stripe_billing_sync(text)','execute') or
+  if public.claim_company_checkout(v_company,v_user,true) <> '{"wrongEnvironment":true}'::jsonb then
+    raise exception 'Sandbox Stripe references were accepted in Live';
+  end if;
+  if public.claim_stripe_billing_sync(v_customer,true) <> '{"unknown":true}'::jsonb then
+    raise exception 'Live webhook claimed a Sandbox customer';
+  end if;
+  if has_function_privilege('authenticated','public.claim_company_checkout(uuid,uuid,boolean)','execute') or
+     has_function_privilege('authenticated','public.claim_stripe_billing_sync(text,boolean)','execute') or
      has_table_privilege('authenticated','public.stripe_billing_events','INSERT') then raise exception 'Stripe functions exposed'; end if;
 
-  v_lease:=public.claim_stripe_billing_sync(v_customer);
-  if public.claim_stripe_billing_sync(v_customer) is not null then raise exception 'Concurrent sync allowed'; end if;
+  v_lease:=public.claim_stripe_billing_sync(v_customer,false);
+  if public.claim_stripe_billing_sync(v_customer,false) is not null then raise exception 'Concurrent sync allowed'; end if;
   perform public.apply_stripe_billing_sync(v_company,(v_lease->>'token')::uuid,'evt_'||v_company||'_1',100,
     'sub_'||v_company,1,'active',v_start,v_end,false);
   insert into public.company_ai_requests(company_id,user_id,status,charge_trial,billing_period_start)
-    select v_company,v_user,'succeeded',false,v_start from generate_series(1,499);
+    select v_company,v_user,'succeeded',false,v_start from generate_series(1,199);
   v_res:=public.reserve_company_ai_request(v_project,v_user);
-  if not (v_res->>'allowed')::boolean then raise exception '500th paid request rejected'; end if;
-  if (public.reserve_company_ai_request(v_project,v_user)->>'allowed')::boolean then raise exception '501st reservation allowed'; end if;
+  if not (v_res->>'allowed')::boolean then raise exception '200th paid request rejected'; end if;
+  if (public.reserve_company_ai_request(v_project,v_user)->>'allowed')::boolean then raise exception '201st reservation allowed'; end if;
   v_usage:=public.finish_company_ai_request((v_res->>'requestId')::uuid,true);
-  if (v_usage->>'paidUsed')::int<>500 or (v_usage->>'trialUsed')::int<>0 then raise exception 'Paid usage incorrect'; end if;
+  if (v_usage->>'paidUsed')::int<>200 or (v_usage->>'trialUsed')::int<>0 then raise exception 'Paid usage incorrect'; end if;
 
-  -- Replaying an event must not reset the billing period and grant 500 more calls.
+  -- Replaying an event must preserve paid usage in the current period.
   v_lease:=public.claim_stripe_billing_sync(v_customer);
   perform public.apply_stripe_billing_sync(v_company,(v_lease->>'token')::uuid,'evt_'||v_company||'_1',100,
     'sub_'||v_company,1,'active',now()-interval '1 hour',v_end,true);
-  if (public.company_billing_snapshot(v_company)->>'paidUsed')::int<>500 then raise exception 'Duplicate event reset quota'; end if;
+  if (public.company_billing_snapshot(v_company)->>'paidUsed')::int<>200 then raise exception 'Duplicate event reset quota'; end if;
 
   -- A newly paid period gets its own quota; old requests stay attached to the old period.
   v_lease:=public.claim_stripe_billing_sync(v_customer);
@@ -64,12 +70,12 @@ begin
     'sub_'||v_company,1,'active',v_start,v_end,false);
   v_usage:=public.company_billing_snapshot(v_company);
   if v_usage->>'status'<>'active' or not (v_usage->>'canGenerate')::boolean or
-     (v_usage->>'paidUsed')::int<>1 or (v_usage->>'paidRemaining')::int<>499 or
+     (v_usage->>'paidUsed')::int<>1 or (v_usage->>'paidRemaining')::int<>199 or
      (v_usage->>'trialUsed')::int<>0 then raise exception 'Payment recovery lost access or reset usage'; end if;
   v_res:=public.reserve_company_ai_request(v_project,v_user);
   if not (v_res->>'allowed')::boolean then raise exception 'Recovered subscription cannot reserve a call'; end if;
   v_usage:=public.finish_company_ai_request((v_res->>'requestId')::uuid,true);
-  if (v_usage->>'paidUsed')::int<>2 or (v_usage->>'paidRemaining')::int<>498 then
+  if (v_usage->>'paidUsed')::int<>2 or (v_usage->>'paidRemaining')::int<>198 then
     raise exception 'Recovered paid request counted incorrectly';
   end if;
 
@@ -81,6 +87,12 @@ begin
   v_usage:=public.company_billing_snapshot(v_company);
   if v_usage->>'subscriptionState'<>'active' or v_usage->>'status'='active' then
     raise exception 'Future simulation period bypassed server clock';
+  end if;
+  v_lease:=public.claim_stripe_billing_sync(v_customer,false);
+  perform public.apply_stripe_billing_sync(v_company,(v_lease->>'token')::uuid,'evt_'||v_company||'_expired',240,
+    'sub_'||v_company,1,'active',now()-interval '30 days',now(),true);
+  if public.company_billing_snapshot(v_company)->>'status'='active' then
+    raise exception 'Expired billing period retained paid access';
   end if;
   update public.company_billing set ai_access_override='internal' where company_id=v_company;
   v_lease:=public.claim_stripe_billing_sync(v_customer);

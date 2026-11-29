@@ -10,6 +10,7 @@ import { BillingService } from '../../../core/billing/billing.service';
 export class SpeechInput implements OnDestroy {
   readonly billing = inject(BillingService);
   readonly disabled = input(false);
+  readonly inlineChat = input(false);
   readonly showCamera = input(false);
   readonly minimalControls = input(false);
   readonly cameraDisabled = input(false);

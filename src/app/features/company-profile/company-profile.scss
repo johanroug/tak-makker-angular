@@ -74,9 +74,6 @@
   min-width: 0;
   align-items: start;
 }
-.profile-fields {
-  padding-bottom: calc(var(--profile-footer-height, 96px) + 24px);
-}
 .profile-card :is(input, textarea, select, button, summary) {
   scroll-margin-block: 24px calc(var(--profile-footer-height, 96px) + 36px);
 }
@@ -429,6 +426,9 @@
   .profile-form {
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 24px;
+  }
+  .profile-fields {
+    padding-bottom: calc(var(--profile-footer-height, 96px) + 24px);
   }
   .profile-summary {
     position: sticky;

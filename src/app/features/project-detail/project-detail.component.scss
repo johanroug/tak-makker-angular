@@ -113,6 +113,7 @@
 @media (max-width: 900px) {
   .project-shell { padding: 12px 14px calc(88px + env(safe-area-inset-bottom, 0px)); }
   .project-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .project-layout[data-mobile-section='chat'] { row-gap: 0; }
   .project-main { grid-row: 1; }
   .workspace-heading { flex-wrap: nowrap; align-items: center; margin-bottom: 12px; }
   .workspace-heading > div:first-child { min-width: 0; }
@@ -133,7 +134,6 @@
     white-space: nowrap;
     app-workspace-icon { width: 16px; height: 16px; }
   }
-  .project-layout[data-mobile-section='tasks'] .mobile-heading { font-size: clamp(19px, 5.7vw, 28px); }
   .mobile-workspace-nav {
     position: fixed;
     z-index: 20;

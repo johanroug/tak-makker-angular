@@ -1,4 +1,4 @@
-<div class="speech-composer" [class.minimal-controls]="minimalControls()" [class.is-recording]="state() === 'recording'" [class.is-busy]="state() !== 'idle'" [attr.aria-busy]="state() === 'transcribing'">
+<div class="speech-composer" [class.inline-chat]="inlineChat()" [class.minimal-controls]="minimalControls()" [class.is-recording]="state() === 'recording'" [class.is-busy]="state() !== 'idle'" [attr.aria-busy]="state() === 'transcribing'">
   <ng-content />
   <div class="speech-toolbar">
     @if (state() === 'recording' || state() === 'transcribing') {
@@ -19,10 +19,14 @@
     </span>
     <div class="speech-controls">
       @if (showCamera()) {
-        <button type="button" [disabled]="cameraDisabled() || state() !== 'idle'" (click)="imagesRequested.emit()"
+        <button class="image-control" type="button" [disabled]="cameraDisabled() || state() !== 'idle'" (click)="imagesRequested.emit()"
           [attr.aria-label]="cameraSubscriber() ? 'Tilføj projektbilleder' : 'Billeder kræver abonnement'"
           [title]="cameraSubscriber() ? 'Tilføj billeder. Højst 3 lokale billeder ad gangen.' : 'Kræver abonnement'">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4v14H4z"/><circle cx="12" cy="12" r="4"/></svg>
+          @if (inlineChat()) {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6a2 2 0 0 1 3 3l-7 7a4 4 0 0 1-6-6l8-8a5 5 0 0 1 7 7l-7 7"/></svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4v14H4z"/><circle cx="12" cy="12" r="4"/></svg>
+          }
         </button>
       }
       @if (state() !== 'idle') {

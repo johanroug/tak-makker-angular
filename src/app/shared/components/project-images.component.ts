@@ -67,7 +67,7 @@ import { ProjectImageSlide, ProjectImageViewerComponent } from './project-image-
     .image-remove { position: absolute; top: -4px; right: -4px; display: grid; place-items: center; box-sizing: border-box; width: 25px; height: 25px; padding: 0; border: 1px solid #d9ded5; border-radius: 50%; background: #fff; color: #12372a; cursor: pointer; }
     .image-remove svg { display: block; width: 16px; height: 16px; }
     .image-open { position: static; display: block; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: transparent; cursor: pointer; }
-    .composer-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 296px; gap: 10px; padding: 0; margin: 8px 0 14px; }
+    .composer-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--project-image-grid-width, 296px); gap: 10px; padding: 0; margin: 8px 0 14px; }
     .composer-images:empty { display: none; }
     .composer-images figure { margin: 0; }
     .composer-images .image-remove { top: 5px; right: 5px; width: 26px; height: 26px; font-size: 18px; }

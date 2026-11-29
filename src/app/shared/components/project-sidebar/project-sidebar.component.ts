@@ -10,19 +10,20 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { ProjectService } from '../../../core/projects/project.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { AiService } from '../../../core/ai/ai.service';
 import { BillingService, TrialError } from '../../../core/billing/billing.service';
 import { BillingPanelComponent } from '../billing-panel/billing-panel.component';
 import { WorkspaceState } from '../app-shell/workspace-state';
 import { OfferService } from '../../../core/offers/offer.service';
 import { offerStatusLabel } from '../../../core/offers/offer-status';
-import { AiFeedback, AiSuggestionSummary } from '../ai-feedback/ai-feedback.component';
+import { AiSuggestionSummary } from '../ai-feedback/ai-feedback.component';
 
 type ProjectData = Awaited<ReturnType<ProjectService['getProject']>>;
 
 @Component({
   selector: 'app-project-sidebar',
-  imports: [ProjectImagesComponent, ReactiveFormsModule, DecimalPipe, DatePipe, AiFeedback, WorkspaceIcon, BillingPanelComponent, SpeechInput],
+  imports: [ProjectImagesComponent, ReactiveFormsModule, DecimalPipe, DatePipe, WorkspaceIcon, BillingPanelComponent, SpeechInput],
   templateUrl: './project-sidebar.component.html',
   styleUrl: './project-sidebar.component.scss',
 })
@@ -31,6 +32,8 @@ export class ProjectSidebar implements OnDestroy {
   readonly data = input.required<ProjectData>();
 
   private readonly aiService = inject(AiService);
+  private readonly auth = inject(AuthService);
+  readonly userInitials = signal('');
   readonly billing = inject(BillingService);
   private readonly workspace = inject(WorkspaceState);
 
@@ -45,9 +48,6 @@ export class ProjectSidebar implements OnDestroy {
   readonly messageAdded = output<void>();
   readonly sectionRequested = output<'tasks' | 'materials'>();
   readonly chatOpen = signal(false);
-  readonly composerOpen = signal(false);
-  private readonly composerDialog = viewChild<ElementRef<HTMLDialogElement>>('composerDialog');
-  private readonly messageInput = viewChild<ElementRef<HTMLTextAreaElement>>('messageInput');
   private readonly speechInput = viewChild(SpeechInput);
   private composerProject?: string;
 
@@ -55,41 +55,50 @@ export class ProjectSidebar implements OnDestroy {
     const host = this.host.nativeElement;
     const viewport = window.visualViewport;
     const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-    // Mobile keyboards resize/pan the visual viewport without changing the layout viewport.
-    host.style.setProperty('--composer-viewport-height', `${viewport?.height ?? window.innerHeight}px`);
-    host.style.setProperty('--composer-keyboard-bottom', `${Math.max(0, window.innerHeight - bottom)}px`);
     const top = Math.max(20, (host.querySelector('.conversation-rail') ?? host).getBoundingClientRect().top);
     const navigation = window.matchMedia('(max-width: 900px)').matches
       ? document.querySelector('.mobile-workspace-nav')?.getBoundingClientRect().height ?? 0 : 0;
     host.style.setProperty('--conversation-height', `${Math.max(0, bottom - top - navigation - 20)}px`);
   }
 
-  openComposer(): void {
-    const dialog = this.composerDialog()?.nativeElement;
-    if (!dialog || dialog.open) return;
-    const bounds = this.host.nativeElement.querySelector('.conversation-rail')?.getBoundingClientRect();
-    if (bounds) {
-      dialog.style.setProperty('--composer-left', `${bounds.left + 8}px`);
-      dialog.style.setProperty('--composer-width', `${Math.max(240, bounds.width - 16)}px`);
-      dialog.style.setProperty('--composer-bottom', `${Math.max(16, window.innerHeight - bounds.bottom + 8)}px`);
-    }
-    this.photos()?.imagesExpanded.set(false);
-    this.fitConversationRail();
-    dialog.showModal();
-    this.composerOpen.set(true);
-    this.messageInput()?.nativeElement.focus({ preventScroll: true });
-  }
-  closeComposer(): void {
+  private resetComposer(): void {
     this.speechInput()?.cancel();
-    this.composerDialog()?.nativeElement.close();
-    this.composerOpen.set(false);
+    this.photos()?.imagesExpanded.set(false);
   }
-  composerBackdropClick(event: MouseEvent): void {
-    const dialog = this.composerDialog()?.nativeElement;
-    if (!dialog || event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) this.closeComposer();
-  }
+
+  readonly assistantMessages = computed(() => new Map(
+    this.data().messages
+      .filter(message => message.role === 'assistant')
+      .map(message => {
+        const parts: { text: string; imageHeading?: string; questions: { number: number; text: string; icon: string }[] }[] = [];
+        for (const text of (message.content ?? '').split(/\r?\n\s*\n/)) {
+          const imageObservation = /^(Synligt på billederne:)\s*([\s\S]*)$/.exec(text);
+          if (imageObservation) {
+            parts.push({ text: imageObservation[2], imageHeading: imageObservation[1], questions: [] });
+            continue;
+          }
+          const match = /^(\d+)\.\s+([\s\S]+)$/.exec(text);
+          if (!match) {
+            parts.push({ text, questions: [] });
+            continue;
+          }
+          const number = Number(match[1]);
+          const question = match[2];
+          const icon = /lampeudtag|spots?/i.test(question)
+            ? 'lamp'
+            : /elinstallation|stikprop/i.test(question) ? 'plug'
+              : /elektriker|strøm|stikkontakt/i.test(question) ? 'bolt' : 'chat';
+          const previous = parts.at(-1);
+          if (previous?.questions.length && previous.questions.at(-1)!.number + 1 === number) {
+            previous.questions.push({ number, text: question, icon });
+          } else {
+            parts.push({ text: '', questions: [{ number, text: question, icon }] });
+          }
+        }
+        return [message.id, parts] as const;
+      }),
+  ));
+
   readonly mobileChatActive = input(false);
   private readonly historyDialog = viewChild.required<ElementRef<HTMLDialogElement>>('historyDialog');
   private readonly chatMessages = viewChild<ElementRef<HTMLElement>>('chatMessages');
@@ -120,7 +129,7 @@ export class ProjectSidebar implements OnDestroy {
   private destroyed = false;
 
   ngOnDestroy(): void {
-    this.closeComposer();
+    this.resetComposer();
     this.destroyed = true;
     for (const timer of this.fieldTimers.values()) clearTimeout(timer);
     this.fieldTimers.clear();
@@ -143,7 +152,7 @@ export class ProjectSidebar implements OnDestroy {
     afterNextRender(() => {
       if (this.destroyed) return;
       const messages = this.chatMessages()?.nativeElement;
-      const target = messages?.querySelector<HTMLElement>('.chat-message:last-child');
+      const target = messages?.querySelector<HTMLElement>('.chat-message:last-of-type');
       if (!messages || !target) return;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const top = messages.scrollTop + target.getBoundingClientRect().top
@@ -287,13 +296,26 @@ export class ProjectSidebar implements OnDestroy {
   });
 
   constructor() {
+    afterNextRender(() => {
+      void this.auth.getUser().then(({ data }) => {
+        if (this.destroyed || !data.user) return;
+        const name = data.user.user_metadata['full_name'] || data.user.user_metadata['name'];
+        const source = typeof name === 'string' && name.trim() ? name : data.user.email?.split('@')[0] ?? '';
+        const words = source.match(/[\p{L}\p{N}]+/gu) ?? [];
+        const first = words[0] ?? '';
+        const initials = words.length > 1
+          ? [Array.from(first)[0], Array.from(words.at(-1)!)[0]].join('')
+          : Array.from(first).slice(0, 2).join('');
+        this.userInitials.set(initials.toLocaleUpperCase('da-DK'));
+      }).catch(() => this.userInitials.set(''));
+    });
     effect(() => {
       this.mobileChatActive();
       afterNextRender(() => this.fitConversationRail(), { injector: this.injector });
     });
     effect(() => {
       const project = this.data().project.id;
-      if (this.composerProject && this.composerProject !== project) untracked(() => this.closeComposer());
+      if (this.composerProject && this.composerProject !== project) untracked(() => this.resetComposer());
       this.composerProject = project;
     });
     const destroyRef = inject(DestroyRef);
@@ -362,6 +384,7 @@ export class ProjectSidebar implements OnDestroy {
       this.latestMessageId();
       this.chatOpen();
       this.mobileChatActive();
+      this.isSending();
       afterNextRender(() => {
         const messages = this.chatMessages()?.nativeElement;
         if (messages) messages.scrollTop = messages.scrollHeight;
@@ -879,7 +902,7 @@ export class ProjectSidebar implements OnDestroy {
         });
       }
 
-      if (!this.destroyed && this.data().project.id === projectId) this.closeComposer();
+      if (!this.destroyed && this.data().project.id === projectId) this.resetComposer();
       const aiResponse = await this.aiService.generateOffer(projectId, savedMessage.id, images);
 
       await this.projectService.saveAiResponse(projectId, aiResponse);
@@ -933,7 +956,6 @@ export class ProjectSidebar implements OnDestroy {
     } catch (error) {
       console.error(error);
 
-      if (!this.destroyed && this.data().project.id === projectId) this.openComposer();
       if (!this.destroyed) this.sendError.set(error instanceof TrialError ? error.message : messageSaved
         ? 'Din besked er gemt, men AI-svaret kunne ikke færdigbehandles. Genindlæs projektet, og kontrollér samtalen, før du prøver igen.'
         : 'Din besked kunne ikke gemmes. Prøv igen.');

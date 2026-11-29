@@ -128,7 +128,31 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .compact.usage-alert button:hover { background: #f3e6ca; }
 .compact.usage-alert p { order: 2; margin: 0; font-size: 13px; line-height: 1.5; }
 
-.composer-status { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 0 0 8px; border: 0; border-radius: 0; background: transparent; }
-.composer-status .usage-label { display: inline-flex; align-items: center; gap: 6px; color: #344b3c; font-size: 10.5px; line-height: 1.4; }
-.composer-status svg { width: 16px; height: 16px; flex: none; }
-.composer-status .subscription-link { min-height: 32px; padding: 4px 0; margin-left: auto; border-radius: 0; background: transparent; color: #365b44; font-size: 11px; text-decoration: underline; white-space: nowrap; }
+.composer-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.composer-status .usage-label { flex: 1 1 var(--usage-label-basis, 120px); color: #273d35; font-size: max(12px, .6875rem); }
+.composer-status .subscription-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid #8fbc76;
+  border-radius: 999px;
+  background: #e4efd8;
+  color: #103d28;
+  font-size: max(13px, .75rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.subscription-link:hover { background: #d6e8c7; }
+.subscription-link svg { width: 18px; height: 18px; color: #397b23; }

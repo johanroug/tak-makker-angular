@@ -13,7 +13,7 @@ import {
   CompanyService,
   type CompanyProfile,
 } from "../../core/company/company.service";
-import { Location } from "@angular/common";
+import { Location, ViewportScroller } from "@angular/common";
 import { TradeSelectComponent } from '../../shared/components/trade-select/trade-select.component';
 import { BillingPanelComponent } from '../../shared/components/billing-panel/billing-panel.component';
 
@@ -27,6 +27,7 @@ export class CompanyProfileComponent implements OnInit {
   private readonly companyService = inject(CompanyService);
   private readonly location = inject(Location);
   private readonly route = inject(ActivatedRoute);
+  private readonly viewportScroller = inject(ViewportScroller);
   private readonly injector = inject(Injector);
   private readonly tradeSection = viewChild<ElementRef<HTMLElement>>('companyTrades');
   private readonly summary = viewChild<ElementRef<HTMLElement>>('profileSummary');
@@ -104,13 +105,16 @@ export class CompanyProfileComponent implements OnInit {
       if (profile) {
         this.form.setValue({ ...profile, logoDataUrl: profile.logoDataUrl ?? null, logoSvgSource: profile.logoSvgSource ?? null, logoColor: profile.logoColor ?? null });
         this.hasProfile.set(true);
-        if (this.route.snapshot.fragment === 'company-trades') {
-          afterNextRender(() => {
+        afterNextRender(() => {
+          const fragment = this.route.snapshot.fragment;
+          if (fragment === 'subscription') {
+            this.viewportScroller.scrollToAnchor(fragment);
+          } else if (fragment === 'company-trades') {
             const section = this.tradeSection()?.nativeElement;
             section?.scrollIntoView({ block: 'center' });
             section?.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
-          }, { injector: this.injector });
-        }
+          }
+        }, { injector: this.injector });
       } else {
         this.message.set("Virksomhedsprofilen blev ikke fundet.");
       }

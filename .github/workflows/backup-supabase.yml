@@ -31,6 +31,8 @@ jobs:
         run: bash scripts/check-backup-retention.sh
       - name: Encrypt and upload database backup
         env:
+          # Avoid the public ECR download quota on GitHub-hosted runners.
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: ghcr.io
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           BACKUP_ENCRYPTION_PASSWORD: ${{ secrets.BACKUP_ENCRYPTION_PASSWORD }}
           SIMPLY_SSH_USER: ${{ secrets.SIMPLY_SSH_USER }}

@@ -39,11 +39,12 @@ fi
 # Purge only approved activity logs before the new snapshot. Pass the password
 # through the environment, not a Docker command-line value or SQL/log output.
 if [[ "${PRE_RESTORE_BACKUP:-false}" != true ]]; then
+postgres_registry=${SUPABASE_INTERNAL_IMAGE_REGISTRY:-public.ecr.aws}
 export PGPASSWORD="$SUPABASE_DB_PASSWORD"
 docker run --rm -i --env PGPASSWORD --env PGSSLMODE=require \
   --env PGHOST=aws-1-eu-west-1.pooler.supabase.com --env PGPORT=5432 \
   --env PGUSER=postgres.agbugdzobpkpgfischvi --env PGDATABASE=postgres \
-  public.ecr.aws/supabase/postgres:17.6.1.171 \
+  "$postgres_registry/supabase/postgres:17.6.1.171" \
   psql -X --set ON_ERROR_STOP=1 --file=- < scripts/prune-activity.sql
 unset PGPASSWORD
 fi

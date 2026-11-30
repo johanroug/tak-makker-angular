@@ -121,33 +121,39 @@
           } @else {
             <div class="chat-messages" aria-label="Beskeder">
               <article class="chat-message chat-message-user">
-                <strong>Dig</strong>
-                <p>{{ selected()?.description }}</p>
+                <div class="chat-avatar" aria-hidden="true">D</div>
+                <div class="chat-card">
+                  <header class="message-meta"><strong>Dig</strong></header>
+                  <p>{{ selected()?.description }}</p>
+                </div>
               </article>
               @if (complete()) {
                 <article class="chat-message">
-                  <strong>AI · Hovedet på Sømmet</strong>
-                  <p role="status">Tilbuddet er klar til gennemgang.</p>
-                  <ul class="demo-recap" aria-label="Tilbuddets indhold">
-                    <li>Foreslåede arbejdsopgaver</li>
-                    <li>Relevante materialer</li>
-                    <li>Estimeret tidsforbrug og pris</li>
-                  </ul>
-                  <div class="review-actions">
-                    <button
-                      class="text-action"
-                      type="button"
-                      #reviewButton
-                      (click)="showLines('tasks')"
-                    >
-                      Se arbejdsopgaver
-                    </button>
-                    <button class="text-action" type="button" (click)="showLines('materials')">
-                      Se materialer
-                    </button>
-                    <button class="text-action" type="button" (click)="showOffer()">
-                      Se tilbud
-                    </button>
+                  <img class="chat-avatar" src="/icons/icon-192.png" alt="" />
+                  <div class="chat-card">
+                    <header class="message-meta"><strong>AI · Hovedet på Sømmet</strong></header>
+                    <p role="status">Tilbuddet er klar til gennemgang.</p>
+                    <ul class="demo-recap" aria-label="Tilbuddets indhold">
+                      <li>Foreslåede arbejdsopgaver</li>
+                      <li>Relevante materialer</li>
+                      <li>Estimeret tidsforbrug og pris</li>
+                    </ul>
+                    <div class="review-actions">
+                      <button
+                        class="text-action"
+                        type="button"
+                        #reviewButton
+                        (click)="showLines('tasks')"
+                      >
+                        Se arbejdsopgaver
+                      </button>
+                      <button class="text-action" type="button" (click)="showLines('materials')">
+                        Se materialer
+                      </button>
+                      <button class="text-action" type="button" (click)="showOffer()">
+                        Se tilbud
+                      </button>
+                    </div>
                   </div>
                 </article>
               }

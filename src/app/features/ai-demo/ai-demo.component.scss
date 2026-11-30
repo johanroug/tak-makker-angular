@@ -243,11 +243,6 @@
   font-size: 12px;
 }
 
-.demo-conversation.demo-conversation-start {
-  height: auto;
-  min-height: 0;
-}
-
 .demo-welcome,
 .example-form {
   padding: 16px;
@@ -433,10 +428,6 @@
   outline-offset: 3px;
 }
 
-.chat-message p + p {
-  margin-top: 8px;
-}
-
 .review-actions {
   display: flex;
   flex-wrap: wrap;
@@ -486,11 +477,16 @@
 }
 
 @media (min-width: 901px) {
-  .demo-conversation {
+  .demo-conversation.conversation-rail {
     position: sticky;
     top: 18px;
     height: calc(100dvh - 145px);
     min-height: 560px;
+  }
+
+  .demo-conversation.demo-conversation-start {
+    height: auto;
+    min-height: 0;
   }
 }
 
@@ -503,7 +499,7 @@
     padding: 12px 14px calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
-  .demo-conversation {
+  .demo-conversation.conversation-rail.mobile-chat-active {
     height: auto;
   }
 
@@ -517,5 +513,9 @@
 
   :host .demo-conversation .conversation-heading {
     display: flex;
+
+    h2 {
+      display: block;
+    }
   }
 }

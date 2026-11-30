@@ -14,8 +14,8 @@ const read = (path) => readFileSync(new URL(path, output), 'utf8');
 const parseHtml = (html) =>
   new JSDOM(html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')).window.document;
 const pages = [
-  { slug: '', heading: 'Lav professionelle tilbud.', title: `Tilbudsprogram til håndværkere med AI | ${BRAND_NAME}` },
-  ...TRADE_PAGES,
+  { slug: '', heading: 'Tilbudsprogram til håndværkere', title: `Tilbudsprogram til håndværkere med AI | ${BRAND_NAME}` },
+  ...TRADE_PAGES.map((page) => ({ ...page, heading: `Tilbudsprogram til ${page.audience}` })),
   ...PRODUCT_PAGES,
 ];
 const titles = new Set();
@@ -62,7 +62,7 @@ for (const page of pages) {
     `${file}: one heading rendered without JavaScript`,
   );
   assert(
-    document.querySelector('h1').textContent.includes(page.heading),
+    document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim().includes(page.heading),
     `${file}: expected public content`,
   );
   assert(document.querySelector('h2'), `${file}: public sections have headings`);
@@ -86,8 +86,7 @@ for (const page of pages) {
     assert.equal(schema.name, BRAND_NAME);
     assert.equal(schema.url, origin + '/');
     assert.equal(schema.inLanguage, 'da-DK');
-    assert(document.querySelector('.hero .eyebrow').textContent.includes('TILBUDSPROGRAM TIL HÅNDVÆRKERE'));
-    assert(document.querySelector('h1 em').textContent.includes('På få minutter med AI.'));
+    assert.equal(document.querySelector('app-marketing-phone :is(h1, h2, h3, h4, h5, h6)'), null);
     const preload = document.querySelector('#hero-image-preload');
     assert.equal(preload?.getAttribute('href'), '/marketing/hero-tradesman.webp');
     assert.equal(preload?.getAttribute('fetchpriority'), 'high');
@@ -117,6 +116,7 @@ for (const page of pages) {
     assert(configuredHosting(page.slug), `${file}: direct visits supported by Simply`);
     assert(document.querySelectorAll('details').length >= 3);
     assert(document.querySelector('a[href="/"]'));
+    assert(document.querySelector('.product-intro a[href="/demo"]'), `${file}: visible demo link`);
   }
 }
 
@@ -135,6 +135,11 @@ for (const page of LEGAL_PAGES) {
   assert(document.querySelector('a[href="/privatlivspolitik"]'));
   assert(document.querySelector('a[href="/handelsbetingelser"]'));
 }
+
+const demo = parseHtml(read('demo/index.html'));
+assert.equal(demo.querySelectorAll('h1').length, 1, 'demo: one heading rendered without JavaScript');
+assert.equal(demo.querySelector('meta[name="robots"]')?.content, 'noindex, follow', 'demo: not indexed');
+assert.equal(demo.querySelector('link[rel="canonical"]'), null, 'demo: no public canonical');
 
 for (const file of ['index.csr.html', '404.html']) {
   const document = parseHtml(read(file));

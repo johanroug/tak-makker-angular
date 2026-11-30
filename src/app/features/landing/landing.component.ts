@@ -34,7 +34,7 @@ export class LandingComponent {
   readonly steps = [
     {
       title: 'Beskriv projektet',
-      text: 'Fortæl kort, hvad der skal laves – med tekst eller tale. Tilføj billeder, så AI får mere kontekst om arbejdet.',
+      text: 'Beskriv kort, hvad der skal laves. Med Standard kan du også indtale beskrivelsen. Abonnementet inkluderer 100 transskriptioner pr. virksomhed pr. abonnementsperiode.',
       image: '/marketing/trin-1-beskriv-opgaven-flexible.jpg',
       alt: 'Opret et projekt ved at beskrive opgaven i tekstfeltet eller med mikrofonen.',
       width: 1747, height: 889,

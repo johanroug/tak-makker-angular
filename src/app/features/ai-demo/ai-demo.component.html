@@ -171,8 +171,10 @@
         <header class="workspace-heading">
           <div>
             <p>Dit arbejdsrum</p>
-            <h1 class="desktop-heading">{{ draft().project.title || 'Nyt projekt' }}</h1>
-            <h1 class="mobile-heading">{{ mobileTitle() }}</h1>
+            <h1>
+              <span class="desktop-heading">{{ draft().project.title || 'Nyt projekt' }}</span>
+              <span class="mobile-heading">{{ mobileTitle() }}</span>
+            </h1>
           </div>
           @if (section() === 'tasks' || section() === 'materials') {
             <span

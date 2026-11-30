@@ -14,7 +14,7 @@ export const routes: Routes = [
       seo: {
         path: '/',
         description:
-          'Tilbudsprogram til håndværkere: Lav professionelle tilbud med AI, tilpas opgaver, materialer og priser, og hent som PDF. Kom gratis i gang.',
+          'Få AI-forslag til opgaver og materialer ud fra tekst og billeder. Brug dine egne priser, og hent tilbuddet som PDF med dit logo. Prøv demoen uden login.',
       },
     },
     loadComponent: () =>

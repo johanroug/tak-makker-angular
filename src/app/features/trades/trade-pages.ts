@@ -3,8 +3,7 @@ export interface TradePage {
   trade: string;
   title: string;
   description: string;
-  heading: string;
-  accent: string;
+  audience: string;
   image: string;
   screenshot: string;
   screenshotWidth: number;
@@ -22,9 +21,8 @@ export const TRADE_PAGES: TradePage[] = [
     slug: 'tilbudsprogram-til-vvs',
     trade: 'VVS',
     title: 'Tilbudsprogram til VVS | Hovedet på sømmet',
-    description: 'Lav VVS-tilbud med overblik over arbejdsopgaver, materialer og timer. Tilpas dine priser, og hent en PDF med dit logo. Kom gratis i gang.',
-    heading: 'Styr på rørene.',
-    accent: 'Og på tilbuddet.',
+    description: 'Lav VVS-tilbud med separate poster for afmontering, montering og materialer. Angiv dine egne timer og priser, og hent tilbuddet som PDF med dit logo.',
+    audience: 'VVS',
     image: '/marketing/craft-still-life.jpg',
     shortIntro: 'Saml VVS-opgaver, materialer og arbejdstid i et tilbud, du selv gennemgår og prissætter.',
     singular: 'VVS',
@@ -62,9 +60,8 @@ export const TRADE_PAGES: TradePage[] = [
     trade: 'Tømrere',
     title: 'Tilbudsprogram til tømrere | Hovedet på sømmet',
     description:
-      'Fra terrasse til tagarbejde: Få hjælp til tilbud som tømrer. Tilpas opgaver, materialer og timer, og hent en PDF med dit logo. Kom gratis i gang uden betalingskort.',
-    heading: 'Godt håndværk.',
-    accent: 'Også på papiret.',
+      'Lav tømrertilbud på fx terrasser og tagarbejde. Gennemgå forslag til opgaver og materialer, sæt dine egne priser, og hent en PDF med dit logo.',
+    audience: 'tømrere',
     image: '/marketing/carpentry.jpg',
     shortIntro:
       'Fra terrasse til tagarbejde. Få hjælp til opgaver, materialer og priser — tilpasset din måde at arbejde på.',
@@ -118,9 +115,8 @@ export const TRADE_PAGES: TradePage[] = [
     trade: 'Murere',
     title: 'Tilbudsprogram til murere | Hovedet på sømmet',
     description:
-      'Lav tilbud på murer- og flisearbejde med hjælp fra Hovedet på sømmet. Gennemgå materialer, timer og omfang, og hent dit tilbud som PDF. Kom gratis i gang.',
-    heading: 'Styr på tilbuddet.',
-    accent: 'Helt ned i fugen.',
+      'Lav tilbud på murer- og flisearbejde med poster for forarbejde, materialer og timer. Tilpas mængder og priser, og hent dit tilbud som PDF med logo.',
+    audience: 'murere',
     image: '/marketing/craft-still-life.jpg',
     shortIntro:
       'Få hjælp til at strukturere opgaver, materialer og priser — tilpasset dit murerarbejde. Du har fagligheden. Vi hjælper med overblikket.',
@@ -174,9 +170,8 @@ export const TRADE_PAGES: TradePage[] = [
     trade: 'Malere',
     title: 'Tilbudsprogram til malere | Hovedet på sømmet',
     description:
-      'Tilbud på malerarbejde med overblik over afdækning, forarbejde, materialer og timer. Tilpas udkastet i Hovedet på sømmet og hent en PDF. Kom gratis i gang.',
-    heading: 'Et godt tilbud.',
-    accent: 'Med den rette finish.',
+      'Lav malertilbud med poster for afdækning, forarbejde og maling. Tilpas materialemængder, timer og priser, og hent en PDF med dit logo.',
+    audience: 'malere',
     image: '/marketing/painting.jpg',
     shortIntro:
       'Fra forarbejde til sidste strøg. Saml opgaver, materialer og dine priser i et tilbud, du selv har styr på.',

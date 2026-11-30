@@ -17,9 +17,9 @@
           <a routerLink="/">Forside</a><span aria-hidden="true">/</span
           ><span>{{ page.trade }}</span>
         </nav>
-        <p class="eyebrow">Tilbudsprogram til {{ page.trade }}</p>
+        <p class="eyebrow">Fra opgave til PDF</p>
         <h1>
-          {{ page.heading }}<br /><em>{{ page.accent }}</em>
+          Tilbudsprogram <br /><em>til {{ page.audience }}</em>
         </h1>
         <p class="intro">{{ page.shortIntro }}</p>
         <a class="marketing-button" routerLink="/register"
@@ -40,7 +40,7 @@
     </section>
     <section class="trade-relevance" aria-labelledby="trade-relevance-title">
       <p class="eyebrow">DIT FAG SÆTTER RETNINGEN</p>
-      <h2 id="trade-relevance-title">Tilbudsprogram til {{ page.trade }} – med dit fag i fokus</h2>
+      <h2 id="trade-relevance-title">Forslag til opgaver og materialer i dit fag</h2>
       <p>Vælg {{ page.singular }} i virksomhedsprofilen, så forslag til opgaver og materialer tager udgangspunkt i dit fag. Arbejder du inden for flere fag, kan du vælge dem alle.</p>
       <p>Ligger en del af projektet uden for dine valgte fag, bliver du gjort opmærksom på det. Du har overblikket over din del af opgaven.</p>
     </section>
@@ -108,7 +108,7 @@
         loading="lazy"
       />
       <h2>Dit næste tilbud.<br /><em>Med overblik fra start.</em></h2>
-      <p>Opret din konto, og prøv Kom gratis i gang. Intet betalingskort kræves.</p>
+      <p>Opret en konto med 10 gratis AI-forespørgsler pr. virksomhed og uden betalingskort.</p>
       <a class="marketing-button orange" routerLink="/register">Prøv gratis <svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
     </section>
     <app-trade-links />

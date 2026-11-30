@@ -5,12 +5,18 @@ import { BillingService } from '../../../core/billing/billing.service';
 
 describe('Microphone permission guidance', () => {
   const getUserMedia = vi.fn();
+  const billing: Pick<BillingService, 'speechAccess'> = {
+    speechAccess: () => true,
+  };
   beforeEach(async () => {
     getUserMedia.mockReset();
     vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/130 Safari/537.36', platform: 'Linux', maxTouchPoints: 5, mediaDevices: { getUserMedia } });
     vi.stubGlobal('MediaRecorder', class {});
     vi.stubGlobal('cancelAnimationFrame', vi.fn());
-    await TestBed.configureTestingModule({ imports: [SpeechInput], providers: [{ provide: BillingService, useValue: {} }] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [SpeechInput],
+      providers: [{ provide: BillingService, useValue: billing }],
+    }).compileComponents();
   });
   afterEach(() => { TestBed.resetTestingModule(); vi.unstubAllGlobals(); });
 

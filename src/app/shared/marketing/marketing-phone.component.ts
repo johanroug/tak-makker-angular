@@ -12,10 +12,10 @@ import { WorkspaceIcon } from '../components/workspace-icon.component';
       <app-public-brand [tagline]="false" />
       <div class="phone-project"><app-workspace-icon name="projects" />2026-0026 · Renovering af badeværelse</div>
       <div class="phone-tabs"><span><app-workspace-icon name="chat" />Samtale</span><span class="selected"><app-workspace-icon name="tasks" />Opgaver</span><span><app-workspace-icon name="materials" />Materialer</span><span><app-workspace-icon name="offers" />Tilbud</span></div>
-      <h3>Arbejdsopgaver <small>✓ 3 af 5</small></h3>
+      <div class="phone-heading">Arbejdsopgaver <small>✓ 3 af 5</small></div>
       <div class="phone-trade"><app-workspace-icon name="wrench" />Badeværelse <small>5 opgaver</small></div>
       @for (item of items; track item.title) {
-        <article><span class="phone-approved">✓ Godkendt</span><h4>{{ item.title }}</h4><div class="phone-amount"><span>Din tid</span><b>Din pris</b><span class="phone-reject">Afvis</span></div></article>
+        <article><span class="phone-approved">✓ Godkendt</span><p class="phone-task-title">{{ item.title }}</p><div class="phone-amount"><span>Din tid</span><b>Din pris</b><span class="phone-reject">Afvis</span></div></article>
       }
     </div>
   `,
@@ -30,14 +30,14 @@ import { WorkspaceIcon } from '../components/workspace-icon.component';
     .phone-tabs { display: flex; justify-content: space-between; gap: 5px; margin: 9px 0 18px; }
     .phone-tabs > span { display: grid; justify-items: center; gap: 5px; font-size: 10px; padding: 7px; }
     .phone-tabs .selected { background: #dfe9d1; border-bottom: 2px solid #07513a; border-radius: 8px 8px 0 0; }
-    h3 { display: flex; align-items: center; justify-content: space-between; font-size: 18px; margin: 0 0 14px; }
+    .phone-heading { display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 700; margin: 0 0 14px; }
     small { font-size: 10px; font-weight: 500; }
-    h3 small { border-radius: 18px; background: #e1ebd6; padding: 7px; }
+    .phone-heading small { border-radius: 18px; background: #e1ebd6; padding: 7px; }
     .phone-trade { display: flex; align-items: center; gap: 8px; padding: 8px; background: #dde9d1; border-radius: 6px; font-size: 13px; font-weight: 700; }
     .phone-trade small { margin-left: auto; }
     article { padding: 14px 3px; border-bottom: 1px solid #e9e4db; }
     .phone-approved { font-size: 9px; background: #d7ecc3; border-radius: 8px; padding: 2px 6px; }
-    h4 { font-size: 13px; line-height: 1.35; margin: 5px 0 12px; }
+    .phone-task-title { font-size: 13px; font-weight: 700; line-height: 1.35; margin: 5px 0 12px; }
     .phone-amount { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
     .phone-reject { color: #c63b26; border: 1px solid #c63b26; padding: 3px 8px; border-radius: 5px; }
   `,

@@ -7,6 +7,7 @@
     <a class="free-tools-link" routerLink="/tilbudsskabelon">Gratis værktøjer</a>
     @if (!signedIn()) { <a routerLink="/login">Log ind</a> }
     <a class="marketing-button" [routerLink]="signedIn() ? '/projects' : '/register'"
+      [appTrackTemplate]="trackRegistration() && !signedIn() ? 'register_click' : null"
       >{{ signedIn() ? 'Åbn arbejdsrum' : 'Prøv gratis' }} <span aria-hidden="true"><svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
     >
   </nav>

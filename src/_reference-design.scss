@@ -17,6 +17,7 @@ body { background: var(--brand-cream); color: #082d25; font-family: 'Marketing I
   .marketing-header app-public-brand .wordmark strong { font-size: 26px; }
   .marketing-header app-public-brand .mark, .marketing-header app-public-brand img { width: 60px; height: 60px; }
   .marketing-header nav > a[routerlink='/login'] { border: 1px solid #153f34; border-radius: 14px; padding: 12px 24px; }
+  app-offer-templates & .marketing-header .marketing-button { color: #122a21 !important; }
   .marketing-footer { color: #315448; }
 }
 app-landing .marketing-page.marketing-page {

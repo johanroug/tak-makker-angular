@@ -22,6 +22,7 @@ p { margin: 12px 0 0; }
 .lead { font-size: clamp(1rem, 2vw, 1.15rem); max-width: 49ch; margin: 20px 0 24px; }
 .marketing-page .eyebrow { color: #854627; font-size: .75rem; margin-bottom: 14px; }
 .note { color: #526459; font-size: .875rem; }
+.marketing-page :is(a, summary):focus-visible { outline-color: #854627; }
 .marketing-page main .marketing-button {
   background: #12372a;
   border-color: #12372a;

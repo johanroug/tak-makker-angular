@@ -8,7 +8,7 @@ import { resetPublicPageScroll } from '../../shared/public-page-scroll';
 import { MarketingHeader } from '../../shared/marketing/marketing-header.component';
 import { MarketingCustomers } from '../../shared/marketing/marketing-customers.component';
 import { TEMPLATE_DIRECTORY, TRADE_EXAMPLES } from '../offer-templates/offer-template-files';
-import { OfferTemplateTracking } from '../offer-templates/offer-template-tracking.directive';
+import { OfferTemplateTracking } from '../../shared/marketing/offer-template-tracking.directive';
 
 @Component({
   selector: 'app-trade',

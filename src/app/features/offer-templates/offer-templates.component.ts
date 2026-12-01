@@ -6,7 +6,7 @@ import { WorkspaceIcon } from '../../shared/components/workspace-icon.component'
 import { MarketingHeader } from '../../shared/marketing/marketing-header.component';
 import { resetPublicPageScroll } from '../../shared/public-page-scroll';
 import { TEMPLATE_DIRECTORY, TEMPLATE_FORMATS, TRADE_EXAMPLES } from './offer-template-files';
-import { OfferTemplateTracking } from './offer-template-tracking.directive';
+import { OfferTemplateTracking } from '../../shared/marketing/offer-template-tracking.directive';
 
 @Component({
   selector: 'app-offer-templates',

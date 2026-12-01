@@ -1,7 +1,5 @@
-import { DOCUMENT } from '@angular/common';
 import { Directive, inject, input } from '@angular/core';
-
-type TrackingWindow = Window & { dataLayer?: Record<string, string>[] };
+import { AnalyticsConsent } from '../../core/analytics/analytics-consent.service';
 
 @Directive({
   selector: 'a[appTrackTemplate]',
@@ -16,18 +14,11 @@ export class OfferTemplateTracking {
   });
   readonly parameters = input<Record<string, string>>({});
 
-  private readonly document = inject(DOCUMENT);
+  private readonly analytics = inject(AnalyticsConsent);
 
   track(): void {
     const event = this.event();
-    if (!event) return;
-    const window = this.document.defaultView as TrackingWindow | null;
-    // The existing GTM container owns consent and GA4 tag dispatch.
-    window?.dataLayer?.push({
-      ...this.parameters(),
-      event,
-      source_page: window.location.pathname,
-    });
+    if (event) this.analytics.track(event, this.parameters());
   }
 
   trackMiddleClick(event: MouseEvent): void {

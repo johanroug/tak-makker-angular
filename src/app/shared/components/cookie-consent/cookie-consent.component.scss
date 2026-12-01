@@ -1,0 +1,46 @@
+.cookie-panel {
+  position: fixed;
+  z-index: 100;
+  inset: auto 16px max(16px, env(safe-area-inset-bottom)) 16px;
+  box-sizing: border-box;
+  width: min(810px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 28px;
+  border: 1px solid #c7d4ca;
+  border-radius: 16px;
+  background: #faf5ec;
+  color: #12372a;
+  box-shadow: 0 8px 30px #12372a26;
+  font: 400 .9375rem / 1.55 'Marketing Inter', Arial, sans-serif;
+}
+
+h2 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+p { margin: 8px 0; }
+a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.cookie-actions { display: grid; gap: 8px; }
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #12372a;
+  border-radius: 8px;
+  background: #e7eee6;
+  color: #12372a;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #d7e4d6; }
+.close-settings { border-color: transparent; background: transparent; text-decoration: underline; }
+:is(button, a, h2):focus-visible { outline: 2px solid #854627; outline-offset: 3px; }
+
+@media (max-width: 580px) {
+  .cookie-panel { grid-template-columns: minmax(0, 1fr); }
+  .cookie-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .close-settings { grid-column: 1 / -1; }
+}

@@ -12,8 +12,11 @@ const output = new URL('../dist/hovedet-paa-soemmet-angular/browser/', import.me
 const read = (path) => readFileSync(new URL(path, output), 'utf8');
 // These checks inspect HTML, not CSS. Remove critical styles that JSDOM's
 // stylesheet parser does not understand (for example modern Tailwind rules).
-const parseHtml = (html) =>
-  new JSDOM(html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')).window.document;
+const parseHtml = (html) => {
+  const document = new JSDOM(html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')).window.document;
+  assert.equal(document.querySelector('script[src*="googletagmanager.com"]'), null, 'Google tag is loaded only after browser consent');
+  return document;
+};
 const pages = [
   { slug: '', heading: 'Tilbudsprogram til håndværkere', title: `Tilbudsprogram til håndværkere med AI | ${BRAND_NAME}` },
   ...TRADE_PAGES.map((page) => ({ ...page, heading: `Tilbudsprogram til ${page.audience}` })),
@@ -29,6 +32,7 @@ for (const page of pages) {
   const document = parseHtml(read(file));
   assert.equal(document.documentElement.lang, 'da', `${file}: Danish document language`);
   assert.equal(document.title, page.title, `${file}: correct title`);
+  assert(document.querySelector('footer app-legal-links button'), `${file}: cookie settings in footer`);
   assert(document.querySelector('app-marketing-header a[href="/tilbudsskabelon"]'), `${file}: free tools navigation`);
   assert.equal(
     document.querySelector('app-marketing-header app-public-brand a')

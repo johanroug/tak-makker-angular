@@ -5,7 +5,7 @@
 <main>
   <a routerLink="/">← Forsiden</a>
   <h1>{{ page.title }}</h1>
-  <p class="updated">Senest opdateret 30. november 2026</p>
+  <p class="updated">Senest opdateret {{ page.slug === 'privatlivspolitik' ? '1. december 2026' : '30. november 2026' }}</p>
   @switch (page.slug) {
     @case ('kontakt') {
       <p>Spørgsmål til din konto, tilbud eller abonnement? Skriv til os.</p>
@@ -73,7 +73,7 @@
       <p>Appens aktivitetslog indeholder handlinger og tekniske målinger, ikke samtalernes beskedtekster eller kundernes fritekst. Selve projektet og samtalen gemmes særskilt som en del af produktet.</p>
       <h2>3. Retsgrundlag</h2>
       <p>Vi behandler nødvendige konto- og aftaleoplysninger for at indgå og opfylde aftalen, jf. GDPR artikel 6, stk. 1, litra b, når du selv er aftalepart. For kontaktpersoner og brugere hos en virksomhed bygger behandlingen på vores legitime interesse i at administrere og levere løsningen, jf. litra f.</p>
-      <p>Drift, sikkerhed, fejlfinding og begrænset brugsmåling bygger på vores legitime interesse i en sikker og fungerende tjeneste, jf. litra f. Lovpligtig regnskabsbehandling sker efter litra c. Vi bruger ikke denne politik som samtykke til markedsføring.</p>
+      <p>Drift, sikkerhed, fejlfinding og appens nødvendige tekniske målinger bygger på vores legitime interesse i en sikker og fungerende tjeneste, jf. litra f. Lovpligtig regnskabsbehandling sker efter litra c. Brugsstatistik i Google Analytics bygger på dit frivillige samtykke, jf. artikel 6, stk. 1, litra a.</p>
       <h2>4. CVR-opslag</h2>
       <p>Hvis du vælger at slå CVR op, sender din browser CVR-nummeret til cvrapi.dk og modtager offentlige virksomhedsoplysninger. Leverandøren modtager også tekniske forbindelsesoplysninger, herunder din IP-adresse. Ved enkeltmandsvirksomheder kan virksomhedsoplysninger også være personoplysninger. Du kan i stedet udfylde oplysningerne selv.</p>
       <h2>5. Leverandører og modtagere</h2>
@@ -83,6 +83,7 @@
         <li>OpenAI: behandler de projektoplysninger, opgave- og materialelister og samtalebeskeder, der sendes for at danne forslag. Ved taleinput sendes din lydoptagelse til OpenAI for at omsætte den til tekst. Vi gemmer ikke lydoptagelsen i vores database eller filarkiv. Teksten kan rettes og gemmes som en besked, når du sender den. Kundedata, som indgår i projektkonteksten eller optagelsen, kan derfor indgå i kaldet. Indtast og indtal kun det nødvendige.</li>
         <li>Stripe: betalings- og abonnementsbehandling, når du benytter betalingsfunktioner. Vi gemmer ikke fulde betalingskortnumre i appens database. Stripe kan også behandle oplysninger som selvstændig dataansvarlig til egne lovpligtige og sikkerhedsmæssige formål.</li>
         <li>GitHub Actions: bygger hjemmesiden og behandler midlertidigt databasedata ved backup og gendannelsestest. Den gemte backup på Simply er krypteret.</li>
+        <li>Google Analytics: modtager brugsdata, når du har accepteret analysecookies. Se <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">hvordan Google bruger oplysninger fra hjemmesider, der anvender Googles tjenester</a>.</li>
       </ul>
       <p>Frem til skiftet den 7. november 2026 blev loginrelaterede mails sendt gennem Resend. Tjenesten bruges ikke længere til nye loginmails. Historiske afsendelsesoplysninger kan fortsat være omfattet af Resends opbevaringsvilkår, mens den tidligere integration afvikles.</p>
       <p>Oplysninger kan desuden videregives til myndigheder, hvis lovgivningen kræver det, og til rådgivere, når det er nødvendigt for et konkret krav eller vores retlige forpligtelser.</p>
@@ -94,8 +95,10 @@
       <p>Appens tekniske aktivitetslogs opbevares som udgangspunkt i 30 dage og ryddes automatisk op ved det daglige vedligeholdelsesjob. Forbrugsregistreringer til beregning af gratis forespørgsler og abonnement behandles særskilt og slettes ikke som tekniske aktivitetslogs. Support og øvrige nødvendige tekniske oplysninger opbevares, så længe der er et konkret behov for at håndtere henvendelsen, fejl, sikkerhed eller et retskrav. Regnskabsoplysninger bevares i den lovpligtige periode.</p>
       <p>Vores egne krypterede databasearkiver har 30 dages opbevaring og ryddes op efter en vellykket daglig backup. Fejl eller forsinkelser kan kræve manuel opfølgning. Simplys separate webhotelbackups har som udgangspunkt yderligere 30 dages opbevaring. En kopi kan derfor fortsat findes i disse sikkerhedsbackups i cirka 60 dage efter sletning i de aktive systemer. Leverandørers øvrige sikkerhedslogs følger deres relevante aftaler og slettevilkår.</p>
       <p>Oplysninger, som midlertidigt fortsat findes i en beskyttet backup af hensyn til gendannelse, bruges ikke til almindelig drift. Relevante sletninger skal gentages, før en gendannet kopi tages i brug.</p>
-      <h2>8. Lokal lagring og cookies</h2>
-      <p>Appen bruger browserens lokale lagring til at bevare din login-session. Den slettes eller opdateres ved udlogning. Blokerer eller rydder du lagringen, kan du blive bedt om at logge ind igen. Appen har ikke indbygget reklamesporing eller tredjepartsanalyse til markedsføring.</p>
+      <h2 id="cookies">8. Lokal lagring og cookies</h2>
+      <p>Appen bruger browserens lokale lagring til at bevare din login-session og huske dit valg om analysecookies. Blokerer eller rydder du lagringen, kan du blive bedt om at logge ind eller vælge igen.</p>
+      <p>Hvis du accepterer analyser, bruger Google Analytics cookies som <code>_ga</code> og <code>_ga_*</code> til at skelne mellem besøg og bevare sessionsoplysninger. Vi måler blandt andet sidevisninger, brug af funktioner, klik på demo og registrering samt downloads. Ved klik på tilbudsskabeloner måler vi dokumentets navn, format, skabelontype, fag og den side, hvor linket blev aktiveret.</p>
+      <p>Du kan til enhver tid åbne Cookieindstillinger i sidens footer og vælge Afvis analyser. Det stopper fremtidig analyse og fjerner analysecookies, som hjemmesiden kan slette i din browser.</p>
       <p>Hvis du åbner Stripe, gælder Stripes oplysninger om cookies og privatliv også på deres sider.</p>
       <h2>9. Dine rettigheder</h2>
       <p>Efter reglerne kan du bede om indsigt, rettelse, sletning, begrænsning og i relevante tilfælde dataportabilitet. Du kan gøre indsigelse mod behandling, der bygger på legitime interesser. Hvis en behandling bygger på samtykke, kan samtykket trækkes tilbage uden at ændre lovligheden af den tidligere behandling.</p>

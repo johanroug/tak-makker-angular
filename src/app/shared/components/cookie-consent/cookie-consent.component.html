@@ -1,0 +1,19 @@
+@if (consent.visible()) {
+  <section class="cookie-panel" aria-labelledby="cookie-title" (keydown.escape)="dismiss()">
+    <div>
+      <h2 id="cookie-title" #panelTitle tabindex="-1">Cookieindstillinger</h2>
+      <p>Med dit samtykke bruger vi Google Analytics til at måle besøg, downloads og brug af funktioner, så vi kan forbedre hjemmesiden. Du kan ændre dit valg i sidens footer.</p>
+      <a routerLink="/privatlivspolitik" fragment="cookies">Læs om cookies og privatliv</a>
+      @if (consent.choice(); as choice) {
+        <p>Dit valg: {{ choice === 'accepted' ? 'Analysecookies accepteret' : 'Analysecookies afvist' }}.</p>
+      }
+    </div>
+    <div class="cookie-actions">
+      <button type="button" (click)="consent.select('rejected')">Afvis analyser</button>
+      <button type="button" (click)="consent.select('accepted')">Acceptér analyser</button>
+      @if (consent.choice()) {
+        <button type="button" class="close-settings" (click)="dismiss()">Luk indstillinger</button>
+      }
+    </div>
+  </section>
+}

@@ -42,6 +42,7 @@
         <p class="walkthrough-intro">Lav tilbud til kunder i tre trin: Beskriv arbejdet, og tilføj gerne billeder. Gennemgå AI-forslagene, og tilpas materialer, timer og priser. Du kontrollerer og godkender indholdet, før du henter tilbuddet som PDF og selv sender det til kunden.</p>
         <p class="walkthrough-intro">Se et konkret regneeksempel i vores <strong><a routerLink="/tilbudsberegner">tilbudsberegner til håndværkere</a></strong>, eller læs hvordan en <a routerLink="/ai-tilbudsgenerator">AI tilbudsgenerator</a> hjælper fra opgavebeskrivelse til udkast.</p>
         <p class="walkthrough-intro">Vil du selv udfylde dit tilbud? Hent en <a routerLink="/tilbudsskabelon">gratis tilbudsskabelon i Word eller Excel</a>.</p>
+        <p class="walkthrough-intro"><a routerLink="/timeprisberegner">Beregn din timepris</a> ud fra dine omkostninger og fakturerbare timer.</p>
         <div class="steps">
           @for (item of steps; track item.title; let i = $index) {
             <button type="button" (click)="step.set(i); demoDialog.showModal()">
@@ -160,6 +161,7 @@
   </main>
   <footer class="marketing-footer">
     <a routerLink="/tilbudsskabelon">Gratis tilbudsskabeloner</a>
+    <a routerLink="/timeprisberegner">Gratis timeprisberegner</a>
     <app-legal-links />
     <app-public-brand [tagline]="false" />
     <p>Din faglighed. Din virksomhed. Dit tilbud.</p>

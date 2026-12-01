@@ -1,0 +1,199 @@
+<div class="marketing-page">
+  <a class="skip-link" href="/timeprisberegner#indhold">Spring til indhold</a>
+  <app-marketing-header [trackRegistration]="true" />
+  <main id="indhold" tabindex="-1">
+    <header class="content hero">
+      <p class="eyebrow">Gratis værktøjer</p>
+      <p class="headline">Hvad skal du tage i timen?</p>
+      <h1>Gratis timeprisberegner til håndværkere</h1>
+      <p class="intro">Beregn din timepris ud fra din ønskede løn, virksomhedens omkostninger og den tid, du faktisk kan fakturere dine kunder.</p>
+      <ul class="benefits" role="list">
+        <li>100 % gratis</li><li>Ingen registrering</li><li>Dine tal bliver hos dig</li>
+      </ul>
+      <div class="mobile-rate">
+        <span>Din beregnede timepris</span>
+        @let mobileRate = result();
+        <strong>{{ mobileRate ? money(mobileRate.hourlyRateExVat) : '—' }} <small>ekskl. moms</small></strong>
+      </div>
+    </header>
+
+    <p id="rate-validation" class="content validation" [hidden]="!!result()">Udfyld alle felter med gyldige tal. Beløb skal være mindst 0 kr. Arbejdstid skal være over 0 og højst 168 timer pr. uge og 52 uger pr. år.</p>
+    <div class="content calculator">
+      <div class="inputs">
+        <section class="card">
+          <p class="eyebrow">01 / Økonomi</p>
+          <h2>Dine månedlige omkostninger</h2>
+          <p>Alle beløb i kroner ekskl. fradragsberettiget moms.</p>
+          <div class="field-grid">
+            @for (field of costs; track field.key) {
+              <div>
+                <label [for]="field.key">{{ field.label }}</label>
+                <div class="input-wrap">
+                  <input [id]="field.key" type="text" inputmode="decimal" autocomplete="off"
+                    [value]="values()[field.key]" (input)="update(field.key, $any($event.target).value)"
+                    [attr.aria-invalid]="invalid(field.key)"
+                    [attr.aria-describedby]="'rate-validation' + ('help' in field ? ' ' + field.key + '-help' : '')" />
+                  <span aria-hidden="true">kr.</span>
+                </div>
+                @if ('help' in field) {
+                  <p class="help" [id]="field.key + '-help'">{{ field.help }}</p>
+                }
+              </div>
+            }
+          </div>
+          <div class="subtotal"><span>Samlede månedlige omkostninger</span><strong>{{ monthlyTotal() }}</strong></div>
+        </section>
+
+        <section class="card">
+          <p class="eyebrow">02 / Arbejdstid</p>
+          <h2>Hvor meget arbejder du?</h2>
+          <div class="field-grid">
+            @for (field of time; track field.key) {
+              <div>
+                <label [for]="field.key">{{ field.label }}</label>
+                <div class="input-wrap">
+                  <input [id]="field.key" type="text" inputmode="decimal" autocomplete="off"
+                    [value]="values()[field.key]" (input)="update(field.key, $any($event.target).value)"
+                    [attr.aria-invalid]="invalid(field.key, field.max)"
+                    [attr.aria-describedby]="field.key === 'workingWeeks' ? 'rate-validation weeks-help' : 'rate-validation'" />
+                </div>
+              </div>
+            }
+          </div>
+          <p class="help" id="weeks-help">Træk ferie, helligdage, sygdom og andet fravær fra, når du angiver dine arbejdsuger. Medregn kun fraværet her.</p>
+          <div class="slider">
+            <label for="billablePercentage">Fakturerbar arbejdstid</label><strong>{{ values().billablePercentage }} %</strong>
+            <input id="billablePercentage" type="range" min="30" max="100" step="5" [value]="values().billablePercentage"
+              [attr.aria-valuetext]="values().billablePercentage + ' procent'" aria-describedby="billable-help"
+              (input)="update('billablePercentage', $any($event.target).value)" />
+            <div class="range-ends" aria-hidden="true"><span>30 %</span><span>100 %</span></div>
+            <p class="help" id="billable-help">Andelen af arbejdstiden, du kan fakturere til kunderne. Resten går fx til administration, tilbud, indkøb og transport, der ikke faktureres.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <p class="eyebrow">03 / Fortjeneste</p>
+          <h2>Ønsket overskudsgrad</h2>
+          <div class="slider">
+            <label for="profitMargin">Overskud som andel af omsætningen</label><strong>{{ values().profitMargin }} %</strong>
+            <input id="profitMargin" type="range" min="0" max="40" step="1" [value]="values().profitMargin"
+              [attr.aria-valuetext]="values().profitMargin + ' procent'" aria-describedby="margin-help"
+              (input)="update('profitMargin', $any($event.target).value)" />
+            <div class="range-ends" aria-hidden="true"><span>0 %</span><span>40 %</span></div>
+            <p class="help" id="margin-help">Overskudsgraden viser, hvor meget af omsætningen der er tilbage, når omkostningerne er betalt. Et procenttillæg beregnes derimod ud fra omkostningerne.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="results" aria-label="Beregningens resultater">
+        @let rate = result();
+        <section class="card rate-card">
+          <h2 class="eyebrow">Din beregnede timepris</h2>
+          <p class="rate-value">{{ rate ? money(rate.hourlyRateExVat) : '—' }}</p>
+          <p class="rate-unit">pr. time ekskl. moms</p>
+          <p class="with-vat"><strong>{{ rate ? money(rate.hourlyRateInclVat) : '—' }}</strong> inkl. moms</p>
+          <div class="minimum"><span>Minimumstimepris uden overskud</span><strong>{{ rate ? money(rate.minimumHourlyRate) : '—' }}</strong></div>
+        </section>
+
+        <section class="card">
+          <h2>Din timepris fordelt</h2>
+          <div class="donut" [style.background]="chart() || null" aria-hidden="true">
+            <div><strong>{{ rate ? money(rate.hourlyRateExVat) : '—' }}</strong><small>ekskl. moms</small></div>
+          </div>
+          <dl class="breakdown">
+            @for (slice of slices(); track slice.label) {
+              <div><dt><span [style.background]="slice.color" aria-hidden="true"></span>{{ slice.label }}</dt>
+                <dd>{{ slice.value === undefined ? '—' : money(slice.value) }}</dd></div>
+            }
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Årligt budget</h2>
+          <dl class="budget">
+            <div><dt>Fakturerbare timer pr. år</dt><dd>{{ rate ? number(rate.annualBillableHours) : '—' }}</dd></div>
+            <div><dt>Årlig omsætning ekskl. moms</dt><dd>{{ rate ? money(rate.annualRevenue) : '—' }}</dd></div>
+            <div><dt>Årlige omkostninger inkl. ønsket løn</dt><dd>{{ rate ? money(rate.annualCosts) : '—' }}</dd></div>
+            <div class="profit"><dt>Forventet årligt overskud før skat</dt><dd>{{ rate ? money(rate.annualProfit) : '—' }}</dd></div>
+          </dl>
+          <div class="actions">
+            <button type="button" class="marketing-button" [disabled]="!rate" (click)="copy()">Kopiér timepris</button>
+            <button type="button" class="secondary" (click)="reset()">Nulstil beregning</button>
+          </div>
+          <p class="status" role="status">{{ feedback() }}</p>
+        </section>
+        <p class="help result-help">Beregningen er vejledende og tager ikke højde for individuel beskatning eller særlige momsforhold.</p>
+      </aside>
+    </div>
+
+    <section class="content section" aria-labelledby="metode">
+      <h2 id="metode">Sådan beregner du din timepris</h2>
+      <p>Din timepris skal dække din løn, virksomhedens udgifter, ferie og administration og samtidig give plads til et overskud. Hvis du vil beregne din timeløn som selvstændig, kan du se lønnens andel af timeprisen i diagrammet.</p>
+      <ol class="steps" role="list">
+        <li><span aria-hidden="true">01</span><h3>Beregn dine omkostninger</h3><p>Medregn både din ønskede løn og alle virksomhedens løbende udgifter.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Find dine fakturerbare timer</h3><p>Ikke alle arbejdstimer kan faktureres til kunderne. Tag højde for ferie, administration og andre ikke-fakturerbare opgaver.</p></li>
+        <li><span aria-hidden="true">03</span><h3>Skab plads til overskud</h3><p>Din virksomhed skal også kunne håndtere uforudsete udgifter og investere i fremtiden.</p></li>
+      </ol>
+      <div class="formula">
+        <p>Minimumstimepris = årlige omkostninger / fakturerbare timer</p>
+        <p>Timepris = minimumstimepris / (1 − overskudsgrad)</p>
+      </div>
+    </section>
+
+    <section class="template-band" aria-labelledby="skabeloner">
+      <div class="content section template-callout">
+        <div>
+          <p class="eyebrow">Næste skridt</p>
+          <h2 id="skabeloner">Du kender din timepris. Nu mangler du tilbuddet.</h2>
+          <p>Brug din beregnede timepris i vores gratis tilbudsskabeloner til Word og Excel.</p>
+          <a class="marketing-button" routerLink="/tilbudsskabelon">Se gratis tilbudsskabeloner</a>
+        </div>
+        <div class="formats" aria-hidden="true">
+          @for (template of templates; track template.label) {
+            <span [class]="template.fileType"><app-workspace-icon [name]="template.icon" />{{ template.label }}</span>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="content section" aria-labelledby="tilbud">
+      <div class="product">
+        <div>
+          <p class="eyebrow">Et smartere alternativ</p>
+          <h2 id="tilbud">Fra timepris til færdigt tilbud på få minutter</h2>
+          <p>Med Hovedet på Sømmet kan du bruge din egen timepris og lade AI hjælpe med arbejdsopgaver, materialer og professionelle tilbud.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Din egen timepris</li>
+            <li><a routerLink="/tilbudsberegner">Automatiske prisberegninger</a></li>
+            <li><a routerLink="/ai-tilbudsgenerator">AI-forslag til arbejdsopgaver og materialer</a></li>
+            <li>Professionelle tilbud med dit eget logo</li>
+          </ul>
+          <div class="actions">
+            <a class="marketing-button" routerLink="/register" appTrackTemplate="register_click">Prøv gratis</a>
+            <a class="secondary" routerLink="/demo" appTrackTemplate="demo_click">Se demo</a>
+          </div>
+          <p class="help">10 gratis AI-forespørgsler. Intet betalingskort.</p>
+        </div>
+      </div>
+      <ul class="trade-links" role="list">
+        @for (trade of trades; track trade.slug) {
+          <li><a [routerLink]="['/', trade.slug]">Tilbudsprogram til {{ trade.audience }}</a></li>
+        }
+      </ul>
+    </section>
+    <section class="content section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Ofte stillede spørgsmål</h2>
+      <app-marketing-faq [questions]="questions" />
+    </section>
+  </main>
+  <footer class="marketing-footer">
+    <app-legal-links />
+    <a routerLink="/tilbudsskabelon">Gratis tilbudsskabeloner</a>
+    <a routerLink="/timeprisberegner">Gratis timeprisberegner</a>
+    <app-public-brand [tagline]="false" />
+    <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
+    <a routerLink="/login">Log ind</a>
+  </footer>
+</div>

@@ -5,6 +5,7 @@ import { authGuard } from './core/auth/auth-guard';
 import { TRADE_PAGES } from './features/trades/trade-pages';
 import { LEGAL_PAGES } from './features/legal/legal-pages';
 import { OFFER_TEMPLATES } from './features/offer-templates/offer-template-files';
+import { HOURLY_RATE_PAGE } from './features/hourly-rate/hourly-rate';
 
 export const routes: Routes = [
   {
@@ -32,6 +33,13 @@ export const routes: Routes = [
     data: { seo: { path: '/' + OFFER_TEMPLATES.slug, description: OFFER_TEMPLATES.description } },
     loadComponent: () =>
       import('./features/offer-templates/offer-templates.component').then((m) => m.OfferTemplatesComponent),
+  },
+  {
+    path: HOURLY_RATE_PAGE.slug,
+    title: HOURLY_RATE_PAGE.title,
+    data: { seo: { path: '/' + HOURLY_RATE_PAGE.slug, description: HOURLY_RATE_PAGE.description } },
+    loadComponent: () =>
+      import('./features/hourly-rate/hourly-rate.component').then((m) => m.HourlyRateComponent),
   },
   ...PRODUCT_PAGES.map((page) => ({
     path: page.slug, title: page.title,

@@ -9,6 +9,7 @@
         <p class="lead">Lav professionelle tilbud til dine kunder med vores gratis skabeloner til Word og Excel. Download en færdig skabelon, indsæt dine egne oplysninger, og kom hurtigt i gang.</p>
         <a class="marketing-button" href="/tilbudsskabelon#skabeloner">Se gratis skabeloner</a>
         <p class="note">Ingen konto. Ingen betaling.</p>
+        <p><a routerLink="/timeprisberegner">Beregn din timepris</a>, før du udfylder dit tilbud.</p>
       </div>
       <figure class="document-preview">
         <a [href]="directory + preview.fileName" target="_blank" rel="noopener"
@@ -119,16 +120,12 @@
 
     <section class="content section faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Ofte stillede spørgsmål</h2>
-      @for (item of questions; track item.question) {
-        <details>
-          <summary>{{ item.question }}</summary>
-          <p>{{ item.answer }}</p>
-        </details>
-      }
+      <app-marketing-faq [questions]="questions" />
     </section>
   </main>
   <footer class="marketing-footer">
     <app-legal-links />
+    <a routerLink="/timeprisberegner">Gratis timeprisberegner</a>
     <app-public-brand [tagline]="false" />
     <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
     <a routerLink="/login">Log ind</a>

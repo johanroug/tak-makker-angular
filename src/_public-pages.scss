@@ -52,7 +52,25 @@
     align-items: center;
     min-height: 44px;
   }
-  .free-tools-link { white-space: nowrap; }
+  .free-tools {
+    position: relative;
+    white-space: nowrap;
+    summary { display: list-item; cursor: pointer; align-content: center; min-height: 44px; }
+    div {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 20;
+      border: 1px solid #dedfd5;
+      border-radius: 9px;
+      padding: 4px;
+      background: var(--brand-paper);
+      box-shadow: var(--brand-shadow);
+    }
+    a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
+    a:hover { background: #e9eee4; border-radius: 5px; }
+    a:focus-visible { outline-offset: -2px; }
+  }
 }
 .marketing-button {
   display: inline-flex;

@@ -15,7 +15,8 @@ const denied = {
 const granted = { ...denied, analytics_storage: 'granted' };
 
 type Choice = 'accepted' | 'rejected';
-type AnalyticsEvent = 'template_download' | 'demo_click' | 'register_click';
+type AnalyticsEvent = 'template_download' | 'demo_click' | 'register_click'
+  | 'hourly_rate_calculator_used' | 'hourly_rate_copy' | 'hourly_rate_reset';
 type AnalyticsWindow = Window & {
   [DISABLE_KEY]?: boolean;
   dataLayer?: unknown[];

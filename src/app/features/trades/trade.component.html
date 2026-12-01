@@ -99,6 +99,7 @@
     <section class="trade-relevance" aria-labelledby="skabeloner-og-eksempler">
       <h2 id="skabeloner-og-eksempler">Skabeloner og tilbudseksempler</h2>
       <p>Hent en <a routerLink="/tilbudsskabelon">gratis tilbudsskabelon i Word eller Excel</a>, og tilpas den til din egen opgave.</p>
+      <p><a routerLink="/timeprisberegner">Beregn din timepris</a> ud fra dine egne omkostninger og arbejdstimer.</p>
       @if (templateExample; as example) {
         <p>{{ example.title }}. <a [href]="templateDirectory + example.fileName" target="_blank" rel="noopener"
           appTrackTemplate="template_download"
@@ -125,6 +126,7 @@
   <footer class="marketing-footer">
     <app-legal-links />
     <a routerLink="/tilbudsskabelon">Gratis tilbudsskabeloner</a>
+    <a routerLink="/timeprisberegner">Gratis timeprisberegner</a>
     <app-public-brand [tagline]="false" />
     <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
     <a routerLink="/login">Log ind <svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>

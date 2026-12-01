@@ -6,6 +6,7 @@ import { BRAND_NAME, SITE_ORIGIN } from '../src/app/core/brand.ts';
 import { LEGAL_PAGES } from '../src/app/features/legal/legal-pages.ts';
 import { PRODUCT_PAGES } from '../src/app/features/product/product-pages.ts';
 import { OFFER_TEMPLATES, TEMPLATE_DIRECTORY, TEMPLATE_FORMATS, TRADE_EXAMPLES } from '../src/app/features/offer-templates/offer-template-files.ts';
+import { HOURLY_RATE_PAGE } from '../src/app/features/hourly-rate/hourly-rate.ts';
 
 const origin = SITE_ORIGIN;
 const output = new URL('../dist/hovedet-paa-soemmet-angular/browser/', import.meta.url);
@@ -22,6 +23,7 @@ const pages = [
   ...TRADE_PAGES.map((page) => ({ ...page, heading: `Tilbudsprogram til ${page.audience}` })),
   ...PRODUCT_PAGES,
   OFFER_TEMPLATES,
+  HOURLY_RATE_PAGE,
 ];
 const titles = new Set();
 const descriptions = new Set();
@@ -34,6 +36,11 @@ for (const page of pages) {
   assert.equal(document.title, page.title, `${file}: correct title`);
   assert(document.querySelector('footer app-legal-links button'), `${file}: cookie settings in footer`);
   assert(document.querySelector('app-marketing-header a[href="/tilbudsskabelon"]'), `${file}: free tools navigation`);
+  assert(document.querySelector('app-marketing-header details a[href="/timeprisberegner"]'), `${file}: hourly rate navigation`);
+  assert(document.querySelector('footer a[href="/timeprisberegner"]'), `${file}: hourly rate footer`);
+  if (page.slug !== HOURLY_RATE_PAGE.slug) {
+    assert(document.querySelector('main a[href="/timeprisberegner"]'), `${file}: contextual hourly rate link`);
+  }
   assert.equal(
     document.querySelector('app-marketing-header app-public-brand a')
       ?.getAttribute('aria-label')?.toLocaleLowerCase('da-DK'),
@@ -130,6 +137,15 @@ for (const page of pages) {
     assert(document.querySelector(`footer a[href="/${OFFER_TEMPLATES.slug}"]`), `${file}: template footer link`);
   }
   const example = TRADE_EXAMPLES.find((example) => example.slug === page.slug);
+  if (page.slug === HOURLY_RATE_PAGE.slug) {
+    assert.equal(description, HOURLY_RATE_PAGE.description);
+    assert.equal(document.querySelector('meta[property="og:title"]')?.content, HOURLY_RATE_PAGE.title);
+    assert.equal(document.querySelector('meta[property="og:description"]')?.content, description);
+    assert.equal(document.querySelectorAll('main details summary + p').length, 8);
+    assert.match(document.querySelector('.rate-value').textContent, /619,41/);
+    assert(document.querySelector('main a[href="/demo"]'));
+    assert.equal(document.querySelectorAll('main h3').length, 3);
+  }
   if (example) {
     assert(document.querySelector(`main a[href="${TEMPLATE_DIRECTORY + example.fileName}"][target="_blank"]:not([download])`), `${file}: relevant PDF example`);
   }
@@ -212,7 +228,7 @@ assert(privateRule, 'private app uses non-prerendered shell');
 for (const path of ['login', 'register', 'forgot-password', 'reset-password', 'customers', 'projects', 'offers', 'activity', 'users', 'company-profile']) {
   assert(privateRule.includes(path), `${path}: private rewrite`);
 }
-for (const page of [...TRADE_PAGES, ...PRODUCT_PAGES, ...LEGAL_PAGES, OFFER_TEMPLATES]) {
+for (const page of [...TRADE_PAGES, ...PRODUCT_PAGES, ...LEGAL_PAGES, OFFER_TEMPLATES, HOURLY_RATE_PAGE]) {
   assert(configuredHosting(page.slug), `${page.slug}: public HTML served directly`);
 }
 assert(apache.includes('ErrorDocument 404 /404.html'), 'unknown URLs have a static 404');

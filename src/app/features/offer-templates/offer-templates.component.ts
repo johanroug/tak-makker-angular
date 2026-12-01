@@ -4,13 +4,14 @@ import { LegalLinksComponent } from '../../shared/components/legal-links/legal-l
 import { PublicBrandComponent } from '../../shared/components/public-brand/public-brand.component';
 import { WorkspaceIcon } from '../../shared/components/workspace-icon.component';
 import { MarketingHeader } from '../../shared/marketing/marketing-header.component';
+import { MarketingFaq } from '../../shared/marketing/marketing-faq.component';
 import { resetPublicPageScroll } from '../../shared/public-page-scroll';
 import { TEMPLATE_DIRECTORY, TEMPLATE_FORMATS, TRADE_EXAMPLES } from './offer-template-files';
 import { OfferTemplateTracking } from '../../shared/marketing/offer-template-tracking.directive';
 
 @Component({
   selector: 'app-offer-templates',
-  imports: [RouterLink, MarketingHeader, LegalLinksComponent, PublicBrandComponent, WorkspaceIcon, OfferTemplateTracking],
+  imports: [RouterLink, MarketingHeader, MarketingFaq, LegalLinksComponent, PublicBrandComponent, WorkspaceIcon, OfferTemplateTracking],
   templateUrl: './offer-templates.component.html',
   styleUrl: './offer-templates.component.scss',
 })

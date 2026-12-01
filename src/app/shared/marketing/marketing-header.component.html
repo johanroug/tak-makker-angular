@@ -4,7 +4,13 @@
     <a class="nav-secondary" routerLink="/" fragment="saadan">Sådan virker det</a
     ><a class="nav-secondary" routerLink="/" fragment="fag">Til dit fag</a
     >
-    <a class="free-tools-link" routerLink="/tilbudsskabelon">Gratis værktøjer</a>
+    <details class="free-tools" #toolsMenu (keydown.escape)="toolsMenu.open = false; toolsToggle.focus()">
+      <summary #toolsToggle>Gratis værktøjer</summary>
+      <div>
+        <a routerLink="/tilbudsskabelon" (click)="toolsMenu.open = false">Tilbudsskabeloner</a>
+        <a routerLink="/timeprisberegner" (click)="toolsMenu.open = false">Timeprisberegner</a>
+      </div>
+    </details>
     @if (!signedIn()) { <a routerLink="/login">Log ind</a> }
     <a class="marketing-button" [routerLink]="signedIn() ? '/projects' : '/register'"
       [appTrackTemplate]="trackRegistration() && !signedIn() ? 'register_click' : null"

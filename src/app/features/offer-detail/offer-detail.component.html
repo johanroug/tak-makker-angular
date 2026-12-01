@@ -97,84 +97,59 @@
         </aside>
         <main class="offer-document" aria-label="Tilbudsdokument">
           <header class="document-letterhead">
-            <div class="sender">
-              @if (data.offer.company_logo_data_url) {
-                <img
-                  class="company-logo"
-                  [src]="data.offer.company_logo_data_url"
-                  alt="Virksomhedens logo"
-                />
+            <span class="document-reference">TILBUD / {{ data.offer.offer_number }}</span>
+            @if (data.offer.company_logo_data_url) {
+              <img class="company-logo" [src]="data.offer.company_logo_data_url" alt="Virksomhedens logo" />
+            }
+          </header>
+          <div class="document-opening">
+            <div class="document-intro">
+              <h2>{{ data.offer.project_title || 'Tilbud' }}</h2>
+              @if (data.offer.offer_description) {
+                <p>{{ data.offer.offer_description }}</p>
               }
-              <div class="company-details">
-                <strong>{{ data.offer.company_name }}</strong>
-                <p>
-                  @if (data.offer.company_contact_name) {
-                    <span>{{ data.offer.company_contact_name }}</span>
-                  }
-                  @if (data.offer.company_cvr) {
-                    <span>CVR {{ data.offer.company_cvr }}</span>
-                  }
-                </p>
-                @if (data.offer.company_address) {
-                  <p>{{ data.offer.company_address }}</p>
+              @if (data.offer.project_description) {
+                <section class="document-description">
+                  <h3 class="document-label">Om opgaven</h3>
+                  <p>{{ data.offer.project_description }}</p>
+                </section>
+              }
+            </div>
+            <aside class="document-parties" aria-label="Firma, kunde og projekt">
+              <div>
+                <strong>{{ data.offer.company_name || 'Afsender' }}</strong>
+                @if (data.offer.company_contact_name || data.offer.company_cvr) {
+                  <p>
+                    {{ data.offer.company_contact_name }}
+                    @if (data.offer.company_contact_name && data.offer.company_cvr) { · }
+                    @if (data.offer.company_cvr) { CVR {{ data.offer.company_cvr }} }
+                  </p>
+                }
+                @if (data.offer.company_address) { <p>{{ data.offer.company_address }}</p> }
+              </div>
+              <div>
+                <strong>Kunde</strong>
+                <p>{{ data.offer.customer_name || 'Kunde ikke angivet' }}</p>
+                <p>{{ data.offer.customer_address || 'Adresse ikke angivet' }}</p>
+                @if (data.offer.customer_email) { <p>{{ data.offer.customer_email }}</p> }
+                @if (data.offer.customer_phone) { <p>{{ data.offer.customer_phone }}</p> }
+                @if (workAddress(); as address) { <p>Arbejdsadresse: {{ address }}</p> }
+              </div>
+              <div>
+                <p>Projekt: {{ data.offer.project_number || 'Ikke angivet' }}</p>
+                <p>Dato: {{ (data.offer.finalized_at | date: 'dd.MM.yyyy') || 'Ikke angivet' }}</p>
+                @if (data.offer.validity_days !== null) {
+                  <p>Gyldigt i {{ data.offer.validity_days }} dage</p>
                 }
               </div>
-            </div>
-            <div class="document-reference">
-              <span class="document-label">TILBUD</span>
-              <strong>{{ data.offer.offer_number }}</strong>
-              <span>Tilbudsdato: {{ data.offer.finalized_at | date: 'dd.MM.yyyy' }}</span>
-              @if (data.offer.validity_days !== null) {
-                <span>Gyldigt i {{ data.offer.validity_days }} dage</span>
-              }
-            </div>
-          </header>
-          <div class="document-intro">
-            <h2>{{ data.offer.project_title }}</h2>
-            @if (data.offer.offer_description) {
-              <p>{{ data.offer.offer_description }}</p>
-            }
+            </aside>
           </div>
-          <section class="document-parties" aria-label="Kunde og projekt">
-            <div>
-              <h3 class="document-label">Kunde</h3>
-              <strong>{{ data.offer.customer_name || 'Kunde ikke angivet' }}</strong>
-              <p>{{ data.offer.customer_address || 'Adresse ikke angivet' }}</p>
-              @if (data.offer.project_work_address) { <p>Arbejdsadresse: {{ data.offer.project_work_address }}</p> }
-              @if (data.offer.customer_email) { <p>{{ data.offer.customer_email }}</p> }
-              @if (data.offer.customer_phone) { <p>{{ data.offer.customer_phone }}</p> }
-            </div>
-            <div>
-              <h3 class="document-label">Projekt</h3>
-              <strong>{{ data.offer.project_number }}</strong>
-              <p>
-                {{ data.offer.project_title }}
-              </p>
-            </div>
-            <div class="document-price-highlight">
-              <span>Samlet pris inkl. moms</span>
-              <strong>{{ data.offer.pricing_total | number: '1.2-2' }} kr.</strong>
-            </div>
-          </section>
-          <section class="document-summary" aria-label="Prisoversigt">
-            <h3>Prisoversigt</h3>
-            <div class="document-summary-values">
-              <div><span>Arbejde</span><strong>{{ data.offer.pricing_labor | number: '1.2-2' }} kr.</strong></div>
-              <div><span>Materialer</span><strong>{{ data.offer.pricing_materials | number: '1.2-2' }} kr.</strong></div>
-              <div><span>Moms ({{ data.offer.pricing_vat_rate * 100 | number: '1.0-2' }} %)</span><strong>{{ data.offer.pricing_vat_amount | number: '1.2-2' }} kr.</strong></div>
-            </div>
-          </section>
-          @if (data.offer.project_description) {
-            <section class="document-description">
-              <h3 class="document-label">OM OPGAVEN</h3>
-              <p>{{ data.offer.project_description }}</p>
-            </section>
-          }
           @if (data.workItems.length) {
             <section class="document-lines" aria-labelledby="document-work-title">
               <div class="document-section-heading">
-                <h3 id="document-work-title">Arbejdsopgaver</h3>
+                <h3 id="document-work-title"><span aria-hidden="true">01</span> Arbejdsopgaver</h3>
               </div>
+              <p class="document-scroll-hint" aria-hidden="true">Rul til siden for at se alle kolonner.</p>
               <div
                 class="document-table-scroll"
                 tabindex="0"
@@ -190,22 +165,28 @@
                       <th scope="col">Pris</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    @for (group of workGroups(); track group.trade) {
-                    @for (item of group.items; track item.id; let first = $first; let last = $last) {
-                      <tr [class.group-end]="last">
-                        @if (first) { <th class="trade-name" scope="rowgroup" [attr.rowspan]="group.items.length">{{ group.trade }}</th> }
-                        <td>
-                          <p>{{ item.description }}</p>
-                        </td>
-                        <td>{{ item.estimated_hours | number: '1.0-2' }}</td>
-                        <td>
-                          <strong>{{ item.total_price | number: '1.2-2' }} kr.</strong>
-                        </td>
-                      </tr>
-                    }
-                    }
-                  </tbody>
+                  @for (group of workGroups(); track group.trade) {
+                    <tbody>
+                      @for (item of group.items; track item.id; let first = $first) {
+                        <tr>
+                          @if (first) {
+                            <th class="trade-name" scope="rowgroup" [attr.rowspan]="group.items.length">
+                              {{ group.trade }}
+                            </th>
+                          }
+                          <td><p>{{ item.description }}</p></td>
+                          <td>{{ item.estimated_hours | number: '1.0-2' }}</td>
+                          <td><strong>{{ item.total_price | number: '1.2-2' }} kr.</strong></td>
+                        </tr>
+                      }
+                    </tbody>
+                  }
+                  <tfoot>
+                    <tr>
+                      <th scope="row" colspan="3">Arbejdsløn i alt</th>
+                      <td>{{ data.offer.pricing_labor | number: '1.2-2' }} kr.</td>
+                    </tr>
+                  </tfoot>
                 </table>
               </div>
             </section>
@@ -213,8 +194,9 @@
           @if (data.materials.length) {
             <section class="document-lines" aria-labelledby="document-material-title">
               <div class="document-section-heading">
-                <h3 id="document-material-title">Materialer</h3>
+                <h3 id="document-material-title"><span aria-hidden="true">02</span> Materialer</h3>
               </div>
+              <p class="document-scroll-hint" aria-hidden="true">Rul til siden for at se alle kolonner.</p>
               <div
                 class="document-table-scroll"
                 tabindex="0"
@@ -244,41 +226,44 @@
                       </tr>
                     }
                   </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row" colspan="3">Materialer i alt</th>
+                      <td>{{ data.offer.pricing_materials | number: '1.2-2' }} kr.</td>
+                    </tr>
+                  </tfoot>
                 </table>
               </div>
             </section>
           }
-          <div class="document-closing">
-            <section class="document-terms" aria-labelledby="document-terms-title">
-              <h3 id="document-terms-title" class="document-label">BETINGELSER</h3>
-              <h4 class="document-label">BETALING</h4>
-              <p>{{ data.offer.payment_terms || 'Ikke angivet' }}</p>
-              <h4 class="document-label">FORBEHOLD</h4>
-              <p>{{ data.offer.reservations || 'Ingen angivet' }}</p>
-              <h4 class="document-label">GYLDIGHED</h4>
-              <p>
-                {{
-                  data.offer.validity_days === null
-                    ? 'Ikke angivet'
-                    : data.offer.validity_days + ' dage fra tilbudsdato'
-                }}
-              </p>
-            </section>
-            <section class="document-pricing" aria-label="Prisoversigt">
-              <div class="document-price-row">
-                <span>Subtotal ekskl. moms</span
-                ><strong>{{ data.offer.pricing_subtotal | number: '1.2-2' }} kr.</strong>
-              </div>
-              <div class="document-price-row">
-                <span>Moms ({{ data.offer.pricing_vat_rate * 100 | number: '1.0-2' }} %)</span
-                ><span>{{ data.offer.pricing_vat_amount | number: '1.2-2' }} kr.</span>
-              </div>
-              <div class="document-total">
-                <span>I ALT INKL. MOMS</span
-                ><strong>{{ data.offer.pricing_total | number: '1.2-2' }} kr.</strong>
-              </div>
-            </section>
-          </div>
+          <section class="document-pricing" aria-labelledby="document-pricing-title">
+            <h3 id="document-pricing-title"><span aria-hidden="true">03</span> Prisoversigt</h3>
+            <div class="document-price-row">
+              <span>Arbejdsløn</span><strong>{{ data.offer.pricing_labor | number: '1.2-2' }} kr.</strong>
+            </div>
+            <div class="document-price-row">
+              <span>Materialer</span><strong>{{ data.offer.pricing_materials | number: '1.2-2' }} kr.</strong>
+            </div>
+            <div class="document-price-row">
+              <span>Subtotal ekskl. moms</span><strong>{{ data.offer.pricing_subtotal | number: '1.2-2' }} kr.</strong>
+            </div>
+            <div class="document-price-row">
+              <span>Moms ({{ data.offer.pricing_vat_rate * 100 | number: '1.0-2' }} %)</span>
+              <strong>{{ data.offer.pricing_vat_amount | number: '1.2-2' }} kr.</strong>
+            </div>
+            <div class="document-total">
+              <span>I alt inkl. moms</span><strong>{{ data.offer.pricing_total | number: '1.2-2' }} kr.</strong>
+            </div>
+          </section>
+          <section class="document-terms" aria-labelledby="document-terms-title">
+            <h3 id="document-terms-title"><span aria-hidden="true">04</span> Betingelser og forbehold</h3>
+            <h4 class="document-label">Betaling</h4>
+            <p>{{ data.offer.payment_terms || 'Ikke angivet' }}</p>
+            <h4 class="document-label">Forbehold</h4>
+            <p>{{ data.offer.reservations || 'Ingen angivet' }}</p>
+            <h4 class="document-label">Gyldighed</h4>
+            <p>{{ data.offer.validity_days === null ? 'Ikke angivet' : data.offer.validity_days + ' dage fra tilbudsdato' }}</p>
+          </section>
           <footer class="document-footer">
             <div>
               <strong>{{ data.offer.company_name }}</strong>

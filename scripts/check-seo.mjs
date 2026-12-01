@@ -5,6 +5,7 @@ import { TRADE_PAGES } from '../src/app/features/trades/trade-pages.ts';
 import { BRAND_NAME, SITE_ORIGIN } from '../src/app/core/brand.ts';
 import { LEGAL_PAGES } from '../src/app/features/legal/legal-pages.ts';
 import { PRODUCT_PAGES } from '../src/app/features/product/product-pages.ts';
+import { OFFER_TEMPLATES, TEMPLATE_DIRECTORY, TEMPLATE_FORMATS, TRADE_EXAMPLES } from '../src/app/features/offer-templates/offer-template-files.ts';
 
 const origin = SITE_ORIGIN;
 const output = new URL('../dist/hovedet-paa-soemmet-angular/browser/', import.meta.url);
@@ -17,6 +18,7 @@ const pages = [
   { slug: '', heading: 'Tilbudsprogram til håndværkere', title: `Tilbudsprogram til håndværkere med AI | ${BRAND_NAME}` },
   ...TRADE_PAGES.map((page) => ({ ...page, heading: `Tilbudsprogram til ${page.audience}` })),
   ...PRODUCT_PAGES,
+  OFFER_TEMPLATES,
 ];
 const titles = new Set();
 const descriptions = new Set();
@@ -27,6 +29,7 @@ for (const page of pages) {
   const document = parseHtml(read(file));
   assert.equal(document.documentElement.lang, 'da', `${file}: Danish document language`);
   assert.equal(document.title, page.title, `${file}: correct title`);
+  assert(document.querySelector('app-marketing-header a[href="/tilbudsskabelon"]'), `${file}: free tools navigation`);
   assert.equal(
     document.querySelector('app-marketing-header app-public-brand a')
       ?.getAttribute('aria-label')?.toLocaleLowerCase('da-DK'),
@@ -118,6 +121,33 @@ for (const page of pages) {
     assert(document.querySelector('a[href="/"]'));
     assert(document.querySelector('.product-intro a[href="/demo"]'), `${file}: visible demo link`);
   }
+  if (page.slug !== OFFER_TEMPLATES.slug) {
+    assert(document.querySelector(`main a[href="/${OFFER_TEMPLATES.slug}"]`), `${file}: contextual template link`);
+    assert(document.querySelector(`footer a[href="/${OFFER_TEMPLATES.slug}"]`), `${file}: template footer link`);
+  }
+  const example = TRADE_EXAMPLES.find((example) => example.slug === page.slug);
+  if (example) {
+    assert(document.querySelector(`main a[href="${TEMPLATE_DIRECTORY + example.fileName}"][target="_blank"]:not([download])`), `${file}: relevant PDF example`);
+  }
+  if (page.slug === OFFER_TEMPLATES.slug) {
+    assert.equal(description, OFFER_TEMPLATES.description);
+    assert.equal(document.querySelector('meta[property="og:title"]')?.content, OFFER_TEMPLATES.title);
+    assert.equal(document.querySelector('meta[property="og:description"]')?.content, description);
+    assert.equal(document.querySelectorAll('details summary + p').length, 6);
+    assert(document.querySelector('main a[href="/demo"]'));
+    assert(document.querySelector('a[href="/tilbudsskabelon#skabeloner"]'));
+    assert(document.querySelector('.document-preview a[href="/downloads/tilbudsskabeloner/Tilbudseksempel-toemrer.pdf"][target="_blank"] img'));
+    for (const fileName of TEMPLATE_FORMATS.flatMap(({ blank, example }) => [blank, example])) {
+      const path = TEMPLATE_DIRECTORY + fileName;
+      assert(document.querySelector(`a[href="${path}"][download]`), `${fileName}: prerendered download`);
+      assert.equal(read(path.slice(1)).slice(0, 2), 'PK');
+    }
+    for (const { fileName } of TRADE_EXAMPLES) {
+      const path = TEMPLATE_DIRECTORY + fileName;
+      assert(document.querySelector(`a[href="${path}"][target="_blank"]:not([download])`), `${fileName}: prerendered PDF link`);
+      assert.equal(read(path.slice(1)).slice(0, 5), '%PDF-');
+    }
+  }
 }
 
 function configuredHosting(slug) {
@@ -178,7 +208,7 @@ assert(privateRule, 'private app uses non-prerendered shell');
 for (const path of ['login', 'register', 'forgot-password', 'reset-password', 'customers', 'projects', 'offers', 'activity', 'users', 'company-profile']) {
   assert(privateRule.includes(path), `${path}: private rewrite`);
 }
-for (const page of [...TRADE_PAGES, ...PRODUCT_PAGES, ...LEGAL_PAGES]) {
+for (const page of [...TRADE_PAGES, ...PRODUCT_PAGES, ...LEGAL_PAGES, OFFER_TEMPLATES]) {
   assert(configuredHosting(page.slug), `${page.slug}: public HTML served directly`);
 }
 assert(apache.includes('ErrorDocument 404 /404.html'), 'unknown URLs have a static 404');

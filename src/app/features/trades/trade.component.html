@@ -96,6 +96,15 @@
         <p>{{ page.example.check }}</p>
       </details>
     </section>
+    <section class="trade-relevance" aria-labelledby="skabeloner-og-eksempler">
+      <h2 id="skabeloner-og-eksempler">Skabeloner og tilbudseksempler</h2>
+      <p>Hent en <a routerLink="/tilbudsskabelon">gratis tilbudsskabelon i Word eller Excel</a>, og tilpas den til din egen opgave.</p>
+      @if (templateExample; as example) {
+        <p>{{ example.title }}. <a [href]="templateDirectory + example.fileName" target="_blank" rel="noopener"
+          appTrackTemplate="template_download"
+          [parameters]="{ file_name: example.fileName, file_type: 'pdf', template_type: 'example', trade: example.trade }">Se tilbudseksempel (PDF)</a>.</p>
+      }
+    </section>
     <section class="testing-banner">
       <img
         class="testing-photo"
@@ -115,6 +124,7 @@
   </main>
   <footer class="marketing-footer">
     <app-legal-links />
+    <a routerLink="/tilbudsskabelon">Gratis tilbudsskabeloner</a>
     <app-public-brand [tagline]="false" />
     <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
     <a routerLink="/login">Log ind <svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>

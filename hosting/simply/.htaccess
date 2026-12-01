@@ -20,9 +20,9 @@ RewriteRule ^ https://xn--hovedetpsmmet-wfb00a.dk%{REQUEST_URI} [R=301,L,NE]
 
 # BEGIN Angular public routes
 # Keep slash-free canonical URLs for prerendered public pages.
-RewriteCond %{THE_REQUEST} \s/+(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator)/(?:[?\s]) [NC]
-RewriteRule ^(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator)/$ /$1 [R=301,L]
-RewriteRule ^(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator)$ $1/index.html [END]
+RewriteCond %{THE_REQUEST} \s/+(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator|tilbudsskabelon)/(?:[?\s]) [NC]
+RewriteRule ^(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator|tilbudsskabelon)/$ /$1 [R=301,L]
+RewriteRule ^(tilbudsprogram-til-toemrer|tilbudsprogram-til-murer|tilbudsprogram-til-maler|tilbudsprogram-til-vvs|tilbudsberegner|ai-tilbudsgenerator|tilbudsskabelon)$ $1/index.html [END]
 
 # Public legal/contact pages must work on direct visits and refresh.
 RewriteCond %{THE_REQUEST} \s/+(handelsbetingelser|privatlivspolitik|kontakt)/(?:[?\s]) [NC]

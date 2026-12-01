@@ -4,6 +4,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth-guard';
 import { TRADE_PAGES } from './features/trades/trade-pages';
 import { LEGAL_PAGES } from './features/legal/legal-pages';
+import { OFFER_TEMPLATES } from './features/offer-templates/offer-template-files';
 
 export const routes: Routes = [
   {
@@ -24,6 +25,13 @@ export const routes: Routes = [
     path: 'demo',
     title: 'Prøv AI-demo | Hovedet på sømmet',
     loadComponent: () => import('./features/ai-demo/ai-demo.component').then((m) => m.AiDemo),
+  },
+  {
+    path: OFFER_TEMPLATES.slug,
+    title: OFFER_TEMPLATES.title,
+    data: { seo: { path: '/' + OFFER_TEMPLATES.slug, description: OFFER_TEMPLATES.description } },
+    loadComponent: () =>
+      import('./features/offer-templates/offer-templates.component').then((m) => m.OfferTemplatesComponent),
   },
   ...PRODUCT_PAGES.map((page) => ({
     path: page.slug, title: page.title,

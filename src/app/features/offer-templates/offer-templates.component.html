@@ -1,0 +1,136 @@
+<div class="marketing-page">
+  <a class="skip-link" href="/tilbudsskabelon#indhold">Spring til indhold</a>
+  <app-marketing-header />
+  <main id="indhold" tabindex="-1">
+    <section class="template-hero content" aria-labelledby="template-title">
+      <div>
+        <p class="eyebrow">Gratis værktøjer</p>
+        <h1 id="template-title">Gratis tilbudsskabelon <br />til håndværkere</h1>
+        <p class="lead">Lav professionelle tilbud til dine kunder med vores gratis skabeloner til Word og Excel. Download en færdig skabelon, indsæt dine egne oplysninger, og kom hurtigt i gang.</p>
+        <a class="marketing-button" href="/tilbudsskabelon#skabeloner">Se gratis skabeloner</a>
+        <p class="note">Ingen konto. Ingen betaling.</p>
+      </div>
+      <figure class="document-preview">
+        <a [href]="directory + preview.fileName" target="_blank" rel="noopener"
+          aria-label="Se tilbudseksempel på etablering af træterrasse (PDF, åbner i en ny fane)"
+          appTrackTemplate="template_download"
+          [parameters]="{ file_name: preview.fileName, file_type: 'pdf', template_type: 'example', trade: preview.trade }">
+          <img src="/marketing/tilbudseksempel-terrasse.webp" width="792" height="1120" fetchpriority="high"
+            alt="Tilbud på etablering af træterrasse med arbejdsopgaver, materialer og samlet pris med moms" />
+          <span class="text-link">Se tilbudseksempel (PDF)</span>
+        </a>
+      </figure>
+    </section>
+
+    <section class="section-band" aria-labelledby="skabeloner">
+      <div class="content section">
+        <h2 id="skabeloner" tabindex="-1">Vælg din tilbudsskabelon</h2>
+        <p>Download en tom skabelon, eller tag udgangspunkt i et færdigudfyldt tilbud.</p>
+        <div class="format-grid">
+          @for (format of formats; track format.fileType) {
+            <article class="format-card">
+              <app-workspace-icon [name]="format.icon" [class]="format.fileType" />
+              <h3>{{ format.label }}-skabelon</h3>
+              <p>{{ format.description }}</p>
+              <ul>
+                @for (feature of format.features; track feature) {
+                  <li>{{ feature }}</li>
+                }
+              </ul>
+              <div class="actions">
+                <a class="marketing-button" [href]="directory + format.blank" download
+                  appTrackTemplate="template_download"
+                  [parameters]="{ file_name: format.blank, file_type: format.fileType, template_type: 'blank', trade: 'general' }">
+                  Download {{ format.label }}-skabelon
+                </a>
+                <a class="text-link" [href]="directory + format.example" download
+                  [attr.aria-label]="'Hent udfyldt eksempel i ' + format.label"
+                  appTrackTemplate="template_download"
+                  [parameters]="{ file_name: format.example, file_type: format.fileType, template_type: 'example', trade: 'toemrer' }">
+                  Hent udfyldt eksempel
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+        <p class="note">Skabelonerne kan også bruges i de gratis onlineversioner af Word og Excel.</p>
+      </div>
+    </section>
+
+    <section class="content section" aria-labelledby="eksempler">
+      <h2 id="eksempler">Find inspiration til dit næste tilbud</h2>
+      <p>Se færdige tilbudseksempler fra forskellige håndværksfag.</p>
+      <div class="example-grid">
+        @for (example of examples; track example.trade) {
+          <article class="example-card">
+            <app-workspace-icon [name]="example.icon" />
+            <h3>{{ example.label }}</h3>
+            <p>{{ example.title }}</p>
+            <a class="text-link" [href]="directory + example.fileName" target="_blank" rel="noopener"
+              [attr.aria-label]="'Se tilbudseksempel (PDF): ' + example.title + ' (åbner i en ny fane)'"
+              appTrackTemplate="template_download"
+              [parameters]="{ file_name: example.fileName, file_type: 'pdf', template_type: 'example', trade: example.trade }">
+              Se tilbudseksempel (PDF)
+            </a>
+            <a class="trade-link text-link" [routerLink]="['/', example.slug]">Tilbudsprogram til {{ example.audience }}</a>
+          </article>
+        }
+      </div>
+      <p class="note">Eksemplerne indeholder fiktive oplysninger og illustrative priser.</p>
+    </section>
+
+    <section class="section-band" aria-labelledby="vejledning">
+      <div class="content section">
+        <h2 id="vejledning">Sådan laver du et professionelt tilbud</h2>
+        <ol class="step-grid">
+          @for (step of steps; track step.title; let index = $index) {
+            <li>
+              <span class="step-number" aria-hidden="true">0{{ index + 1 }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="content section" aria-labelledby="produkt">
+      <div class="product-panel">
+        <div>
+          <p class="eyebrow">Et smartere alternativ</p>
+          <h2 id="produkt">Brug mindre tid på tilbud. Mere tid på dit håndværk.</h2>
+          <p>Med en tilbudsskabelon skal du selv beskrive opgaverne, finde materialerne og indtaste priserne. Med Hovedet på Sømmet beskriver du blot opgaven, hvorefter AI hjælper dig med at udarbejde et professionelt tilbud.</p>
+        </div>
+        <div>
+          <ul>
+            <li><a routerLink="/ai-tilbudsgenerator">AI-forslag til arbejdsopgaver og materialer.</a></li>
+            <li><a routerLink="/tilbudsberegner">Automatiske prisberegninger.</a></li>
+            <li>Professionelle tilbud med dit eget firmalogo.</li>
+            <li>Kunder, projekter og tilbud samlet ét sted.</li>
+          </ul>
+          <div class="actions">
+            <a class="marketing-button" routerLink="/register" appTrackTemplate="register_click">Prøv gratis</a>
+            <a class="marketing-button secondary" routerLink="/demo" appTrackTemplate="demo_click">Se demo</a>
+          </div>
+          <p class="note">10 gratis AI-forespørgsler. Intet betalingskort.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Ofte stillede spørgsmål</h2>
+      @for (item of questions; track item.question) {
+        <details>
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </section>
+  </main>
+  <footer class="marketing-footer">
+    <app-legal-links />
+    <app-public-brand [tagline]="false" />
+    <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
+    <a routerLink="/login">Log ind</a>
+  </footer>
+</div>

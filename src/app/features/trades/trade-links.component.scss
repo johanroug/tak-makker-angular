@@ -3,7 +3,7 @@
 }
 section {
   padding: 60px var(--trade-links-padding-inline, 24px);
-  color: #20392f;
+  color: var(--site-ink);
 }
 .eyebrow {
   font-size: 10px;
@@ -26,15 +26,16 @@ a {
   padding: 24px;
   color: inherit;
   text-decoration: none;
-  border: 1px solid #cdd4c3;
+  border: 1px solid var(--site-line);
   border-radius: 5px;
   transition: background 0.2s;
 }
-a:hover {
-  background: #e4e8da;
+a:is(:hover, :focus-visible) {
+  background: var(--site-soft);
+  border-color: var(--site-control-line);
 }
 a:focus-visible {
-  outline: 3px solid #b65e37;
+  outline: 3px solid var(--site-accent);
   outline-offset: 4px;
 }
 a > span {
@@ -47,16 +48,13 @@ strong {
   font-size: 24px;
   margin-top: 12px;
 }
-strong span {
-  color: #a05130;
-}
 .other-trades {
   margin-top: 26px;
   padding-left: 16px;
-  border-left: 2px solid #d6b28e;
-  p { margin: 0 0 6px; max-width: 850px; font-size: 14px; line-height: 1.8; color: #526459; }
-  strong { display: inline; margin: 0; font-size: inherit; color: #20392f; }
-  > span { font-size: 12px; color: #6a796b; }
+  border-left: 2px solid var(--site-control-line);
+  p { margin: 0 0 6px; max-width: 850px; font-size: 14px; line-height: 1.8; color: var(--site-muted); }
+  strong { display: inline; margin: 0; font-size: inherit; color: var(--site-ink); }
+  > span { font-size: 12px; color: var(--site-muted); }
 }
 @media (min-width: 800px) {
   section {

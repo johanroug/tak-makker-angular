@@ -116,7 +116,7 @@ small {
   font-size: 20px;
   color: #78716c;
   cursor: pointer;
-  &:hover { background: #eef3e9; color: #12372a; }
+  &:hover { background: var(--site-soft); color: var(--site-ink); }
 }
 button:focus-visible {
   outline: 2px solid #a855f7;

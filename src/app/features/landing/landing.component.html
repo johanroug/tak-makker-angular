@@ -13,7 +13,6 @@
           <a class="marketing-button demo-link" routerLink="/demo">
             <span class="play" aria-hidden="true"><svg class="marketing-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7Z" /></svg></span>
             <span>Prøv AI-demoen</span>
-            <app-workspace-icon class="hero-action-arrow" name="arrowRight" aria-hidden="true" />
           </a>
           <a class="marketing-button hero-register" routerLink="/register">
             <app-workspace-icon name="accountAdd" aria-hidden="true" />
@@ -56,25 +55,15 @@
       </div>
     </section>
     <section class="testing-banner" aria-labelledby="testers-title">
-      <img
-        class="testing-photo"
-        src="/marketing/craft-still-life.jpg"
-        srcset="/marketing/craft-still-life-768.jpg 768w, /marketing/craft-still-life.jpg 1536w"
-        sizes="100vw"
-        alt=""
-        width="1536"
-        height="1024"
-        loading="lazy"
-      />
       <div class="proof-copy">
-      <h2 id="testers-title">Et værktøj skabt til<br />hverdagen i byggebranchen</h2>
+      <h2 id="testers-title">Et værktøj skabt til hverdagen i byggebranchen</h2>
       <ul class="proof-benefits"><li>Til VVS, tømrer, murer, elektriker og flere</li><li>Virker på mobil, tablet og computer</li><li>Professionelt og overskueligt resultat</li></ul>
       <a class="marketing-button orange" routerLink="/register"
-        >Prøv gratis <span aria-hidden="true"><svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
+        >Prøv gratis</a
       >
       <p>Kom gratis i gang. Intet betalingskort kræves.</p>
       </div>
-      <div class="proof-paper" aria-label="Illustrativt eksempel på et tilbud">
+      <div class="proof-paper">
         <app-public-brand [tagline]="false" />
         <h3>Tilbud</h3><p>Renovering af badeværelse</p>
         <dl><div><dt>Arbejdsopgaver</dt><dd>✓ Godkendt</dd></div><div><dt>Materialer</dt><dd>Dine valg</dd></div><div><dt>Timepriser</dt><dd>Du bestemmer</dd></div><div><dt>Betingelser</dt><dd>Dine aftaler</dd></div><div class="proof-total"><dt>Dit tilbud</dt><dd>Klar til PDF</dd></div></dl>
@@ -86,7 +75,7 @@
         <h2 id="trade-focus-title">Dit fag.<br /><em>De rette forslag.</em></h2>
         <p>Vælg virksomhedens fag, og få forslag til opgaver og materialer, der passer til det arbejde, du udfører.</p>
         <p>Er du både VVS’er og maler? Vælg begge fag. Ligger noget uden for dine valgte fag, bliver du gjort opmærksom på det.</p>
-        <a class="trade-focus-link" href="#fag">Find dit fag <span aria-hidden="true">→</span></a>
+        <a class="trade-focus-link" href="#fag">Find dit fag</a>
       </div>
       <div class="trade-focus-example">
         <svg class="trade-illustration" viewBox="0 0 190 220" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -165,7 +154,7 @@
     <app-legal-links />
     <app-public-brand [tagline]="false" />
     <p>Din faglighed. Din virksomhed. Dit tilbud.</p>
-    <a routerLink="/login">Log ind <svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
+    <a routerLink="/login">Log ind </a>
   </footer>
   <dialog #demoDialog class="demo-dialog" aria-labelledby="demo-title">
     <div class="demo-dialog-heading">
@@ -203,7 +192,7 @@
     <p class="demo-note">Tryk på billedet for at se det i fuld størrelse. Eksempeldata er vist.</p>
     </div>
     <div class="demo-dialog-footer">
-    <a class="marketing-button" routerLink="/register">Prøv gratis <svg class="marketing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
+    <a class="marketing-button" routerLink="/register">Prøv gratis </a>
     </div>
   </dialog>
 </div>

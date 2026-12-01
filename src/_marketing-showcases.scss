@@ -10,9 +10,9 @@
     .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .24em; margin: 0 0 24px; }
     h2 { font-size: clamp(32px, 3.3vw, 48px); font-weight: 800; letter-spacing: -1.8px; line-height: 1.12; }
     .trade-focus-copy > p:not(.eyebrow) { font-size: 16px; line-height: 1.6; max-width: none; color: #202b26; margin: 10px 0; }
-    .trade-focus-link { border: 1px solid #163f32; border-radius: 12px; padding: 12px 22px; margin-top: 16px; gap: 24px; font-size: 17px; font-weight: 750; min-height: 48px; box-sizing: border-box; }
-    .trade-focus-link:hover { background: #e8eddd; }
-    .trade-focus-link:focus-visible { outline: 3px solid #ff6908; outline-offset: 4px; }
+    .trade-focus-link { border: 1px solid var(--site-control-line); border-radius: 12px; padding: 12px 22px; margin-top: 16px; gap: 24px; font-size: 17px; font-weight: 750; min-height: 48px; box-sizing: border-box; }
+    .trade-focus-link:hover { background: var(--site-soft); }
+    .trade-focus-link:focus-visible { outline: 3px solid var(--site-accent); outline-offset: 4px; }
     .trade-focus-link span { font-size: 26px; line-height: 1; }
     .trade-focus-example { position: relative; box-sizing: border-box; border-radius: 20px; padding: 30px 32px; }
     .trade-focus-example h3 { font-size: 24px; letter-spacing: -.6px; margin: 20px 0 18px; }
@@ -23,11 +23,11 @@
   }
   .trade-showcase {
     padding-top: 56px;
-    .trade-focus-link { color: white; background: linear-gradient(110deg, #ff790a, #ff5e00); border-color: #ff6908; }
-    .trade-focus-link:hover { background: #e95b00; }
-    .trade-focus-example { background: #fffaf380; color: #103d30; border: 1px solid #ded8cc; box-shadow: 0 8px 16px #49382210, 0 2px 4px #4938220a; padding-right: 210px; min-height: 300px; }
+    .trade-focus-link { color: var(--site-card); background: var(--site-accent); border-color: var(--site-accent); }
+    .trade-focus-link:hover { background: var(--site-accent-hover); }
+    .trade-focus-example { background: var(--site-card); color: #103d30; border: 1px solid var(--site-line); box-shadow: 0 8px 16px #49382210, 0 2px 4px #4938220a; padding-right: 210px; min-height: 300px; }
     .trade-focus-caption { color: #262f29; }
-    .trade-focus-tags span { background: #dce5bf; border: 0; color: #143e30; padding: 6px 14px; font-size: 17px; }
+    .trade-focus-tags span { background: var(--site-soft); border: 0; color: #143e30; padding: 6px 14px; font-size: 17px; }
     .trade-focus-example ul { color: #262f29; }
     .trade-focus-example li::before { color: #285d42; }
     .trade-focus-example > p { color: #262f29; border-color: #cfcbbf; margin-top: 18px; font-size: 15px; line-height: 1.5; }
@@ -35,18 +35,18 @@
   }
   .customer-showcase {
     padding-bottom: 60px;
-    .trade-focus-example { display: grid; grid-template-columns: 100px 1fr; gap: 24px; overflow: hidden; background: radial-gradient(ellipse at top left, #285c45, transparent 65%), linear-gradient(135deg, #103b2d, #174b37); color: #fffdf4; box-shadow: none; }
+    .trade-focus-example { display: grid; grid-template-columns: 100px 1fr; gap: 24px; overflow: hidden; background: var(--site-deep); color: #fffdf4; box-shadow: none; }
     .trade-focus-example::after { content: ''; position: absolute; width: 220px; height: 150px; border-radius: 100% 0 0; background: linear-gradient(130deg, #ffb217, #ff6b00); right: -110px; bottom: -95px; transform: rotate(-20deg); }
     .customer-illustration { align-self: center; width: 88px; height: 128px; }
-    .customer-example-copy { border-left: 1px solid #b8cbb3; padding-left: 26px; }
-    .trade-focus-caption { color: #e6dfae; }
+    .customer-example-copy { border-left: 1px solid #ffffff65; padding-left: 26px; }
+    .trade-focus-caption { color: var(--site-on-deep-accent); }
     .trade-focus-example ul { color: #fffdf4; }
     .trade-focus-example li::before { color: #ff8008; }
-    .customer-flow { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #b8cbb3; padding: 22px 0 0; margin: 0; list-style: none; }
+    .customer-flow { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff65; padding: 22px 0 0; margin: 0; list-style: none; }
     .customer-flow li { display: flex; align-items: center; gap: 9px; padding: 0; margin: 0; font-size: 14px; font-weight: 650; }
     .customer-flow li::before { display: none; }
-    .customer-flow li:not(:last-child)::after { content: '→'; color: #e6dfae; font-size: 24px; margin-left: 5px; }
-    .customer-flow app-workspace-icon { width: 28px; height: 28px; color: #e6dfae; flex-shrink: 0; }
+    .customer-flow li:not(:last-child)::after { content: '→'; color: var(--site-on-deep-accent); font-size: 24px; margin-left: 5px; }
+    .customer-flow app-workspace-icon { width: 28px; height: 28px; color: var(--site-on-deep-accent); flex-shrink: 0; }
   }
 }
 @media (max-width: 1100px) {

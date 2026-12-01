@@ -17,7 +17,6 @@ body { background: var(--brand-cream); color: #082d25; font-family: 'Marketing I
   .marketing-header app-public-brand .wordmark strong { font-size: 26px; }
   .marketing-header app-public-brand .mark, .marketing-header app-public-brand img { width: 60px; height: 60px; }
   .marketing-header nav > a[routerlink='/login'] { border: 1px solid #153f34; border-radius: 14px; padding: 12px 24px; }
-  :is(app-offer-templates, app-hourly-rate) & .marketing-header .marketing-button { color: #122a21 !important; }
   .marketing-footer { color: #315448; }
 }
 app-landing .marketing-page.marketing-page {
@@ -41,38 +40,23 @@ app-landing .marketing-page.marketing-page {
   .value-strip p + p { padding-left: 30px; }
   .value-strip span { font-size: 36px; color: #064335; }
   .value-strip app-workspace-icon { width: 40px; height: 40px; flex: none; }
-  .walkthrough { padding: 42px max(5vw, calc((100vw - 1288px) / 2)) 58px; background: #f7f0e5; }
+  .walkthrough { padding: 42px max(5vw, calc((100vw - 1288px) / 2)) 58px; background: var(--site-soft); }
   .walkthrough h2 { text-align: center; font-size: 42px; letter-spacing: -1.5px; margin-bottom: 10px; }
   .walkthrough-intro { text-align: center; font-size: 20px; margin: 0 0 35px; }
   .steps { gap: 42px; }
-  .step-icon { position: absolute; top: -24px; left: 32%; width: 40px; height: 40px; background: #faf5ec; }
+  .step-icon { position: absolute; top: -24px; left: 32%; width: 40px; height: 40px; background: var(--site-soft); }
   .steps button { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; padding: 26px; border: 1px solid #e4ddd3; border-radius: 20px; background: #fffaf4; box-shadow: var(--brand-shadow); }
-  .steps button:not(:last-child)::after { content: '→'; position: absolute; right: -34px; top: 42%; font-size: 32px; }
   .step-number { grid-row: span 2; align-self: start; justify-content: center; height: 44px; width: 44px; color: #fff; font-size: 22px; background: linear-gradient(120deg, #ff850c, #ff5d00); border: 1px solid white; border-radius: 50%; }
   .step-number i { display: none; }
   .steps strong { font-size: 20px; margin: 4px 0 10px; }
   .steps button > span:last-child { font-size: 14px; line-height: 1.5; color: #122f27; }
   .trade-focus { max-width: 1328px; margin-inline: auto; }
-  .testing-banner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; overflow: hidden; background: #002f24; color: white; padding: 55px max(6.4vw, calc((100vw - 1288px) / 2)); }
-  .testing-banner .testing-photo { opacity: .18; mix-blend-mode: luminosity; }
-  .testing-banner h2 { font-size: 38px; line-height: 1.15; }
-  .proof-copy, .proof-paper { position: relative; z-index: 1; }
-  .proof-copy > p { margin-top: 16px; font-size: 12px; }
-  .proof-benefits { list-style: none; padding: 0; margin: 25px 0; display: grid; gap: 14px; font-size: 19px; }
-  .proof-benefits li::before { content: '✓'; color: #ff6a00; font-size: 26px; font-weight: 800; margin-right: 12px; }
-  .proof-paper { align-self: center; transform: rotate(6deg); background: #fffaf2; color: #063126; padding: 24px 28px; border-radius: 5px; box-shadow: 0 18px 40px #0005; }
-  .proof-paper h3 { font-size: 32px; font-style: italic; margin: 22px 0 6px; }
-  .proof-paper p { margin: 0 0 20px; font-size: 14px; }
-  .proof-paper dl { margin: 0; font-size: 14px; }
-  .proof-paper dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid #dfd8cc; }
-  .proof-paper dd { margin: 0; font-weight: 700; white-space: nowrap; }
-  .proof-paper dl > .proof-total { margin: 12px -12px -8px; padding: 14px 12px; border: 0; background: #ffdfb3; border-radius: 8px; font-weight: 800; font-size: 17px; }
 }
 .marketing-page .trade-hero { background: #00392b; color: #fff; padding-top: 50px; padding-bottom: 60px; border-radius: 0 0 22px 22px; }
 .marketing-page .trade-hero .intro, .marketing-page .trade-hero .breadcrumb { color: #e4eadd; }
 .marketing-page .trade-hero .eyebrow { color: #fff0da; font-size: 13px; }
 .marketing-page .trade-hero .trade-photo { opacity: .5; mix-blend-mode: luminosity; }
-.marketing-page .trade-image-stage { background: #efe5d6; box-shadow: var(--brand-shadow); }
+.marketing-page .trade-image-stage { background: var(--site-soft); box-shadow: var(--site-shadow); }
 .auth-page { background: #f7f0e5; color: #062e25; }
 .auth-page :is(button[type='submit'], .primary) { background: linear-gradient(120deg, #ff780b, #f45b00); border-color: #fa6c12; color: #fff; border-radius: 12px; font-weight: 750; }
 .auth-page .login-card { border-radius: 22px; background: #fffaf4; box-shadow: var(--brand-shadow); }
@@ -80,16 +64,6 @@ app-landing .marketing-page.marketing-page {
 .auth-page .auth-story-copy em { color: #ff6908; font-weight: 800; }
 app-legal { font-family: 'Marketing Inter', Arial, sans-serif; }
 app-legal main { background: #fffaf4; border-color: #e4dace; box-shadow: var(--brand-shadow); }
-app-shell {
-  .header-shell.header-shell { background: linear-gradient(115deg, #003c2c, #002b22); color: #fff; border-bottom: 0; padding: 18px 24px; }
-  .header-shell .header-payoff { color: #dae6d5; }
-  .header-shell .project-picker { border-color: #a1b6a380; background: #ffffff0d; color: #fff; border-radius: 14px; }
-  .header-shell .project-selector { color: #fff; background: transparent; }
-  .project-selector option { color: #12372a; background: #fffaf3; }
-  .header-shell .header-account, .header-shell .menu-toggle, .header-shell .header-subscription { color: #fff; background: #ffffff12; border-color: #ffffff30; }
-  .header-shell .new-project-button { background: #ff6909; border-color: #ff8c37; color: #fff; border-radius: 12px; }
-}
-.workspace-accent { display: none; }
 .project-workspace.project-workspace {
   background: #f4ede1;
   .project-shell { max-width: 1900px; padding: 18px 20px 32px; }
@@ -118,10 +92,10 @@ app-offer-detail .offer-page {
   .download-pdf-button { background: linear-gradient(115deg, #ff790c, #f45b00); border-color: #ff7e1e; border-radius: 12px; }
 }
 app-new-project-dialog .start-dialog {
-  border-radius: 22px; background: #fffaf4; border-color: #e3dacb;
+  border-radius: 22px; background: var(--site-card); border-color: var(--site-line);
   .continue-button { background: linear-gradient(115deg, #ff790c, #f45b00); border-color: #ff7e1e; border-radius: 12px; color: white; }
 }
-.project-workspace app-project-tools .tool-dialog { background: #fffaf4; border-color: #e3dacb; border-radius: 20px; }
+.project-workspace app-project-tools .tool-dialog { background: var(--site-card); border-color: var(--site-line); border-radius: 20px; }
 .project-workspace app-project-tools .tool-dialog button.primary { background: linear-gradient(115deg, #ff790c, #f45b00); color: white; border-color: #ff7e1e; }
 .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft {
   display: block; padding: 0; border: 0; background: transparent; box-shadow: none;
@@ -145,7 +119,7 @@ app-new-project-dialog .start-dialog {
   .line-actions-menu[open] { z-index: 6; }
   .line-actions-menu > summary { display: grid; place-items: center; width: 28px; height: 32px; list-style: none; cursor: pointer; border: 1px solid #e9e3d9; border-radius: 8px; background: white; font-size: 20px; }
   .line-actions-menu > summary::-webkit-details-marker { display: none; }
-  .line-actions-menu app-line-review { position: absolute; right: 0; top: 38px; min-width: 190px; padding: 12px; border: 1px solid #e1d8ca; border-radius: 12px; background: #fffaf4; box-shadow: var(--brand-shadow); }
+  .line-actions-menu app-line-review { position: absolute; right: 0; top: 38px; min-width: 190px; padding: 12px; border: 1px solid var(--site-line); border-radius: 12px; background: var(--site-card); box-shadow: var(--site-menu-shadow); }
   .line-actions-menu .line-review { display: grid; gap: 10px; }
   .line-actions-menu .review-actions { justify-content: flex-start; }
   .draft-fields.work-columns, .draft-column-headings.work-columns { grid-template-columns: minmax(0, 1fr) 60px 54px 78px; gap: 6px; }
@@ -153,7 +127,7 @@ app-new-project-dialog .start-dialog {
   .draft-fields input { border-color: #ddd6ca; border-radius: 9px; background: #fffcf8; }
   .draft-fields.work-columns input[type='number'], .draft-fields.material-columns input:not([type='checkbox']), .draft-fields.work-columns .draft-name input { border: 1px solid #ddd6ca; border-radius: 9px; background: #fffcf8; text-align: left; }
   .draft-fields .draft-name input { text-align: left; }
-  .draft-fields .draft-name input:hover, .draft-fields .draft-name input:focus { border-color: #aabaae !important; background: #fff !important; }
+  .draft-fields .draft-name input:hover, .draft-fields .draft-name input:focus { border-color: var(--site-control-line) !important; background: #fff !important; }
   .draft-fields .draft-name input { font-size: 14px; font-weight: 650; }
   .draft-line-total { color: #0b2c23; font-size: 13px; font-weight: 750; }
   .column-total { border: 0; border-radius: 12px; padding: 14px 12px; margin-top: 18px; background: #e7eed8; color: #063d29; font-size: 14px; }
@@ -184,14 +158,6 @@ app-new-project-dialog .start-dialog {
   .finalize-buttons .history-link { display: flex; justify-content: center; width: 100%; min-height: 46px; padding: 10px; border: 1px solid #315943; border-radius: 12px; background: transparent; color: #0d3b2b; text-decoration: none; }
 }
 @media (min-width: 1200px) {
-  .project-workspace.project-workspace { position: relative; }
-  .project-workspace .workspace-accent,
-  app-projects > .workspace-accent {
-    display: block; position: absolute; inset: 0 auto 0 0; width: 54px; pointer-events: none;
-    background: repeating-linear-gradient(115deg, #003326 0 180px, #1f614c 181px, #003326 350px);
-    &::after { content: ''; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(120deg, #ff9c12, #ff6508); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-  }
-  .project-workspace.project-workspace .project-shell { padding-left: 70px; }
   .project-workspace.project-workspace .project-layout { grid-template-columns: clamp(280px, 22vw, 360px) minmax(0, 1fr); gap: 14px; }
   .project-workspace.project-workspace .project-layout > app-project-sidebar { grid-column: 1; top: 18px; height: calc(100dvh - 145px); }
   .project-workspace .project-main { grid-column: 2; }
@@ -218,7 +184,6 @@ app-new-project-dialog .start-dialog {
   .project-layout:not([data-mobile-section='offer']) .quotation-summary { display: none; }
   .project-layout[data-mobile-section='offer'] .quotation-editor { display: none; }
   .project-workspace .project-main { grid-column: auto; }
-  app-shell .header-shell { padding: 12px 14px; }
 }
 @media (min-width: 801px) and (max-width: 1000px) {
   app-landing .marketing-page.marketing-page {
@@ -261,12 +226,7 @@ app-new-project-dialog .start-dialog {
     .walkthrough-intro { font-size: 16px; }
     .steps { grid-template-columns: 1fr; gap: 18px; }
     .steps button { padding: 22px; }
-    .steps button::after { display: none; }
     .steps strong { font-size: 19px; }
-    .testing-banner h2 { font-size: 32px; }
-    .testing-banner { grid-template-columns: 1fr; gap: 34px; padding: 40px 24px; }
-    .proof-benefits { font-size: 15px; }
-    .proof-paper { max-width: 430px; width: 100%; justify-self: center; transform: rotate(3deg); padding: 22px; }
   }
 }
 @media (min-width: 801px) and (max-width: 1050px) {

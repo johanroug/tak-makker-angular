@@ -1,0 +1,406 @@
+app-shell {
+  --workspace-bg: #f0f3fc;
+  --workspace-card: var(--site-card);
+  --workspace-input: var(--site-input);
+  --workspace-soft: #e6ecfa;
+  --workspace-line: var(--site-line);
+  --workspace-control-line: var(--site-control-line);
+  --workspace-ink: #122447;
+  --workspace-muted: var(--site-muted);
+  --workspace-accent: #4759a6;
+  --workspace-focus: #4759a6;
+  --workspace-deep: #1c3356;
+  --workspace-action: #ff7417;
+  --workspace-action-hover: #ff8e43;
+  --workspace-warm: #fff5ed;
+  --workspace-warm-ink: #993700;
+  --workspace-success: #e1ece1;
+  --workspace-success-ink: #164825;
+  --workspace-radius: 14px;
+  --workspace-shadow: var(--site-shadow);
+  --workspace-width: 1600px;
+  --workspace-gutter: clamp(16px, 3vw, 32px);
+  --workspace-title: clamp(30px, 4vw, 48px);
+}
+
+app-shell .workspace-shell {
+  .header-shell {
+    background: var(--workspace-deep);
+    border-bottom: 1px solid var(--workspace-deep);
+    color: var(--workspace-card);
+    padding: 8px var(--workspace-gutter);
+  }
+
+  .app-header {
+    max-width: var(--workspace-width);
+    margin-inline: auto;
+  }
+
+  .header-shell .project-picker {
+    background: #ffffff14;
+    border-color: #ffffff65;
+    border-radius: 7px;
+    color: var(--workspace-ink);
+  }
+
+  .header-shell .project-selector {
+    color: var(--workspace-card);
+    min-height: 42px;
+    background-image: none;
+
+    @media (min-width: 768px) {
+      padding-right: 12px;
+
+      &::after {
+        content: '';
+        width: 7px;
+        height: 7px;
+        flex: none;
+        margin-left: auto;
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        rotate: 45deg;
+      }
+    }
+  }
+
+  .header-shell :is(.header-account, .menu-toggle, .header-customers) {
+    background: #ffffff14;
+    border-color: #ffffff65;
+    border-radius: 7px;
+    color: var(--workspace-card);
+
+    &:hover { background: #ffffff29; }
+  }
+
+  .header-shell .project-picker:hover { background: #ffffff29; }
+
+  .header-shell .new-project-button {
+    background: var(--workspace-action);
+    border-radius: 7px;
+    color: var(--workspace-ink);
+    line-height: 1;
+
+    &:hover { background: var(--workspace-action-hover); }
+  }
+
+  .activity-notice {
+    color: var(--workspace-muted);
+  }
+
+  .project-dropdown {
+    background: var(--site-card);
+    border-color: var(--site-line);
+    color: var(--site-ink);
+
+    input { background: var(--site-input); border-color: var(--site-control-line); }
+    .project-result { color: var(--site-ink); }
+    .project-result[aria-current='page'] { background: var(--site-soft); }
+    .project-result:is(:hover, :focus-visible) { background: var(--site-hover); }
+  }
+
+  :is(.customers-page, .activity-page, .users-page, .offer-page, .company-profile) {
+    max-width: calc(var(--workspace-width) + 2 * var(--workspace-gutter));
+    padding: clamp(24px, 4vw, 44px) var(--workspace-gutter) 40px;
+    background: transparent;
+    color: var(--workspace-ink);
+
+    h1 {
+      font-size: var(--workspace-title);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+    }
+
+    .eyebrow {
+      color: var(--workspace-accent);
+      letter-spacing: .14em;
+    }
+  }
+
+  :is(.customers-page, .activity-page, .users-page, .company-profile) :is(
+    .customer-row, .customer-panel, .timeline, .stats > div, .user-list, .profile-section
+  ) {
+    border-color: var(--workspace-line);
+    border-radius: var(--workspace-radius);
+    background: var(--workspace-card);
+    box-shadow: var(--workspace-shadow);
+  }
+
+  .customers-page .expand {
+    background: transparent;
+  }
+
+  .activity-page .stats > div,
+  .customers-page .offer-status {
+    background: var(--workspace-soft);
+  }
+
+  .company-profile .profile-card {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  :is(.customers-page, .activity-page, .users-page, .company-profile) :is(
+    input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select
+  ) {
+    background: var(--workspace-input);
+    border-color: var(--workspace-control-line);
+    border-radius: 7px;
+  }
+
+  .customers-page :is(button.primary, .new-customer-project),
+  .activity-page button,
+  .users-page button:not(.secondary, .danger),
+  .company-profile button[type='submit'],
+  .offer-page .download-pdf-button,
+  .project-workspace app-project-tools .tool-dialog button.primary {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    border-radius: 7px;
+    color: var(--workspace-card);
+
+    &:hover:not(:disabled) {
+      background: var(--site-accent-hover);
+      color: var(--workspace-card);
+    }
+  }
+
+  .offer-page .summary-card {
+    background: var(--workspace-deep);
+    border-color: var(--workspace-deep);
+    border-radius: var(--workspace-radius);
+    color: var(--workspace-card);
+
+    .summary-eyebrow { color: var(--workspace-card); }
+    .summary-total { font-variant-numeric: tabular-nums; }
+    :is(.summary-total > span, .tax-label, .summary-breakdown span, .download-note) { color: inherit; }
+    .summary-breakdown { border-color: #ffffff47; }
+    .download-pdf-button {
+      background: var(--workspace-card);
+      color: var(--workspace-ink);
+
+      span { color: inherit; }
+      &:hover:not(:disabled) { background: var(--workspace-soft); }
+    }
+  }
+
+  .offer-page .status-controls {
+    background: var(--workspace-card);
+    border-color: var(--workspace-line);
+    box-shadow: var(--workspace-shadow);
+
+    select {
+      background: var(--site-input);
+      border-color: var(--site-control-line);
+      color: var(--site-ink);
+    }
+  }
+
+  .project-workspace {
+    background: var(--workspace-bg);
+    color: var(--workspace-ink);
+
+    .project-shell { padding-inline: var(--workspace-gutter); }
+
+    .workspace-heading h1 { color: var(--workspace-ink); }
+
+    .heading-actions :is(.project-details-button, .history-button, .tools-menu > summary) {
+      background: var(--workspace-input);
+      border-color: var(--workspace-control-line);
+      color: var(--workspace-ink);
+      box-shadow: var(--workspace-shadow);
+
+      &:hover { background: var(--workspace-soft); }
+    }
+
+    .heading-actions .history-button > span { color: var(--workspace-warm-ink); }
+
+    :is(.conversation-rail, .conversation-heading, .conversation-body) {
+      background: var(--workspace-card);
+      border-color: var(--workspace-line);
+    }
+
+    .conversation-rail {
+      --chat-ink: var(--workspace-ink);
+      --chat-line: var(--workspace-line);
+      --chat-paper: var(--workspace-input);
+      border-radius: var(--workspace-radius);
+      box-shadow: var(--workspace-shadow);
+
+      .conversation-heading {
+        background: linear-gradient(115deg, var(--workspace-card) 60%, var(--workspace-soft));
+        color: var(--workspace-ink);
+      }
+
+      :is(.heading-houses, .usage-label, .message-meta time, .composer-row textarea) {
+        color: var(--workspace-muted);
+      }
+
+      .subscription-link {
+        background: var(--workspace-soft);
+        border-color: var(--workspace-control-line);
+        color: var(--workspace-ink);
+      }
+    }
+
+    :is(.conversation-eyebrow, .workspace-heading > div:first-child > p) { color: var(--workspace-accent); }
+    .conversation-rail .chat-card {
+      color: var(--workspace-ink);
+      overflow-wrap: break-word;
+      word-break: normal;
+      line-height: 1.45;
+    }
+    .conversation-rail .chat-message:not(.chat-message-user) .chat-card {
+      background: var(--workspace-warm);
+      border-color: #f1dfd2;
+      box-shadow: var(--workspace-shadow);
+    }
+    .conversation-rail .chat-message-user .chat-card { background: var(--workspace-soft); }
+    .conversation-rail .question-number { background: var(--workspace-action); color: var(--workspace-ink); }
+    .conversation-rail .chat-questions li { gap: 5px; }
+    .conversation-rail .chat-questions app-workspace-icon {
+      background: #ffe8d9;
+      color: var(--workspace-warm-ink);
+    }
+    .conversation-rail .chat-form {
+      background: var(--workspace-input);
+      color: var(--workspace-ink);
+    }
+    .conversation-rail .composer-row button[type='submit']:not(:disabled) {
+      background: var(--workspace-action);
+      color: var(--workspace-ink);
+
+      &:hover { background: var(--workspace-action-hover); }
+    }
+
+    app-offer-preview .offer-preview.compact-draft.board-draft {
+      :is(.quotation-editor, .quotation-summary) {
+        background: var(--workspace-card);
+        border-color: var(--workspace-line);
+        border-radius: var(--workspace-radius);
+        box-shadow: var(--workspace-shadow);
+        color: var(--workspace-ink);
+      }
+
+      .quotation-tabs { background: var(--workspace-soft); }
+      .quotation-tabs button[aria-selected='true'] {
+        background: var(--workspace-card);
+        border-bottom-color: var(--workspace-action);
+      }
+      .quotation-tabs button { color: var(--workspace-ink); }
+
+      .draft-row {
+        background: var(--workspace-input);
+        border-color: var(--workspace-line);
+        box-shadow: var(--workspace-shadow);
+      }
+
+      .draft-trade-heading { background: var(--workspace-soft); }
+      .column-total { background: var(--workspace-success); color: var(--workspace-success-ink); }
+      .draft-add-line button { background: var(--workspace-deep); }
+      :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--workspace-ink); }
+      .quotation-summary-heading { border-color: var(--workspace-line); }
+
+      .draft-fields :is(input[type='number'], input[type='text']) {
+        border-color: var(--workspace-control-line);
+        background: var(--workspace-input);
+      }
+
+      @media (min-width: 901px) {
+        .work-columns :is(.draft-hours-input, .draft-rate, .draft-line-total),
+        .draft-column-headings.work-columns > :not(:first-child) {
+          text-align: right;
+          font-variant-numeric: tabular-nums;
+        }
+
+      }
+
+      .draft-price-details { background: transparent; }
+      .quotation-summary-heading > span {
+        background: var(--workspace-soft);
+        color: var(--workspace-ink);
+      }
+
+      .pricing-row {
+        border-bottom: 1px solid var(--workspace-line);
+        color: var(--workspace-muted);
+        font-variant-numeric: tabular-nums;
+
+        strong { color: var(--workspace-ink); }
+      }
+
+      .quotation-grand-total {
+        display: grid;
+        gap: 6px;
+        margin: 0 0 12px;
+        background: var(--workspace-deep);
+        color: var(--workspace-card);
+
+        > span {
+          color: var(--workspace-card);
+          font-size: .72rem;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+        }
+
+        strong {
+          color: inherit;
+          font-size: 1.65rem;
+          line-height: 1.1;
+          letter-spacing: -.035em;
+          font-variant-numeric: tabular-nums;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .finalize-buttons button:not(.history-link), .view-offer-button {
+        background: var(--workspace-ink);
+        border-color: var(--workspace-ink);
+        border-radius: 7px;
+      }
+
+      .offer-footer .draft-readiness:not(.is-ready) {
+        background: var(--workspace-warm);
+        border-color: #f4dbc8;
+        color: var(--workspace-warm-ink);
+      }
+
+      .finalize-buttons button:not(.history-link) {
+        background: var(--workspace-action);
+        border-color: var(--workspace-action);
+        color: var(--workspace-ink);
+
+        &:hover:not(:disabled) { background: var(--workspace-action-hover); }
+        &:disabled {
+          background: var(--workspace-soft);
+          border-color: var(--workspace-line);
+          color: var(--workspace-muted);
+          opacity: 1;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .route-content :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--workspace-focus);
+    outline-offset: 3px;
+  }
+
+  .header-shell :is(.header-account, .menu-toggle, .header-customers, .new-project-button, .project-selector, .header-identity a):focus-visible {
+    outline: 2px solid var(--site-on-deep-accent);
+    outline-offset: 3px;
+  }
+}
+
+app-shell app-new-project-dialog .start-dialog .continue-button {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  border-radius: 7px;
+  color: var(--workspace-card);
+
+  &:hover:not(:disabled) { background: var(--site-accent-hover); }
+}

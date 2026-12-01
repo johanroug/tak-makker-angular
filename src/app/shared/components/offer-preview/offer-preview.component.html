@@ -247,6 +247,12 @@
   <aside class="quotation-summary" aria-label="Tilbudsoverblik" tabindex="-1">
     <header class="quotation-summary-heading"><h2><app-workspace-icon name="offers" />Tilbud</h2><span>{{ demo() || missingRequirements.length ? 'Udkast' : 'Klar' }}</span></header>
   <section class="draft-details draft-price-details" aria-label="Prisoversigt og moms">
+    <ng-template #grandTotal>
+      <div class="quotation-grand-total"><span>I alt inkl. moms</span><strong>{{ total | number: '1.0-2' : 'da' }} kr.</strong></div>
+    </ng-template>
+    @if (!demo()) {
+      <ng-container [ngTemplateOutlet]="grandTotal" />
+    }
     <div class="pricing-row">
       <span>Arbejde</span><strong>{{ laborTotal | number: '1.0-2' : 'da' }} kr.</strong>
     </div>
@@ -259,7 +265,9 @@
     <div class="pricing-row">
       <span>Moms (25%)</span><strong>{{ vatAmount | number: '1.0-2' : 'da' }} kr.</strong>
     </div>
-    <div class="quotation-grand-total"><span>I alt inkl. moms</span><strong>{{ total | number: '1.0-2' : 'da' }} kr.</strong></div>
+    @if (demo()) {
+      <ng-container [ngTemplateOutlet]="grandTotal" />
+    }
   </section>
 
   <div #offerFooter class="offer-footer">
@@ -285,7 +293,7 @@
         @for (issue of missingRequirements; track issue.key) {
           <li>
             @if (issue.action) {
-              <button type="button" (click)="fixRequirement(issue)"><span>{{ issue.label }}</span><span aria-hidden="true">→</span></button>
+              <button type="button" (click)="fixRequirement(issue)"><span>{{ issue.label }}</span></button>
             } @else {
               {{ issue.label }}
             }
@@ -348,7 +356,7 @@
           [title]="canFinalizeOffer ? '' : finalizeDisabledReason"
           (click)="finalizeOffer()"
         >
-          {{ isFinalizing() ? 'Færdiggør…' : 'Færdiggør tilbud' }} <span aria-hidden="true">→</span>
+          {{ isFinalizing() ? 'Færdiggør…' : 'Færdiggør tilbud' }}
         </button>
         </div>
       </div>

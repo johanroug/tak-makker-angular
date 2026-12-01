@@ -1,4 +1,5 @@
 @use './route-motion';
+@use './site-palette';
 @use './workspace-theme';
 @use './public-pages';
 @use './reference-design';
@@ -10,3 +11,5 @@
 @use './offer-readiness';
 @use './modal-layout';
 @use './new-project-composer';
+@use './workspace-design';
+@use './public-palette';

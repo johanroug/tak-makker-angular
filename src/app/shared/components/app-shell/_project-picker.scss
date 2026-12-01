@@ -1,6 +1,6 @@
 .project-picker {
   position: relative;
-  border: 1px solid #dce2da;
+  border: 1px solid var(--site-line);
   border-radius: 9px;
   background: #fff;
   min-width: 0;
@@ -34,20 +34,20 @@
   width: min(420px, calc(100vw - 28px));
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid #dce2da;
+  border: 1px solid var(--site-line);
   border-radius: 14px;
-  background: #fffaf3;
-  color: #12372a;
-  box-shadow: 0 12px 32px #082f2630;
+  background: var(--site-card);
+  color: var(--site-ink);
+  box-shadow: var(--site-menu-shadow);
   input {
     box-sizing: border-box;
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #a1b6a3;
+    border: 1px solid var(--site-control-line);
     border-radius: 8px;
     background: #fff;
-    color: #12372a;
+    color: var(--site-ink);
     font: inherit;
     font-size: 16px;
   }
@@ -65,13 +65,14 @@
   gap: 3px;
   padding: 10px 12px;
   border-radius: 8px;
-  color: #12372a;
+  color: var(--site-ink);
   text-decoration: none;
   font-size: 14px;
   overflow-wrap: anywhere;
-  &:hover, &[aria-current='page'] { background: #e6eedf; }
+  &[aria-current='page'] { background: var(--site-soft); }
+  &:is(:hover, :focus-visible) { background: var(--site-hover); }
 }
-.project-number { color: #52664f; font-size: 12px; }
+.project-number { color: var(--site-muted); font-size: 12px; }
 .project-empty { margin: 0; padding: 16px 12px; font-size: 14px; }
 .project-selector:focus-visible {
   outline: 2px solid #2574b8;

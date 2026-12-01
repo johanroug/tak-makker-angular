@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { DecimalPipe, registerLocaleData } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet, registerLocaleData } from '@angular/common';
 import localeDa from '@angular/common/locales/da';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -42,7 +42,7 @@ type EditableDetails = {
 
 @Component({
   selector: 'app-offer-preview',
-  imports: [ReactiveFormsModule, DecimalPipe, WorkspaceIcon, ProjectCustomer],
+  imports: [ReactiveFormsModule, DecimalPipe, NgTemplateOutlet, WorkspaceIcon, ProjectCustomer],
   templateUrl: './offer-preview.component.html',
   styleUrl: './offer-preview.component.scss',
 })

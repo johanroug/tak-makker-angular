@@ -12,7 +12,7 @@ import { WorkspaceIcon } from '../components/workspace-icon.component';
         <h2 id="customers-title">Styr på kunderne.<br /><em>Mere tid til håndværket.</em></h2>
         <p>Saml kontaktoplysninger, projekter og tilbudsstatus i ét overblik. Find kunden, og fortsæt arbejdet, hvor du slap.</p>
         <p>Skal du lave mere for samme kunde? Opret et nyt projekt til kunden, og slip for at indtaste kontaktoplysningerne igen. Kundeoplysningerne følger med til tilbuddet.</p>
-        <a class="trade-focus-link" routerLink="/register">Prøv gratis <span aria-hidden="true">→</span></a>
+        <a class="trade-focus-link" routerLink="/register">Prøv gratis</a>
       </div>
       <div class="trade-focus-example">
         <svg class="customer-illustration" viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

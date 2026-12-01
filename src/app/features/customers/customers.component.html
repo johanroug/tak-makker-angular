@@ -53,13 +53,12 @@
           <div class="panel-title"><span class="section-icon" aria-hidden="true"><app-workspace-icon name="projects" /></span><div><h2 id="customer-projects-heading">Kundens projekter</h2><p class="panel-caption">Åbn et projekt for at arbejde videre.</p></div></div>
           @if (detailProjects().length) { <span class="project-total">{{ detailProjects()[0].total_count }} {{ detailProjects()[0].total_count === 1 ? 'projekt' : 'projekter' }}</span> }
         </div>
-        @if (detailProjects().length) { <div class="project-columns" aria-hidden="true"><span>Projekt</span><span>Arbejdsadresse</span><span>Seneste tilbud</span><span></span></div> }
+        @if (detailProjects().length) { <div class="project-columns" aria-hidden="true"><span>Projekt</span><span>Arbejdsadresse</span><span>Seneste tilbud</span></div> }
         @for (project of detailProjects(); track project.id) {
           <a class="project-link" [routerLink]="['/projects',project.id]">
             <span class="project-identity"><span class="project-number">{{ project.project_number }}</span><strong>{{ project.title || 'Projekt uden titel' }}</strong></span>
             <small class="project-address">{{ project.work_address?.trim() || customerAddress(c) || 'Adresse ikke angivet' }}</small>
             <span class="offer-status" [attr.data-status]="project.offer_status || 'none'" aria-label="Tilbudsstatus"><span class="status-dot" aria-hidden="true"></span>{{ project.offer_status ? offerStatusLabel(project.offer_status) : 'Intet tilbud' }}</span>
-            <span class="project-arrow" aria-hidden="true"><app-workspace-icon name="chevron" /></span>
           </a>
         } @empty { @if (!projectsLoading() && !projectsError()) { <div class="projects-empty"><app-workspace-icon name="projects" aria-hidden="true" /><h3>Klar til det første projekt</h3><p>Opret et projekt, så samler vi kundens arbejde og tilbud her.</p><button type="button" (click)="newProject()">＋ Opret projekt til kunden</button></div> } }
         @if (projectOffset() > 0 || projectOffset() + detailProjects().length < (detailProjects()[0]?.total_count ?? 0)) {
@@ -75,12 +74,12 @@
     <div class="customer-list">
       @for (row of rows(); track row.id) {
         <article class="customer-row">
-          <div class="row-heading"><button class="expand" type="button" [attr.aria-expanded]="expanded() === row.id" (click)="expand(row.id)"><span aria-hidden="true">{{ expanded() === row.id ? '−' : '＋' }}</span><span><strong>{{ row.name }}</strong><small>{{ customerAddress(row) || 'Ingen kontaktadresse' }}</small></span><span class="project-count">{{ row.project_count }} projekter</span></button><a class="detail-link" [routerLink]="['/customers',row.id]">Kundedetaljer →</a></div>
+          <div class="row-heading"><button class="expand" type="button" [attr.aria-expanded]="expanded() === row.id" (click)="expand(row.id)"><span aria-hidden="true">{{ expanded() === row.id ? '−' : '＋' }}</span><span><strong>{{ row.name }}</strong><small>{{ customerAddress(row) || 'Ingen kontaktadresse' }}</small></span><span class="project-count">{{ row.project_count }} projekter</span></button><a class="detail-link" [routerLink]="['/customers',row.id]">Kundedetaljer</a></div>
           @if (row.possible_duplicate) { <a class="duplicate-note" [routerLink]="['/customers',row.id]">Mulig dublet · gennemgå</a> }
           @if (expanded() === row.id) {
             <div class="expanded-projects">
               @for (project of expandedProjects(); track project.id) {
-                <a class="project-link" [class.search-match]="!!query.value && project.matches" [routerLink]="['/projects',project.id]"><span>{{ project.project_number }}</span><strong>{{ project.title || 'Projekt uden titel' }}</strong><small>{{ project.work_address?.trim() || customerAddress(row) }}</small><span class="offer-status" aria-label="Tilbudsstatus">{{ project.offer_status ? offerStatusLabel(project.offer_status) : 'Intet tilbud' }}</span><span aria-hidden="true">→</span></a>
+                <a class="project-link" [class.search-match]="!!query.value && project.matches" [routerLink]="['/projects',project.id]"><span>{{ project.project_number }}</span><strong>{{ project.title || 'Projekt uden titel' }}</strong><small>{{ project.work_address?.trim() || customerAddress(row) }}</small><span class="offer-status" aria-label="Tilbudsstatus">{{ project.offer_status ? offerStatusLabel(project.offer_status) : 'Intet tilbud' }}</span></a>
               } @empty { @if (!projectsLoading() && !projectsError()) { <p>Ingen projekter endnu.</p> } }
               @if (projectsLoading()) { <p role="status">Henter projekter…</p> }
               @if (projectsError()) { <p role="alert">{{ projectsError() }}</p><button type="button" (click)="loadExpanded()">Prøv igen</button> }

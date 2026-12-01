@@ -14,7 +14,7 @@
   gap: 20px 28px;
   border: 1px solid #c7d4ca;
   border-radius: 16px;
-  background: #faf5ec;
+  background: var(--site-card);
   color: #12372a;
   box-shadow: 0 8px 30px #12372a26;
   font: 400 .9375rem / 1.55 'Marketing Inter', Arial, sans-serif;
@@ -29,13 +29,13 @@ button {
   padding: 8px 14px;
   border: 1px solid #12372a;
   border-radius: 8px;
-  background: #e7eee6;
+  background: var(--site-soft);
   color: #12372a;
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
-button:hover { background: #d7e4d6; }
+button:hover { background: var(--site-soft); }
 .close-settings { border-color: transparent; background: transparent; text-decoration: underline; }
 :is(button, a, h2):focus-visible { outline: 2px solid #854627; outline-offset: 3px; }
 

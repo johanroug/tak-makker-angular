@@ -79,7 +79,7 @@
           <div class="template-empty">
             <div class="empty-symbol"><app-workspace-icon name="tasks" /></div>
             <div><h3>Din erfaring er værd at gemme.</h3><p>Gem de opgaver, du bruger igen og igen, fra et projekt. Så er næste tilbud allerede godt på vej.</p>
-              <button type="button" class="empty-start" (click)="mode.set('empty')">Start et tomt projekt <span aria-hidden="true">→</span></button>
+              <button type="button" class="empty-start" (click)="mode.set('empty')">Start et tomt projekt</button>
             </div>
           </div>
         }
@@ -101,7 +101,7 @@
       <button [type]="mode() === 'ai' ? 'submit' : 'button'" [attr.form]="mode() === 'ai' ? 'new-project-form' : null"
         class="continue-button"
         [disabled]="speechBusy() || photos()?.working() || (mode() === 'ai' ? !prompt.value.trim() : !billing.subscriberAccess() || mode() === 'template' && (!templateId.value || templatesLoading() || !!templatesError()))"
-        (click)="mode() !== 'ai' ? continue() : null">{{ mode() === 'ai' ? (error() ? 'Prøv igen' : 'Fortsæt') : 'Opret projekt' }}<span aria-hidden="true">→</span></button>
+        (click)="mode() !== 'ai' ? continue() : null">{{ mode() === 'ai' ? (error() ? 'Prøv igen' : 'Fortsæt') : 'Opret projekt' }}</button>
     </div>
     </div>
 </dialog>

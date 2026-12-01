@@ -50,29 +50,25 @@
       @if (summary.updatedWorkItems) {
         <button type="button" (click)="openTab.emit('tasks')">
           {{ summary.updatedWorkItems }} {{ summary.updatedWorkItems === 1 ? 'opgave opdateret' : 'opgaver opdateret' }}
-          <span aria-hidden="true">→</span>
         </button>
       }
       @if (summary.updatedMaterials) {
         <button type="button" (click)="openTab.emit('materials')">
           {{ summary.updatedMaterials }} {{ summary.updatedMaterials === 1 ? 'materiale opdateret' : 'materialer opdateret' }}
-          <span aria-hidden="true">→</span>
         </button>
       }
       @if (summary.workItems) {
         <button type="button" (click)="openTab.emit('tasks')">
           {{ summary.workItems }} {{ summary.workItems === 1 ? 'ny opgave' : 'nye opgaver' }}
-          <span aria-hidden="true">→</span>
         </button>
       }
       @if (summary.materials) {
         <button type="button" (click)="openTab.emit('materials')">
           {{ summary.materials }} {{ summary.materials === 1 ? 'nyt materiale' : 'nye materialer' }}
-          <span aria-hidden="true">→</span>
         </button>
       }
       <button type="button" class="conversation-link" (click)="openTab.emit('chat')">
-        Se samtalen <span aria-hidden="true">→</span>
+        Se samtalen
       </button>
     </div>
     @if (summary.materialPrices || summary.materialQuantities || summary.materialUnits || summary.workHours) {

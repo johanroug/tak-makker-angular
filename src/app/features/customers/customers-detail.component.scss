@@ -37,11 +37,11 @@
   .projects-panel { padding-bottom: 12px; }
   .projects-panel .panel-heading { margin-bottom: 24px; }
   .project-total { padding: 5px 10px; border: 1px solid #e4e9df; border-radius: 7px; background: #f8f9f5; font-size: 11px; font-weight: 600; color: #718067; white-space: nowrap; }
-  .project-columns, .projects-panel .project-link { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 140px 26px; align-items: center; gap: 20px; }
+  .project-columns, .projects-panel .project-link { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 140px; align-items: center; gap: 20px; }
   .project-columns { padding: 0 12px 11px; border-bottom: 1px solid #e7ebe2; color: #8c9586; font-size: 10px; font-weight: 650; letter-spacing: .04em; }
   .projects-panel .project-link { margin: 0 -2px; padding: 17px 14px; border-bottom: 1px solid #eef0e9; border-radius: 8px; transition: background-color .15s; }
   .projects-panel .project-link:last-of-type { border-bottom-color: transparent; }
-  .projects-panel .project-link:hover { background: #f5f8f0; }
+  .projects-panel .project-link:is(:hover, :focus-visible) { background: var(--workspace-soft); }
   .project-identity { display: grid; gap: 4px; min-width: 0; }
   .project-number { font-size: 10px; font-weight: 500; color: #8b9686; font-variant-numeric: tabular-nums; }
   .project-identity strong { font-size: 14px; font-weight: 650; line-height: 1.4; }
@@ -52,9 +52,6 @@
   .offer-status[data-status='sent'] { color: #4b6d87; background: #ecf2f7; }
   .offer-status[data-status='accepted'] { color: #297455; background: #e6f3eb; }
   .offer-status[data-status='rejected'] { color: #9b5c4d; background: #f8ede8; }
-  .project-arrow { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: #8f9b84; }
-  .project-arrow app-workspace-icon { width: 16px; height: 16px; }
-  .project-link:hover .project-arrow { color: #2f5536; background: #e6eddc; }
   .pagination { padding: 12px 0 4px; }
   .projects-empty { text-align: center; padding: 30px 12px; color: #7c8875; }
   .projects-empty > app-workspace-icon { display: block; width: 32px; height: 32px; margin: 0 auto 14px; }
@@ -62,7 +59,7 @@
   .projects-empty p { font-size: 13px; margin-bottom: 18px; }
   @media(max-width:720px) {
     .customer-panel { padding: 22px 20px; }
-    .project-columns, .projects-panel .project-link { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) 118px 20px; gap: 12px; }
+    .project-columns, .projects-panel .project-link { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) 118px; gap: 12px; }
     .save-indicator { font-size: 10px; }
     .customer-location-row { gap: 16px; }
   }
@@ -82,11 +79,10 @@
     .contact-note span::before { content: ' '; }
     .project-columns { display: none; }
     .projects-panel .panel-heading { margin-bottom: 8px; }
-    .projects-panel .project-link { grid-template-columns: minmax(0,1fr) auto 20px; gap: 8px 10px; padding: 16px 4px; }
+    .projects-panel .project-link { grid-template-columns: minmax(0,1fr) auto; gap: 8px 10px; padding: 16px 4px; }
     .projects-panel .project-link > .project-identity { grid-column: 1 / 3; grid-row: 1; }
     .projects-panel .project-link > .project-address { grid-column: 1; grid-row: 2; }
     .projects-panel .project-link > .offer-status { grid-column: 2; grid-row: 2; }
-    .projects-panel .project-link > .project-arrow { grid-column: 3; grid-row: 1 / 3; }
     .project-total { margin-left: 55px; }
   }
   @media(max-width:480px) {
@@ -96,4 +92,4 @@
   }
   @media(prefers-reduced-motion:reduce) { input, .project-link { transition: none; } }
 }
-@media(max-width:640px) { .row-heading { align-items: stretch; flex-direction: column; gap: .3rem; } .detail-link { align-self: flex-end; } .project-link { grid-template-columns: 1fr 24px; } .project-link > :not(:last-child) { grid-column: 1; } .project-link > :last-child { grid-column: 2; grid-row: 1 / 5; } .contact-fields { grid-template-columns: 1fr; } .project-count { white-space: normal; } }
+@media(max-width:640px) { .row-heading { align-items: stretch; flex-direction: column; gap: .3rem; } .detail-link { align-self: flex-end; } .project-link { grid-template-columns: 1fr; } .contact-fields { grid-template-columns: 1fr; } .project-count { white-space: normal; } }

@@ -1,0 +1,120 @@
+body {
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+
+.marketing-page.marketing-page,
+.auth-page.auth-page {
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+
+.marketing-page.marketing-page {
+  :is(.marketing-header, .marketing-footer) { color: var(--site-ink); }
+  :is(.eyebrow, .text-link) { color: var(--site-accent); }
+  .marketing-header nav > a[routerlink='/login'] { border-color: var(--site-control-line); }
+  .marketing-header nav > a[routerlink='/login']:hover { background: var(--site-soft); }
+
+  .marketing-button:not(.secondary, .hero-register) {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-card);
+    box-shadow: var(--site-shadow);
+
+    &:hover:not(:disabled) { background: var(--site-accent-hover); }
+  }
+
+  .marketing-button.secondary {
+    background: var(--site-card);
+    border-color: var(--site-control-line);
+    color: var(--site-ink);
+
+    &:hover { background: var(--site-soft); }
+  }
+
+  :is(.trade-hero, .closing) {
+    background: var(--site-deep);
+    color: var(--site-card);
+
+    :is(.eyebrow, em) { color: var(--site-on-deep-accent); }
+    :is(p, li, .breadcrumb) { color: var(--site-card); }
+  }
+
+  :is(.value-strip, .faq details, .example-card, .format-card, .product-panel, .demo-dialog) {
+    background: var(--site-card);
+    border-color: var(--site-line);
+    color: var(--site-ink);
+  }
+
+  :is(.walkthrough, .section-band, .template-band, .trade-focus, .trade-relevance) {
+    background: var(--site-soft);
+  }
+
+  :is(a, button, summary, input):focus-visible {
+    outline-color: var(--site-accent);
+  }
+}
+
+app-landing .marketing-page.marketing-page {
+  .trade-showcase {
+    background: var(--site-card);
+
+    .trade-focus-example { background: var(--site-bg); }
+  }
+
+  app-marketing-customers {
+    display: block;
+    background: var(--site-accent-soft);
+
+    .customer-showcase { background: transparent; }
+  }
+
+  .hero { background-color: var(--site-deep); }
+  .hero::before { background: linear-gradient(90deg, #162441f2, #223253a6 48%, transparent 85%); }
+  .hero h1 em, .hero .hero-benefits li::before { color: var(--site-on-deep-accent); }
+  .steps button { background: var(--site-card); border-color: var(--site-line); }
+  .steps button:is(:hover, :focus-visible) { background: var(--site-input); border-color: var(--site-control-line); }
+  .step-number { background: var(--site-accent); }
+}
+
+.auth-page.auth-page {
+  :is(.auth-layout, .login-card) {
+    background: var(--site-card);
+    border-color: var(--site-line);
+    box-shadow: var(--site-shadow);
+  }
+
+  .auth-story {
+    background: var(--site-deep);
+    color: var(--site-card);
+
+    em { color: var(--site-on-deep-accent); }
+    .story-rule { background: var(--site-on-deep-accent); }
+    .trial-highlight {
+      background: #ffffff10;
+      border-color: var(--site-on-deep-accent);
+    }
+  }
+
+  :is(button[type='submit'], .primary) {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-card);
+
+    &:hover:not(:disabled) { background: var(--site-accent-hover); }
+  }
+}
+
+app-legal main {
+  background: var(--site-card);
+  border-color: var(--site-line);
+  box-shadow: var(--site-shadow);
+}
+
+app-cookie-consent .cookie-panel {
+  background: var(--site-card);
+  border-color: var(--site-line);
+  color: var(--site-ink);
+
+  button { border-color: var(--site-control-line); }
+}

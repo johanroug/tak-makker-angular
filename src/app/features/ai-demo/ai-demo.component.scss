@@ -11,7 +11,7 @@
   align-items: center;
   gap: 16px;
   padding: 18px 24px;
-  background: linear-gradient(115deg, #003c2c, #002b22);
+  background: var(--site-deep);
   color: white;
   font-size: 13px;
 
@@ -61,7 +61,7 @@
   padding: 14px 18px;
   border: 1px solid #e8e0d4;
   border-radius: 16px;
-  background: var(--brand-paper);
+  background: var(--site-card);
   box-shadow: var(--brand-shadow);
 
   h2 {
@@ -101,7 +101,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--brand-green);
+    background: var(--site-deep);
     color: white;
   }
 }
@@ -113,7 +113,7 @@
 }
 
 .example-badge {
-  background: #ffe7d3;
+  background: var(--site-accent-soft);
   color: #8b350a;
 }
 
@@ -134,7 +134,7 @@
 
 .demo-picker {
   flex: 0 1 330px;
-  border-color: #a1b6a380;
+  border-color: #ffffff65;
   border-radius: 14px;
   background: #ffffff0d;
 }
@@ -156,7 +156,7 @@
 
   &:hover,
   &[aria-current='true'] {
-    background: #e6eedf;
+    background: var(--site-hover);
   }
 
   &:focus-visible {
@@ -233,8 +233,8 @@
 }
 
 .project-workspace.project-workspace .demo-conversation .conversation-heading {
-  background: #12372a;
-  border-bottom-color: #12372a;
+  background: var(--site-ink);
+  border-bottom-color: var(--site-ink);
   color: #fff;
 }
 
@@ -275,7 +275,7 @@
   height: 46px;
   border-radius: 12px;
   background: #e1eddb;
-  color: var(--brand-green);
+  color: var(--site-deep);
 
   app-workspace-icon:first-child {
     width: 24px;
@@ -319,8 +319,8 @@
   padding: 8px;
   border: 1px solid #dcded3;
   border-radius: 12px;
-  background: #fffdf8;
-  color: #12372a;
+  background: var(--site-card);
+  color: var(--site-ink);
   font: inherit;
   font-size: 13px;
   text-align: left;
@@ -354,7 +354,7 @@
   height: 34px;
   border-radius: 9px;
   background: #edf1e6;
-  color: var(--brand-green);
+  color: var(--site-deep);
 }
 
 .example-label {
@@ -407,7 +407,7 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 12px;
-  background: var(--brand-green);
+  background: var(--site-deep);
   color: white;
   font: inherit;
   font-size: 13px;
@@ -419,7 +419,7 @@
   }
 
   &:hover {
-    background: #17513e;
+    background: var(--site-accent-hover);
   }
 }
 
@@ -439,7 +439,7 @@
   min-height: 44px;
   border: 0;
   background: transparent;
-  color: #12372a;
+  color: var(--site-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -470,7 +470,7 @@
   min-height: 48px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: #12372a;
+  background: var(--site-ink);
   color: white;
   font-weight: 700;
   text-decoration: none;

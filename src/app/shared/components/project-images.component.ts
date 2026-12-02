@@ -74,7 +74,7 @@ import { ProjectImageSlide, ProjectImageViewerComponent } from './project-image-
     .composer-images .image-open { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
     .composer-images img { display: block; width: 100%; height: 100%; border-radius: 12px; }
     .image-open:focus-visible { outline: 2px solid #b98131; outline-offset: 2px; }
-    .error { color: #a13321; font-size: 12px; } .missing { font-size: 11px; color: #687664; }
+    .error { color: var(--color-error-text); font-size: 12px; } .missing { font-size: 11px; color: #687664; }
   `,
 })
 export class ProjectImagesComponent implements OnDestroy {

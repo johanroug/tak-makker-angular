@@ -1,3 +1,4 @@
+@use '../../../styles/tokens' as tokens;
 .suggestion-notice {
   position: fixed;
   top: 20px;
@@ -33,14 +34,14 @@
   p {
     margin: 0 0 6px;
     font-size: 10px;
-    color: #819077;
+    color: var(--color-project-eyebrow);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
   h1 {
     margin: 0;
     font-size: clamp(23px, 2.2vw, 30px);
-    font-weight: 750;
+    font-weight: tokens.$font-weight-action-emphasis;
     line-height: 1.25;
     letter-spacing: -0.8px;
   }
@@ -53,27 +54,27 @@
   flex: none;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid #12372a;
-  border-radius: 8px;
-  background: #12372a;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 650;
+  border: 1px solid var(--color-navigation-text);
+  border-radius: tokens.$radius-8;
+  background: var(--color-navigation-text);
+  color: var(--color-surface);
+  font-size: tokens.$font-size-small;
+  font-weight: tokens.$font-weight-label-emphasis;
   cursor: pointer;
-  &:hover { background: #1d4d3b; }
-  > span { color: #f0ab7e; }
+  &:hover { background: var(--color-project-history-hover); }
+  > span { color: var(--color-project-history-highlight); }
 }
 .workspace-error {
   margin: 0 0 16px;
   padding: 12px;
-  border: 1px solid #eed3ca;
-  border-radius: 8px;
-  color: #ae4538;
-  background: #fff6f2;
-  font-size: 12px;
+  border: 1px solid var(--color-project-error-border);
+  border-radius: tokens.$radius-8;
+  color: var(--color-project-error-text);
+  background: var(--color-project-error-surface);
+  font-size: tokens.$font-size-caption;
 }
 :is(button, a):focus-visible {
-  outline: 2px solid #2574b8;
+  outline: 2px solid var(--color-workspace-control-focus);
   outline-offset: 3px;
 }
 @media (min-width: 901px) {
@@ -103,9 +104,9 @@
   }
 }
 .heading-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
-.project-details-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid #bdccba; border-radius: 9px; background: #f4f7ef; color: #12372a; font-weight: 600; cursor: pointer; }
-.project-details-button:hover { background: #e8efdf; }
-.project-details-button:focus-visible { outline: 2px solid #aa702d; outline-offset: 3px; }
+.project-details-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-project-action-border); border-radius: 9px; background: var(--color-project-action-surface); color: var(--color-navigation-text); font-weight: tokens.$font-weight-semibold; cursor: pointer; }
+.project-details-button:hover { background: var(--color-project-action-hover); }
+.project-details-button:focus-visible { outline: 2px solid var(--color-workspace-control-focus-warm); outline-offset: 3px; }
 @media (max-width: 600px) {
   .heading-actions { width: 100%; }
   .heading-actions .history-button { width: auto; flex: 1; }
@@ -128,9 +129,9 @@
     gap: 5px;
     padding: 6px 9px;
     border-radius: 999px;
-    background: #e3ecdf;
-    color: #12372a;
-    font-size: 13px;
+    background: var(--color-progress-surface);
+    color: var(--color-navigation-text);
+    font-size: tokens.$font-size-small;
     white-space: nowrap;
     app-workspace-icon { width: 16px; height: 16px; }
   }
@@ -142,8 +143,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid #e0e5dc;
-    background: #fffdf8;
+    border-top: 1px solid var(--color-navigation-border);
+    background: var(--color-navigation-background);
     button {
       display: grid;
       justify-items: center;
@@ -152,15 +153,15 @@
       min-height: 56px;
       padding: 4px 0;
       border: 0;
-      border-radius: 12px;
+      border-radius: var(--radius-panel);
       background: transparent;
-      color: #12372a;
+      color: var(--color-navigation-text);
       font: inherit;
-      font-size: 12px;
-      font-weight: 650;
+      font-size: tokens.$font-size-caption;
+      font-weight: tokens.$font-weight-label-emphasis;
       cursor: pointer;
     }
-    button[aria-pressed='true'] { background: #12372a; color: #fff; }
+    button[aria-pressed='true'] { background: var(--color-navigation-active); color: var(--color-navigation-active-text); }
   }
   .project-workspace:has(:is(input, textarea):focus) .mobile-workspace-nav {
     visibility: hidden;

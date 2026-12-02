@@ -1,22 +1,24 @@
+@use '../../../styles/tokens' as tokens;
+
 .auth-page {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 40px 24px;
-  background: var(--site-bg);
-  color: var(--site-ink);
-  font-family: 'Marketing Inter', Arial, sans-serif;
+  padding: 40px var(--space-section-gap);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--type-body-family);
 }
 .auth-layout {
   display: grid;
   grid-template-columns: 0.95fr 1.25fr;
   width: min(1060px, 100%);
   min-height: 650px;
-  border: 1px solid var(--site-line);
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-workspace-panel);
   overflow: hidden;
-  background: var(--site-card);
-  box-shadow: var(--site-shadow);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 .auth-story {
   position: relative;
@@ -24,8 +26,8 @@
   display: flex;
   flex-direction: column;
   padding: 40px;
-  background: var(--site-deep);
-  color: var(--site-card);
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 app-public-brand {
   position: relative;
@@ -39,47 +41,47 @@ app-public-brand {
     margin: 0;
     font-family: inherit;
     font-size: clamp(34px, 3.6vw, 48px);
-    font-weight: 800;
+    font-weight: var(--type-display-weight);
     line-height: 1.08;
     letter-spacing: -1.6px;
   }
   em {
-    font-weight: 800;
-    color: var(--site-on-deep-accent);
+    font-weight: var(--type-display-weight);
+    color: var(--color-on-primary-accent);
   }
   p {
-    font-size: 13px;
+    font-size: var(--type-small-size);
     line-height: 1.9;
     max-width: 250px;
     margin: 0;
-    color: #f0f2e8;
+    color: var(--color-public-text-green-29);
   }
 }
 .story-rule {
   display: block;
   width: 40px;
   height: 3px;
-  background: #e76f31;
+  background: var(--color-public-surface-warm);
   margin: 28px 0 22px;
 }
 .auth-story-copy .trial-highlight {
   padding: 20px;
-  border-left: 3px solid var(--site-on-deep-accent);
+  border-left: 3px solid var(--color-on-primary-accent);
   border-radius: 0 8px 8px 0;
-  background: #365688;
+  background: var(--color-public-surface-blue);
   strong {
     display: block;
-    color: var(--site-card);
+    color: var(--color-surface);
     font-size: clamp(21px, 2vw, 26px);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: var(--type-heading-weight);
     margin-bottom: 10px;
   }
   p {
     max-width: none;
-    color: #f2f6ff;
+    color: var(--color-public-text-blue);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: var(--type-copy-line-height);
   }
 }
 .auth-blueprint {
@@ -99,7 +101,7 @@ app-public-brand {
   object-position: left bottom;
   opacity: 0.19;
   mix-blend-mode: luminosity;
-  mask-image: linear-gradient(transparent, black);
+  mask-image: var(--gradient-public-mask-4);
 }
 .auth-payoff {
   position: relative;
@@ -107,7 +109,7 @@ app-public-brand {
   margin: auto 0 0;
   font-size: 8px;
   letter-spacing: 0.2em;
-  color: #bbd0bc;
+  color: var(--color-public-text-green-30);
 }
 .auth-form-side {
   position: relative;
@@ -120,9 +122,9 @@ app-public-brand {
   top: 24px;
   right: 30px;
   font-size: 10px;
-  color: #84917d !important;
+  color: var(--color-public-text-green-31) !important;
 }
-@media (max-width: 800px) {
+@media (max-width: tokens.$public-max) {
   .auth-story {
     padding: 30px;
   }
@@ -133,9 +135,9 @@ app-public-brand {
     font-size: 34px;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: tokens.$auth-max) {
   .auth-page {
-    padding: 16px;
+    padding: var(--space-panel-padding);
   }
   .auth-layout {
     grid-template-columns: 1fr;
@@ -152,7 +154,7 @@ app-public-brand {
     }
     p {
       max-width: 310px;
-      font-size: 12px;
+      font-size: var(--type-caption-size);
     }
   }
   .story-rule {

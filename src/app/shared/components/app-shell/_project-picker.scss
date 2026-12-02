@@ -1,8 +1,9 @@
+@use '../../../../styles/tokens' as tokens;
 .project-picker {
   position: relative;
-  border: 1px solid var(--site-line);
+  border: 1px solid var(--color-workspace-border);
   border-radius: 9px;
-  background: #fff;
+  background: var(--color-surface);
   min-width: 0;
 }
 .project-selector {
@@ -19,9 +20,9 @@
   border: 0;
   border-radius: 9px;
   background: url('/icons/chevron-down.svg') right 14px center / 16px 16px no-repeat;
-  color: #263d32;
+  color: var(--color-picker-default-text);
   font: inherit;
-  font-size: 13px;
+  font-size: tokens.$font-size-small;
   &::-webkit-details-marker { display: none; }
   app-workspace-icon { flex: none; }
   span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -34,24 +35,24 @@
   width: min(420px, calc(100vw - 28px));
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid var(--site-line);
-  border-radius: 14px;
-  background: var(--site-card);
-  color: var(--site-ink);
-  box-shadow: var(--site-menu-shadow);
+  border: 1px solid var(--color-workspace-border);
+  border-radius: tokens.$radius-14;
+  background: var(--color-workspace-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-menu);
   input {
     box-sizing: border-box;
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid var(--site-control-line);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--site-ink);
+    border: 1px solid var(--color-workspace-control-border);
+    border-radius: tokens.$radius-8;
+    background: var(--color-workspace-surface);
+    color: var(--color-text);
     font: inherit;
-    font-size: 16px;
+    font-size: tokens.$font-size-body;
   }
-  :is(input, a):focus-visible { outline: 2px solid #2574b8; outline-offset: -2px; }
+  :is(input, a):focus-visible { outline: 2px solid var(--color-workspace-control-focus); outline-offset: -2px; }
 }
 .project-results {
   margin-top: 8px;
@@ -64,17 +65,17 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 12px;
-  border-radius: 8px;
-  color: var(--site-ink);
+  border-radius: tokens.$radius-8;
+  color: var(--color-text);
   text-decoration: none;
   font-size: 14px;
   overflow-wrap: anywhere;
-  &[aria-current='page'] { background: var(--site-soft); }
-  &:is(:hover, :focus-visible) { background: var(--site-hover); }
+  &[aria-current='page'] { background: var(--color-surface-subtle); }
+  &:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
 }
-.project-number { color: var(--site-muted); font-size: 12px; }
+.project-number { color: var(--color-workspace-muted); font-size: tokens.$font-size-caption; }
 .project-empty { margin: 0; padding: 16px 12px; font-size: 14px; }
 .project-selector:focus-visible {
-  outline: 2px solid #2574b8;
+  outline: 2px solid var(--color-workspace-control-focus);
   outline-offset: 3px;
 }

@@ -138,7 +138,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   border: 0;
   background: transparent;
 }
-.composer-status .usage-label { flex: 1 1 var(--usage-label-basis, 120px); color: #273d35; font-size: max(12px, .6875rem); }
+.composer-status .usage-label { flex: 1 1 var(--usage-label-basis, 120px); color: var(--color-subscription-label); font-size: max(12px, .6875rem); }
 .composer-status .subscription-link {
   display: inline-flex;
   align-items: center;
@@ -146,13 +146,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   min-height: 32px;
   margin-left: auto;
   padding: 3px 9px;
-  border: 1px solid #8fbc76;
+  border: 1px solid var(--color-subscription-border);
   border-radius: 999px;
-  background: var(--site-soft);
-  color: #103d28;
+  background: var(--color-surface-subtle);
+  color: var(--color-subscription-text);
   font-size: max(13px, .75rem);
-  font-weight: 700;
+  font-weight: var(--type-heading-weight);
   white-space: nowrap;
 }
-.subscription-link:hover { background: var(--site-soft); }
-.subscription-link svg { width: 18px; height: 18px; color: #397b23; }
+.subscription-link:hover { background: var(--color-surface-subtle); }
+.subscription-link svg { width: 18px; height: 18px; color: var(--color-subscription-icon); }

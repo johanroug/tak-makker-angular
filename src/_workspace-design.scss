@@ -1,50 +1,20 @@
-app-shell, app-ai-demo {
-  --workspace-bg: #f0f3fc;
-  --workspace-card: var(--site-card);
-  --workspace-input: var(--site-input);
-  --workspace-soft: #e6ecfa;
-  --workspace-line: var(--site-line);
-  --workspace-control-line: var(--site-control-line);
-  --workspace-ink: #122447;
-  --workspace-muted: var(--site-muted);
-  --workspace-accent: #4759a6;
-  --workspace-focus: #4759a6;
-  --workspace-deep: #1c3356;
-  --workspace-action: #ff7417;
-  --workspace-action-hover: #ff8e43;
-  --workspace-warm: #fff5ed;
-  --workspace-warm-ink: #993700;
-  --workspace-success: #e1ece1;
-  --workspace-success-ink: #164825;
-  --workspace-radius: 14px;
-  --workspace-shadow: var(--site-shadow);
-  --workspace-width: 1600px;
-  --workspace-gutter: clamp(16px, 3vw, 32px);
-  --workspace-title: clamp(30px, 4vw, 48px);
-}
-
 app-shell .workspace-shell {
   .header-shell {
-    background: var(--workspace-deep);
-    border-bottom: 1px solid var(--workspace-deep);
-    color: var(--workspace-card);
-    padding: 8px var(--workspace-gutter);
-  }
-
-  .app-header {
-    max-width: var(--workspace-width);
-    margin-inline: auto;
+    background: var(--color-header-background);
+    border-bottom: 1px solid var(--color-header-background);
+    color: var(--color-header-text);
+    padding: var(--space-compact) var(--space-workspace-gutter);
   }
 
   .header-shell .project-picker {
-    background: #ffffff14;
-    border-color: #ffffff65;
+    background: var(--color-header-control-surface);
+    border-color: var(--color-header-control-border);
     border-radius: 7px;
-    color: var(--workspace-ink);
+    color: var(--color-workspace-text);
   }
 
   .header-shell .project-selector {
-    color: var(--workspace-card);
+    color: var(--color-workspace-surface);
     min-height: 42px;
     background-image: none;
 
@@ -65,38 +35,34 @@ app-shell .workspace-shell {
   }
 
   .header-shell :is(.header-account, .menu-toggle, .header-customers) {
-    background: #ffffff14;
-    border-color: #ffffff65;
+    background: var(--color-header-control-surface);
+    border-color: var(--color-header-control-border);
     border-radius: 7px;
-    color: var(--workspace-card);
+    color: var(--color-workspace-surface);
 
-    &:hover { background: #ffffff29; }
+    &:hover { background: var(--color-header-control-hover); }
   }
 
-  .header-shell .project-picker:hover { background: #ffffff29; }
+  .header-shell .project-picker:hover { background: var(--color-header-control-hover); }
 
   .header-shell .new-project-button {
-    background: var(--workspace-action);
+    background: var(--color-workspace-action);
     border-radius: 7px;
-    color: var(--workspace-ink);
+    color: var(--color-workspace-text);
     line-height: 1;
 
-    &:hover { background: var(--workspace-action-hover); }
+    &:hover { background: var(--color-workspace-action-hover); }
   }
 
   .activity-notice {
-    color: var(--workspace-muted);
+    color: var(--color-workspace-muted);
   }
 
   .project-dropdown {
-    background: var(--site-card);
-    border-color: var(--site-line);
-    color: var(--site-ink);
-
-    input { background: var(--site-input); border-color: var(--site-control-line); }
-    .project-result { color: var(--site-ink); }
-    .project-result[aria-current='page'] { background: var(--site-soft); }
-    .project-result:is(:hover, :focus-visible) { background: var(--site-hover); }
+    input { background: var(--color-workspace-input); border-color: var(--color-workspace-control-border); }
+    .project-result { color: var(--color-text); }
+    .project-result[aria-current='page'] { background: var(--color-surface-subtle); }
+    .project-result:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
   }
 
   :is(.customers-page, .activity-page, .users-page, .offer-page, .company-profile) {
@@ -168,10 +134,10 @@ app-shell .workspace-shell {
   }
 
   .offer-page .summary-card {
-    background: var(--workspace-deep);
-    border-color: var(--workspace-deep);
+    background: var(--color-metric-background);
+    border-color: var(--color-metric-background);
     border-radius: var(--workspace-radius);
-    color: var(--workspace-card);
+    color: var(--color-metric-text);
 
     .summary-eyebrow { color: var(--workspace-card); }
     .summary-total { font-variant-numeric: tabular-nums; }
@@ -199,82 +165,48 @@ app-shell .workspace-shell {
   }
 
   .route-content :is(a, button, input, select, textarea, summary):focus-visible {
-    outline: 2px solid var(--workspace-focus);
+    outline: 2px solid var(--color-workspace-focus);
     outline-offset: 3px;
   }
 
   .header-shell :is(.header-account, .menu-toggle, .header-customers, .new-project-button, .project-selector, .header-identity a):focus-visible {
-    outline: 2px solid var(--site-on-deep-accent);
+    outline: 2px solid var(--color-workspace-on-deep-accent);
     outline-offset: 3px;
   }
 }
 
 :is(app-shell .workspace-shell, app-ai-demo) .project-workspace {
-  background: var(--workspace-bg);
-  color: var(--workspace-ink);
+  background: var(--color-workspace-background);
+  color: var(--color-workspace-text);
 
-  .project-shell { padding-inline: var(--workspace-gutter); }
+  .project-shell { padding-inline: var(--space-workspace-gutter); }
 
-  .workspace-heading h1 { color: var(--workspace-ink); }
+  .workspace-heading h1 { color: var(--color-workspace-text); }
 
   .heading-actions :is(.project-details-button, .history-button, .tools-menu > summary) {
-    background: var(--workspace-input);
-    border-color: var(--workspace-control-line);
-    color: var(--workspace-ink);
-    box-shadow: var(--workspace-shadow);
+    background: var(--color-workspace-input);
+    border-color: var(--color-workspace-control-border);
+    color: var(--color-workspace-text);
+    box-shadow: var(--shadow-card);
 
-    &:hover { background: var(--workspace-soft); }
+    &:hover { background: var(--color-workspace-subtle); }
   }
 
-  .heading-actions .history-button > span { color: var(--workspace-warm-ink); }
-
-  :is(.conversation-rail, .conversation-heading, .conversation-body) {
-    background: var(--workspace-card);
-    border-color: var(--workspace-line);
-  }
+  .heading-actions .history-button > span { color: var(--color-warning-text); }
 
   .conversation-rail {
-    --chat-ink: var(--workspace-ink);
-    --chat-line: var(--workspace-line);
-    --chat-paper: var(--workspace-input);
-    border-radius: var(--workspace-radius);
-    box-shadow: var(--workspace-shadow);
-
-    .conversation-heading {
-      background: linear-gradient(115deg, var(--workspace-card) 60%, var(--workspace-soft));
-      color: var(--workspace-ink);
-    }
-
-    :is(.heading-houses, .usage-label, .message-meta time, .composer-row textarea) {
+    :is(.usage-label, .composer-row textarea) {
       color: var(--workspace-muted);
     }
 
     .subscription-link {
-      background: var(--workspace-soft);
-      border-color: var(--workspace-control-line);
-      color: var(--workspace-ink);
+      background: var(--color-workspace-subtle);
+      border-color: var(--color-workspace-control-border);
+      color: var(--color-workspace-text);
     }
   }
 
-  :is(.conversation-eyebrow, .workspace-heading > div:first-child > p) { color: var(--workspace-accent); }
-  .conversation-rail .chat-card {
-    color: var(--workspace-ink);
-    overflow-wrap: break-word;
-    word-break: normal;
-    line-height: 1.45;
-  }
-  .conversation-rail .chat-message:not(.chat-message-user) .chat-card {
-    background: var(--workspace-warm);
-    border-color: #f1dfd2;
-    box-shadow: var(--workspace-shadow);
-  }
-  .conversation-rail .chat-message-user .chat-card { background: var(--workspace-soft); }
-  .conversation-rail .question-number { background: var(--workspace-action); color: var(--workspace-ink); }
-  .conversation-rail .chat-questions li { gap: 5px; }
-  .conversation-rail .chat-questions app-workspace-icon {
-    background: #ffe8d9;
-    color: var(--workspace-warm-ink);
-  }
+  .workspace-heading > div:first-child > p { color: var(--workspace-accent); }
   .conversation-rail .chat-form {
     background: var(--workspace-input);
     color: var(--workspace-ink);
@@ -288,19 +220,19 @@ app-shell .workspace-shell {
 
   app-offer-preview .offer-preview.compact-draft.board-draft {
     :is(.quotation-editor, .quotation-summary) {
-      background: var(--workspace-card);
-      border-color: var(--workspace-line);
-      border-radius: var(--workspace-radius);
-      box-shadow: var(--workspace-shadow);
-      color: var(--workspace-ink);
+      background: var(--color-workspace-surface);
+      border-color: var(--color-workspace-border);
+      border-radius: var(--radius-workspace-panel);
+      box-shadow: var(--shadow-card);
+      color: var(--color-workspace-text);
     }
 
-    .quotation-tabs { background: var(--workspace-soft); }
+    .quotation-tabs { background: var(--color-tab-background); }
     .quotation-tabs button[aria-selected='true'] {
-      background: var(--workspace-card);
-      border-bottom-color: var(--workspace-action);
+      background: var(--color-tab-active-surface);
+      border-bottom-color: var(--color-tab-active-indicator);
     }
-    .quotation-tabs button { color: var(--workspace-ink); }
+    .quotation-tabs button { color: var(--color-tab-text); }
 
     .draft-row {
       background: var(--workspace-input);
@@ -311,8 +243,8 @@ app-shell .workspace-shell {
     .draft-trade-heading { background: var(--workspace-soft); }
     .column-total { background: var(--workspace-success); color: var(--workspace-success-ink); }
     .draft-add-line button { background: var(--workspace-deep); }
-    :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--workspace-ink); }
-    .quotation-summary-heading { border-color: var(--workspace-line); }
+    :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--color-workspace-text); }
+    .quotation-summary-heading { border-color: var(--color-workspace-border); }
 
     .draft-fields :is(input[type='number'], input[type='text']) {
       border-color: var(--workspace-control-line);
@@ -330,8 +262,8 @@ app-shell .workspace-shell {
 
     .draft-price-details { background: transparent; }
     .quotation-summary-heading > span {
-      background: var(--workspace-soft);
-      color: var(--workspace-ink);
+      background: var(--color-workspace-subtle);
+      color: var(--color-workspace-text);
     }
 
     .pricing-row {
@@ -346,11 +278,11 @@ app-shell .workspace-shell {
       display: grid;
       gap: 6px;
       margin: 0 0 12px;
-      background: var(--workspace-deep);
-      color: var(--workspace-card);
+      background: var(--color-metric-background);
+      color: var(--color-metric-text);
 
       > span {
-        color: var(--workspace-card);
+        color: var(--color-metric-text);
         font-size: .72rem;
         letter-spacing: .12em;
         text-transform: uppercase;
@@ -386,9 +318,9 @@ app-shell .workspace-shell {
 
       &:hover:not(:disabled) { background: var(--workspace-action-hover); }
       &:disabled {
-        background: var(--workspace-soft);
-        border-color: var(--workspace-line);
-        color: var(--workspace-muted);
+        background: var(--color-action-disabled-surface);
+        border-color: var(--color-action-disabled-border);
+        color: var(--color-action-disabled-text);
         opacity: 1;
         cursor: not-allowed;
       }

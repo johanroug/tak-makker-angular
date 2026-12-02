@@ -1,3 +1,5 @@
+@use '../../../styles/tokens' as tokens;
+
 :host {
   display: block;
 }
@@ -19,7 +21,7 @@ main {
 }
 h1 {
   font-size: clamp(36px, 4.2vw, 60px);
-  font-weight: 800;
+  font-weight: tokens.$font-weight-display;
   line-height: 1.08;
   letter-spacing: -1.8px;
   margin: 0 0 24px;
@@ -39,7 +41,7 @@ h1 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: tokens.$space-12 tokens.$space-16;
 }
 
 .hero-actions .marketing-button {
@@ -49,7 +51,7 @@ h1 {
   border-width: 2px;
   border-radius: clamp(15px, 1.3vw, 23px);
   font-size: clamp(15px, 1.34vw, 23px);
-  font-weight: 800;
+  font-weight: tokens.$font-weight-display;
   line-height: 1.2;
   white-space: nowrap;
 
@@ -61,22 +63,22 @@ h1 {
 
 .hero-actions .demo-link {
   min-width: clamp(202px, 18.5vw, 330px);
-  border-color: var(--site-accent);
-  background: var(--site-accent);
-  color: var(--site-card);
-  box-shadow: inset 0 1px 0 #ffffff26;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-public-action-3);
   justify-content: flex-start;
 }
 
 
 .hero-actions .hero-register {
-  border-color: var(--site-card);
-  background: var(--site-card);
-  color: var(--site-ink);
+  border-color: var(--color-surface);
+  background: var(--color-surface);
+  color: var(--color-text);
   box-shadow: none;
 
   &:hover {
-    background: var(--site-soft);
+    background: var(--color-surface-subtle);
   }
 }
 
@@ -109,10 +111,10 @@ h1 {
 }
 .access-note {
   font-size: 11px;
-  color: #75816e;
+  color: var(--color-public-text-green-15);
   margin: 24px 0 0;
 }
-.product-control-note { margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: inherit; }
+.product-control-note { margin: 16px 0 0; font-size: tokens.$font-size-caption; line-height: 1.5; color: inherit; }
 .hero-visual {
   position: relative;
   min-width: 0;
@@ -128,7 +130,7 @@ h1 {
   height: 540px;
   object-fit: cover;
   object-position: right center;
-  mask-image: linear-gradient(to right, transparent, black 35%);
+  mask-image: var(--gradient-public-mask);
   opacity: 0.7;
 }
 .hero-glow {
@@ -137,7 +139,7 @@ h1 {
   height: 550px;
   top: -30px;
   left: -100px;
-  background: radial-gradient(ellipse, #ffcf9755 0%, #ffdcb43d 45%, transparent 72%);
+  background: radial-gradient(ellipse, var(--color-public-hero-warm-alpha-2) 0%, var(--color-public-hero-warm-alpha) 45%, transparent 72%);
 }
 .hero-blueprint {
   position: absolute;
@@ -156,7 +158,7 @@ h1 {
   bottom: -9px;
   right: 0;
   z-index: 1;
-  color: #7b8372;
+  color: var(--color-public-text-green-16);
   font-size: 8px;
 }
 .value-strip {
@@ -165,18 +167,18 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 48px;
-  padding: 24px 40px 30px;
-  border-bottom: 1px solid #e9e6dc;
+  padding: tokens.$space-24 40px 30px;
+  border-bottom: 1px solid var(--color-public-border-red-2);
   p {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: tokens.$space-16;
     margin: 0;
-    font-size: 12px;
+    font-size: tokens.$font-size-caption;
   }
   p + p {
     padding-left: 40px;
-    border-left: 1px solid #d9d8ca;
+    border-left: 1px solid var(--color-public-border-red-3);
   }
   span {
     font-size: 24px;
@@ -188,7 +190,7 @@ h1 {
   gap: 48px;
   align-items: center;
   padding: 48px 56px;
-  background: var(--site-soft);
+  background: var(--color-surface-subtle);
 }
 
 .testing-banner {
@@ -199,62 +201,62 @@ h1 {
   max-width: 1440px;
   margin-inline: auto;
   padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 64px);
-  background: var(--site-soft);
-  color: var(--site-ink);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
 
   h2 {
     margin-bottom: 20px;
     text-wrap: balance;
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: tokens.$public-max) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .proof-copy > p {
   margin: 12px 0 0;
-  color: var(--site-muted);
+  color: var(--color-text-muted);
   font-size: .85rem;
 }
 
 .proof-benefits {
   display: grid;
-  gap: 12px;
+  gap: tokens.$space-12;
   margin: 0 0 24px;
   padding: 0;
   list-style: none;
 
   li {
     display: flex;
-    gap: 10px;
+    gap: tokens.$space-10;
     align-items: baseline;
   }
 
   li::before {
     content: '✓' / '';
-    color: var(--site-accent);
-    font-weight: 750;
+    color: var(--color-accent);
+    font-weight: tokens.$font-weight-action-emphasis;
   }
 }
 
 .proof-paper {
   padding: clamp(16px, 3vw, 32px);
-  border: 1px solid var(--site-line);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: var(--site-card);
-  box-shadow: var(--site-shadow);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 
   h3 {
     margin: 18px 0 4px;
     font-size: clamp(22px, 2.4vw, 32px);
     line-height: 1.15;
-    font-weight: 750;
+    font-weight: tokens.$font-weight-action-emphasis;
   }
 
   p {
     margin: 0 0 14px;
-    color: var(--site-muted);
+    color: var(--color-text-muted);
   }
 
   dl {
@@ -265,31 +267,31 @@ h1 {
   dl > div {
     display: flex;
     justify-content: space-between;
-    gap: 8px 16px;
+    gap: tokens.$space-8 tokens.$space-16;
     padding-block: 9px;
-    border-bottom: 1px solid var(--site-line);
+    border-bottom: 1px solid var(--color-border);
   }
 
   dd {
     margin: 0;
     text-align: right;
-    font-weight: 650;
+    font-weight: tokens.$font-weight-label-emphasis;
   }
 
   dl > .proof-total {
     margin-top: 12px;
-    padding: 12px;
+    padding: tokens.$space-12;
     border: 0;
-    border-radius: 8px;
-    background: var(--site-deep);
-    color: var(--site-card);
-    font-weight: 700;
+    border-radius: tokens.$radius-8;
+    background: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: tokens.$font-weight-bold;
   }
 }
 
 h2 {
   font-size: clamp(32px, 3.3vw, 46px);
-  font-weight: 750;
+  font-weight: tokens.$font-weight-action-emphasis;
   line-height: 1.05;
   letter-spacing: -1.8px;
   margin: 0 0 30px;
@@ -297,9 +299,9 @@ h2 {
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: tokens.$space-24;
   button {
-    color: var(--site-ink);
+    color: var(--color-text);
     background: none;
     border: 0;
     text-align: left;
@@ -309,22 +311,22 @@ h2 {
   }
   strong {
     display: block;
-    font-size: 12px;
+    font-size: tokens.$font-size-caption;
     margin: 14px 0 8px;
-    font-weight: 700;
+    font-weight: tokens.$font-weight-bold;
   }
   button > span:last-child {
     display: block;
     font-size: 11px;
     line-height: 1.8;
-    color: var(--site-muted);
+    color: var(--color-text-muted);
   }
 }
 .workflow-story {
   margin: 0 0 32px;
-  a { display: block; border-radius: 12px; overflow: hidden; }
+  a { display: block; border-radius: tokens.$radius-12; overflow: hidden; }
   img { display: block; width: 100%; height: auto; }
-  figcaption { margin: 12px 0 0; color: #526459; font-size: 13px; line-height: 1.6; }
+  figcaption { margin: 12px 0 0; color: var(--color-public-text-green-7); font-size: tokens.$font-size-small; line-height: tokens.$line-height-copy; }
 }
 .step-screenshot {
   display: block;
@@ -332,9 +334,9 @@ h2 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: #f1f2ec;
-  border: 1px solid #dce2d7;
-  border-radius: 8px;
+  background: var(--color-public-surface-neutral);
+  border: 1px solid var(--color-public-border-green-3);
+  border-radius: tokens.$radius-8;
   margin-bottom: 18px;
 }
 .hero-product-screenshot {
@@ -342,27 +344,27 @@ h2 {
   width: 100%;
   height: auto;
   border-radius: 10px;
-  border: 1px solid #dce2d7;
-  box-shadow: 0 16px 48px #12372a20;
+  border: 1px solid var(--color-public-border-green-3);
+  box-shadow: var(--shadow-public-panel-4);
 }
 .demo-screenshot {
   display: block;
-  border: 1px solid #dce2d7;
+  border: 1px solid var(--color-public-border-green-3);
   border-radius: 10px;
   overflow: hidden;
   img { display: block; width: 100%; height: auto; }
 }
 .step-number {
-  color: #e76f31;
+  color: var(--color-public-text-warm-2);
   font-size: 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 600;
+  gap: tokens.$space-12;
+  font-weight: tokens.$font-weight-semibold;
   i {
     height: 1px;
     width: 50px;
-    background: #d8d8ca;
+    background: var(--color-public-surface-teal);
   }
 }
 .demo-poster {
@@ -370,7 +372,7 @@ h2 {
   overflow: hidden;
   width: 100%;
   height: 245px;
-  padding: 30px 24px;
+  padding: 30px tokens.$space-24;
   border: 0;
   border-radius: 10px;
   background: url('/marketing/craft-still-life.jpg') center / cover;
@@ -397,19 +399,19 @@ h2 {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: #12372af2;
-  color: white;
+  background: var(--color-public-surface-green-alpha);
+  color: var(--color-surface);
   font-size: 20px;
-  box-shadow: 0 0 0 8px #ffffff55;
+  box-shadow: var(--shadow-public-panel-5);
 }
 .poster-label {
   position: absolute;
   bottom: 13px;
   left: 16px;
-  color: #244632;
-  background: #fffaf0ef;
+  color: var(--color-public-text-green-17);
+  background: var(--color-public-surface-red-alpha);
   border-radius: 4px;
-  padding: 6px 10px;
+  padding: 6px tokens.$space-10;
   font:
     10px 'Marketing Inter',
     Arial,
@@ -420,7 +422,7 @@ h2 {
   margin: auto;
 }
 .faq {
-  padding: 24px 56px 64px;
+  padding: tokens.$space-24 56px 64px;
   h2 {
     font-size: 32px;
     margin-bottom: 20px;
@@ -435,13 +437,13 @@ h2 {
   overflow-y: auto;
   margin: auto;
   padding: 28px;
-  border: 1px solid #d5dfcf;
-  border-radius: 14px;
-  background: #faf8f1;
-  color: #12372a;
-  font-family: 'Marketing Inter', Arial, sans-serif;
+  border: 1px solid var(--color-public-border-green-4);
+  border-radius: tokens.$radius-14;
+  background: var(--color-public-surface-red-4);
+  color: var(--color-public-ink);
+  font-family: var(--type-body-family);
   &::backdrop {
-    background: #12372a99;
+    background: var(--color-public-surface-green-alpha-2);
     backdrop-filter: blur(4px);
   }
 }
@@ -461,38 +463,38 @@ h2 {
 .demo-close {
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid #dce3d5;
-  border-radius: 8px;
-  background: white;
+  border: 1px solid var(--color-public-border-green-5);
+  border-radius: tokens.$radius-8;
+  background: var(--color-surface);
   cursor: pointer;
 }
 .demo-tabs {
   display: flex;
-  gap: 8px;
+  gap: tokens.$space-8;
   flex-wrap: wrap;
   margin: 24px 0 14px;
   button {
     min-height: 44px;
-    padding: 8px 12px;
-    border: 1px solid #dce3d5;
+    padding: tokens.$space-8 tokens.$space-12;
+    border: 1px solid var(--color-public-action-border-green-2);
     border-radius: 7px;
-    background: #fff;
-    color: #4f6a40;
+    background: var(--color-surface);
+    color: var(--color-public-action-text-green-2);
     font: inherit;
     font-size: 11px;
     cursor: pointer;
   }
   button.active {
-    background: #e9f0e1;
-    border-color: #b4c8a7;
+    background: var(--color-public-action-surface-green);
+    border-color: var(--color-public-action-border-green-3);
   }
 }
 .demo-explanation,
 .demo-note {
-  font-size: 12px;
+  font-size: tokens.$font-size-caption;
   line-height: 1.8;
   margin: 12px 0 20px;
-  color: #758268;
+  color: var(--color-public-text-green-18);
 }
 @media (max-width: 1000px) {
   .hero {
@@ -518,19 +520,19 @@ h2 {
     padding: 40px 32px;
   }
   .steps {
-    gap: 16px;
+    gap: tokens.$space-16;
   }
   .value-strip {
-    gap: 24px;
+    gap: tokens.$space-24;
     p + p {
-      padding-left: 24px;
+      padding-left: tokens.$space-24;
     }
   }
 }
-@media (max-width: 800px) {
+@media (max-width: tokens.$public-max) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 38px 24px 28px;
+    padding: 38px tokens.$space-24 28px;
     gap: 28px;
   }
   h1 {
@@ -558,7 +560,7 @@ h2 {
   }
   .walkthrough {
     grid-template-columns: 1fr;
-    padding: 40px 24px;
+    padding: 40px tokens.$space-24;
     gap: 30px;
   }
   .demo-poster {
@@ -570,26 +572,26 @@ h2 {
   }
   .value-strip {
     gap: 15px;
-    padding: 20px 16px;
+    padding: 20px tokens.$space-16;
     justify-content: space-between;
     p {
       font-size: 9px;
       gap: 7px;
     }
     p + p {
-      padding-left: 12px;
+      padding-left: tokens.$space-12;
     }
     span {
       font-size: 19px;
     }
   }
   .faq {
-    padding: 32px 24px 48px;
+    padding: 32px tokens.$space-24 48px;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: tokens.$public-narrow-max) {
   .hero {
-    padding: 28px 16px 20px;
+    padding: 28px tokens.$space-16 20px;
   }
   .hero-visual {
     min-height: 390px;
@@ -604,7 +606,7 @@ h2 {
     width: 100%;
   }
   .steps {
-    gap: 12px;
+    gap: tokens.$space-12;
     strong {
       font-size: 11px;
     }

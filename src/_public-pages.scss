@@ -1,14 +1,9 @@
-@font-face {
-  font-family: 'Marketing Inter';
-  src: url('/marketing/inter-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
+@use 'styles/components/focus';
+@use 'styles/base/typography';
+@use 'styles/tokens' as tokens;
+
 .marketing-page {
-  background: #faf7f0;
-  color: #12372a;
-  font-family: 'Marketing Inter', Arial, sans-serif;
+  font-family: var(--type-body-family);
   overflow: clip;
 }
 .marketing-page *,
@@ -30,14 +25,13 @@
 }
 .marketing-page :is(a, button, summary):focus-visible,
 .auth-page :is(a, button, input):focus-visible {
-  outline: 2px solid #e76f31;
-  outline-offset: 5px;
+  @include focus.ring(5px);
 }
 .marketing-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-section-gap);
   max-width: 1440px;
   margin: auto;
   padding: 28px 56px;
@@ -45,7 +39,7 @@
     display: flex;
     align-items: center;
     gap: 32px;
-    font-size: 12px;
+    font-size: var(--type-caption-size);
   }
   nav > a {
     display: inline-flex;
@@ -61,14 +55,14 @@
       top: 100%;
       left: 0;
       z-index: 20;
-      border: 1px solid var(--site-line);
+      border: 1px solid var(--color-border);
       border-radius: 9px;
       padding: 4px;
-      background: var(--site-card);
-      box-shadow: var(--site-shadow);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-card);
     }
-    a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
-    a:is(:hover, :focus-visible) { background: var(--site-hover); border-radius: 5px; }
+    a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-panel-gap); }
+    a:is(:hover, :focus-visible) { background: var(--color-surface-hover); border-radius: 5px; }
     a:focus-visible { outline-offset: -2px; }
   }
 }
@@ -78,38 +72,38 @@
   justify-content: center;
   gap: 20px;
   min-height: 48px;
-  padding: 13px 24px;
-  border: 1px solid #12372a;
+  padding: 13px var(--space-section-gap);
+  border: 1px solid var(--color-public-action-border-green);
   border-radius: 7px;
-  background: linear-gradient(130deg, #163e32, #082f29);
-  color: var(--site-card);
+  background: var(--gradient-public-action-surface);
+  color: var(--color-surface);
   font: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-label-weight);
   cursor: pointer;
-  box-shadow: 0 3px 5px #12372a08;
+  box-shadow: var(--shadow-public-action);
   transition:
     transform 180ms,
     box-shadow 180ms;
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px #12372a18;
+    box-shadow: var(--shadow-public-panel-2);
   }
 }
 .marketing-button.orange {
-  background: #ed6f2c;
-  border-color: #ed6f2c;
+  background: var(--color-public-action-surface-warm);
+  border-color: var(--color-public-action-border-warm);
 }
 .marketing-page .eyebrow {
   margin: 0 0 22px;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: var(--type-label-weight);
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 .marketing-page em {
-  color: #e76f31;
-  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--color-public-text-warm-2);
+  font-family: var(--type-editorial-family);
   font-weight: 500;
 }
 .marketing-page .skip-link {
@@ -117,7 +111,7 @@
   left: 16px;
   top: -100px;
   z-index: 20;
-  background: white;
+  background: var(--color-surface);
   padding: 14px;
   &:focus {
     top: 12px;
@@ -128,61 +122,61 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: var(--space-section-gap);
   padding: 36px 56px;
   max-width: 1440px;
   margin: auto;
-  border-top: 1px solid #e4e4d9;
+  border-top: 1px solid var(--color-public-border-teal);
   font-size: 11px;
-  color: #71806d;
+  color: var(--color-public-text-green-6);
   p {
     margin: 0;
   }
 }
 .marketing-page .faq details {
-  border-bottom: 1px solid var(--site-line);
-  padding: 17px 16px;
-  font-size: 13px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 17px var(--space-panel-padding);
+  font-size: var(--type-small-size);
   summary {
     cursor: pointer;
     font-weight: 500;
 
-    &::marker { color: var(--site-ink); }
+    &::marker { color: var(--color-text); }
   }
   p {
-    font-size: 12px;
-    color: var(--site-muted);
+    font-size: var(--type-caption-size);
+    color: var(--color-text-muted);
     line-height: 1.9;
     margin: 12px 0 0;
     max-width: 750px;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: tokens.$public-max) {
   .marketing-header {
-    padding: 20px 24px;
+    padding: 20px var(--space-section-gap);
     nav {
-      gap: 16px;
+      gap: var(--space-panel-padding);
     }
     .nav-secondary {
       display: none;
     }
   }
   .marketing-page .marketing-footer {
-    padding: 30px 24px;
+    padding: 30px var(--space-section-gap);
   }
 }
-@media (max-width: 420px) {
+@media (max-width: tokens.$public-narrow-max) {
   .marketing-header {
-    padding: 18px 16px;
-    gap: 10px;
+    padding: 18px var(--space-panel-padding);
+    gap: var(--space-control-gap);
     nav {
-      gap: 12px;
+      gap: var(--space-panel-gap);
       font-size: 11px;
     }
     .marketing-button {
       min-height: 42px;
-      padding: 10px 12px;
-      gap: 8px;
+      padding: var(--space-control-gap) var(--space-panel-gap);
+      gap: var(--space-compact);
       font-size: 10px;
     }
   }
@@ -218,32 +212,32 @@
   padding: 48px 56px;
   .eyebrow { margin-bottom: 16px; }
   h2 { margin: 0 0 20px; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -1.4px; }
-  .trade-focus-copy > p:not(.eyebrow) { max-width: 490px; color: #526459; font-size: 14px; line-height: 1.85; }
+  .trade-focus-copy > p:not(.eyebrow) { max-width: 490px; color: var(--color-public-text-green-7); font-size: 14px; line-height: 1.85; }
 }
-.marketing-page .trade-focus-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 12px; font-size: 14px; font-weight: 650; border-bottom: 1px solid #b7c2ae; padding-bottom: 6px; }
+.marketing-page .trade-focus-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 12px; font-size: 14px; font-weight: var(--type-label-emphasis-weight); border-bottom: 1px solid var(--color-public-border-green); padding-bottom: 6px; }
 .marketing-page .trade-focus-example {
-  background: #12372a;
-  color: #f8f7ee;
+  background: var(--color-public-surface-green);
+  color: var(--color-public-text-red-2);
   padding: clamp(24px, 3vw, 36px);
   border-radius: 16px;
-  box-shadow: 0 14px 32px #12372a12;
+  box-shadow: var(--shadow-public-panel-3);
   h3 { font-size: 20px; line-height: 1.35; margin: 24px 0 16px; }
-  ul { padding-left: 20px; font-size: 14px; line-height: 1.9; color: #e2e9dc; }
-  > p { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #ffffff25; color: #d5dfce; font-size: 13px; line-height: 1.7; }
+  ul { padding-left: 20px; font-size: 14px; line-height: 1.9; color: var(--color-public-text-green-8); }
+  > p { margin: 20px 0 0; padding-top: var(--space-panel-padding); border-top: 1px solid var(--color-public-border-neutral-alpha-2); color: var(--color-public-text-green-9); font-size: var(--type-small-size); line-height: 1.7; }
 }
-.trade-focus-caption { display: block; color: #d9c28e; font-size: 11px; letter-spacing: .04em; }
-.trade-focus-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; span { padding: 7px 13px; border: 1px solid #ffffff38; border-radius: 24px; background: #ffffff10; font-size: 14px; font-weight: 650; } }
+.trade-focus-caption { display: block; color: var(--color-public-text-warm-3); font-size: 11px; letter-spacing: .04em; }
+.trade-focus-tags { display: flex; flex-wrap: wrap; gap: var(--space-compact); margin-top: 14px; span { padding: 7px 13px; border: 1px solid var(--color-public-border-neutral-alpha-3); border-radius: 24px; background: var(--color-public-surface-neutral-alpha); font-size: 14px; font-weight: var(--type-label-emphasis-weight); } }
 .marketing-page .trade-relevance {
   margin: 48px var(--trade-page-gutter, 56px);
   padding: 28px 32px;
-  border-left: 3px solid #e76f31;
+  border-left: 3px solid var(--color-public-border-warm);
   border-radius: 0 12px 12px 0;
-  background: #edf1e7;
+  background: var(--color-public-surface-green-2);
   .eyebrow { margin-bottom: 12px; }
   h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 16px; letter-spacing: -.7px; }
-  > p:not(.eyebrow) { color: #526459; font-size: 14px; line-height: 1.8; max-width: 760px; }
+  > p:not(.eyebrow) { color: var(--color-public-text-green-7); font-size: 14px; line-height: 1.8; max-width: 760px; }
 }
-@media (max-width: 800px) {
-  .marketing-page .trade-focus { grid-template-columns: 1fr; padding: 32px 24px; }
-  .marketing-page .trade-relevance { margin-block: 32px; padding: 24px; }
+@media (max-width: tokens.$public-max) {
+  .marketing-page .trade-focus { grid-template-columns: 1fr; padding: 32px var(--space-section-gap); }
+  .marketing-page .trade-relevance { margin-block: 32px; padding: var(--space-section-gap); }
 }

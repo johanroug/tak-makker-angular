@@ -1,0 +1,6 @@
+@use 'colors';
+
+$shadow-surface: 0 4px 16px colors.$navy-shadow-light;
+$shadow-menu: 0 8px 24px colors.$navy-shadow-medium;
+$shadow-brand: 0 5px 14px colors.$brown-shadow-light, 0 1px 3px colors.$brown-shadow-faint;
+$shadow-surface-subtle: 0 4px 16px colors.$pine-shadow-faint;

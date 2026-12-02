@@ -1,12 +1,12 @@
 :host { display: block; }
 .tools-menu { position: relative; }
-summary { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--site-control-line); border-radius: 9px; background: var(--site-input); color: var(--site-ink); cursor: pointer; font-weight: 600; list-style: none; white-space: nowrap; }
+summary { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-workspace-control-border); border-radius: 9px; background: var(--color-workspace-input); color: var(--color-text); cursor: pointer; font-weight: 600; list-style: none; white-space: nowrap; }
 summary::-webkit-details-marker { display: none; }
 summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
-summary:focus-visible { outline: 2px solid var(--workspace-focus); outline-offset: 3px; }
-.tool-actions { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: grid; gap: 4px; width: 230px; padding: 8px; background: var(--site-card); border: 1px solid var(--site-line); border-radius: 12px; box-shadow: var(--site-menu-shadow); }
+summary:focus-visible { outline: 2px solid var(--color-workspace-focus); outline-offset: 3px; }
+.tool-actions { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: grid; gap: 4px; width: 230px; padding: 8px; background: var(--color-workspace-surface); border: 1px solid var(--color-workspace-border); border-radius: 12px; box-shadow: var(--shadow-menu); }
 .tool-actions button { display: flex; align-items: center; gap: 12px; text-align: left; background: transparent; border-color: transparent; }
-.tool-actions button:not(:disabled):is(:hover, :focus-visible) { background: var(--site-hover); }
+.tool-actions button:not(:disabled):is(:hover, :focus-visible) { background: var(--color-surface-hover); }
 .form-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .tool-dialog { position: fixed; inset: 0; margin: auto; width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--site-line); border-radius: 18px; background: var(--site-card); color: var(--site-ink); overflow: hidden; }
 .tool-dialog::backdrop { background: #14251ecc; backdrop-filter: blur(3px); }

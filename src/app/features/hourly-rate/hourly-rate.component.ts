@@ -75,9 +75,9 @@ export class HourlyRateComponent {
     const result = this.result();
     const rate = result?.hourlyRateExVat ?? 0;
     return [
-      { label: 'Din løn', color: 'var(--slice-salary)', value: result?.salaryPerHour },
-      { label: 'Øvrige omkostninger inkl. pension', color: 'var(--slice-costs)', value: result?.otherCostsPerHour },
-      { label: 'Overskud', color: 'var(--slice-profit)', value: result?.profitPerHour },
+      { label: 'Din løn', color: 'var(--color-chart-salary)', value: result?.salaryPerHour },
+      { label: 'Øvrige omkostninger inkl. pension', color: 'var(--color-chart-costs)', value: result?.otherCostsPerHour },
+      { label: 'Overskud', color: 'var(--color-chart-profit)', value: result?.profitPerHour },
     ].map((slice) => ({ ...slice, percentage: rate ? ((slice.value ?? 0) / rate) * 100 : 0 }));
   });
   readonly chart = computed(() => {

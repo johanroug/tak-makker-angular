@@ -8,6 +8,9 @@
     "build": "ng build",
     "build:simply": "npm run build && node scripts/prepare-simply.mjs",
     "postbuild": "node scripts/prepare-static-hosting.mjs && node scripts/check-seo.mjs",
+    "prebuild": "npm run check:style-colors",
+    "check:style-colors": "node scripts/check-style-colors.mjs",
+    "test:style-colors": "node --test scripts/check-style-colors.test.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

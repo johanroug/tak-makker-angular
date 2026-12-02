@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-marketing-faq',
-  styles: ['summary { font-size: 1rem; } p { max-width: 72ch; }'],
+  styles: ['summary { font-size: var(--type-body-rem-size); } p { max-width: 72ch; }'],
   template: `
     @for (item of questions(); track item.question) {
       <details>

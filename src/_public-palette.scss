@@ -1,122 +1,122 @@
 body {
-  background: var(--site-bg);
-  color: var(--site-ink);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .marketing-page.marketing-page,
 .auth-page.auth-page {
-  background: var(--site-bg);
-  color: var(--site-ink);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .marketing-page.marketing-page {
-  :is(.marketing-header, .marketing-footer) { color: var(--site-ink); }
-  :is(.eyebrow, .text-link) { color: var(--site-accent); }
-  .marketing-header nav > a[routerlink='/login'] { border-color: var(--site-control-line); }
-  .marketing-header nav > a[routerlink='/login']:hover { background: var(--site-soft); }
+  :is(.marketing-header, .marketing-footer) { color: var(--color-text); }
+  :is(.eyebrow, .text-link) { color: var(--color-accent); }
+  .marketing-header nav > a[routerlink='/login'] { border-color: var(--color-border-control); }
+  .marketing-header nav > a[routerlink='/login']:hover { background: var(--color-surface-subtle); }
 
   .marketing-button:not(.secondary, .hero-register) {
-    background: var(--site-accent);
-    border-color: var(--site-accent);
-    color: var(--site-card);
-    box-shadow: var(--site-shadow);
+    background: var(--color-button-primary);
+    border-color: var(--color-button-primary);
+    color: var(--color-button-primary-text);
+    box-shadow: var(--shadow-card);
 
-    &:hover:not(:disabled) { background: var(--site-accent-hover); }
+    &:hover:not(:disabled) { background: var(--color-button-primary-hover); }
   }
 
   .marketing-button.secondary {
-    background: var(--site-card);
-    border-color: var(--site-control-line);
-    color: var(--site-ink);
+    background: var(--color-surface);
+    border-color: var(--color-border-control);
+    color: var(--color-text);
 
-    &:hover { background: var(--site-soft); }
+    &:hover { background: var(--color-surface-subtle); }
   }
 
   :is(.trade-hero, .closing) {
-    background: var(--site-deep);
-    color: var(--site-card);
+    background: var(--color-primary);
+    color: var(--color-surface);
 
-    :is(.eyebrow, em) { color: var(--site-on-deep-accent); }
-    :is(p, li, .breadcrumb) { color: var(--site-card); }
+    :is(.eyebrow, em) { color: var(--color-on-primary-accent); }
+    :is(p, li, .breadcrumb) { color: var(--color-surface); }
   }
 
   :is(.value-strip, .faq details, .example-card, .format-card, .product-panel, .demo-dialog) {
-    background: var(--site-card);
-    border-color: var(--site-line);
-    color: var(--site-ink);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
   }
 
   :is(.walkthrough, .section-band, .template-band, .trade-focus, .trade-relevance) {
-    background: var(--site-soft);
+    background: var(--color-surface-subtle);
   }
 
   :is(a, button, summary, input):focus-visible {
-    outline-color: var(--site-accent);
+    outline-color: var(--color-focus);
   }
 }
 
 app-landing .marketing-page.marketing-page {
   .walkthrough {
-    background: var(--site-bg);
+    background: var(--color-background);
 
-    .step-icon { background: var(--site-bg); }
+    .step-icon { background: var(--color-background); }
   }
 
   .trade-showcase {
-    background: var(--site-card);
+    background: var(--color-surface);
 
-    .trade-focus-example { background: var(--site-bg); }
+    .trade-focus-example { background: var(--color-background); }
   }
 
   app-marketing-customers {
     display: block;
-    background: var(--site-accent-soft);
+    background: var(--color-accent-subtle);
 
     .customer-showcase { background: transparent; }
   }
 
-  .hero { background-color: var(--site-deep); }
-  .hero::before { background: linear-gradient(90deg, #162441f2, #223253a6 48%, transparent 85%); }
-  .hero h1 em, .hero .hero-benefits li::before { color: var(--site-on-deep-accent); }
-  .steps button { background: var(--site-card); border-color: var(--site-line); }
-  .steps button:is(:hover, :focus-visible) { background: var(--site-input); border-color: var(--site-control-line); }
-  .step-number { background: var(--site-accent); }
+  .hero { background-color: var(--color-primary); }
+  .hero::before { background: var(--gradient-home-hero); }
+  .hero h1 em, .hero .hero-benefits li::before { color: var(--color-on-primary-accent); }
+  .steps button { background: var(--color-surface); border-color: var(--color-border); }
+  .steps button:is(:hover, :focus-visible) { background: var(--color-input-surface); border-color: var(--color-border-control); }
+  .step-number { background: var(--color-accent); }
 }
 
 .auth-page.auth-page {
   :is(.auth-layout, .login-card) {
-    background: var(--site-card);
-    border-color: var(--site-line);
-    box-shadow: var(--site-shadow);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
   }
 
   .auth-story {
-    background: var(--site-deep);
-    color: var(--site-card);
+    background: var(--color-primary);
+    color: var(--color-surface);
 
-    em { color: var(--site-on-deep-accent); }
-    .story-rule { background: var(--site-on-deep-accent); }
+    em { color: var(--color-on-primary-accent); }
+    .story-rule { background: var(--color-on-primary-accent); }
   }
 
   :is(button[type='submit'], .primary) {
-    background: var(--site-accent);
-    border-color: var(--site-accent);
-    color: var(--site-card);
+    background: var(--color-button-primary);
+    border-color: var(--color-button-primary);
+    color: var(--color-button-primary-text);
 
-    &:hover:not(:disabled) { background: var(--site-accent-hover); }
+    &:hover:not(:disabled) { background: var(--color-button-primary-hover); }
   }
 }
 
 app-legal main {
-  background: var(--site-card);
-  border-color: var(--site-line);
-  box-shadow: var(--site-shadow);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 app-cookie-consent .cookie-panel {
-  background: var(--site-card);
-  border-color: var(--site-line);
-  color: var(--site-ink);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
 
-  button { border-color: var(--site-control-line); }
+  button { border-color: var(--color-border-control); }
 }

@@ -3,12 +3,12 @@
 }
 section {
   padding: 60px var(--trade-links-padding-inline, 24px);
-  color: var(--site-ink);
+  color: var(--color-text);
 }
 .eyebrow {
   font-size: 10px;
   letter-spacing: 1.8px;
-  font-weight: 700;
+  font-weight: var(--type-heading-weight);
   margin: 0 0 24px;
 }
 h2 {
@@ -19,27 +19,27 @@ h2 {
 }
 .links {
   display: grid;
-  gap: 12px;
+  gap: var(--space-panel-gap);
 }
 a {
   display: block;
-  padding: 24px;
+  padding: var(--space-section-gap);
   color: inherit;
   text-decoration: none;
-  border: 1px solid var(--site-line);
+  border: 1px solid var(--color-border);
   border-radius: 5px;
   transition: background 0.2s;
 }
 a:is(:hover, :focus-visible) {
-  background: var(--site-soft);
-  border-color: var(--site-control-line);
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border-control);
 }
 a:focus-visible {
-  outline: 3px solid var(--site-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 a > span {
-  font-size: 12px;
+  font-size: var(--type-caption-size);
 }
 strong {
   display: flex;
@@ -50,11 +50,11 @@ strong {
 }
 .other-trades {
   margin-top: 26px;
-  padding-left: 16px;
-  border-left: 2px solid var(--site-control-line);
-  p { margin: 0 0 6px; max-width: 850px; font-size: 14px; line-height: 1.8; color: var(--site-muted); }
-  strong { display: inline; margin: 0; font-size: inherit; color: var(--site-ink); }
-  > span { font-size: 12px; color: var(--site-muted); }
+  padding-left: var(--space-panel-padding);
+  border-left: 2px solid var(--color-border-control);
+  p { margin: 0 0 6px; max-width: 850px; font-size: 14px; line-height: 1.8; color: var(--color-text-muted); }
+  strong { display: inline; margin: 0; font-size: inherit; color: var(--color-text); }
+  > span { font-size: var(--type-caption-size); color: var(--color-text-muted); }
 }
 @media (min-width: 800px) {
   section {

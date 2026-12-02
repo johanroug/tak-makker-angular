@@ -1,9 +1,10 @@
+@use '../../../styles/tokens' as tokens;
 @use '../../shared/components/app-shell/project-picker';
 
 :host {
   display: block;
   min-height: 100dvh;
-  color: var(--site-ink);
+  color: var(--color-text);
 }
 
 .demo-header {
@@ -11,9 +12,9 @@
   align-items: center;
   gap: 16px;
   padding: 18px 24px;
-  background: var(--site-deep);
-  color: white;
-  font-size: 13px;
+  background: var(--color-workspace-deep-surface);
+  color: var(--color-surface);
+  font-size: tokens.$font-size-small;
 
   a {
     display: inline-flex;
@@ -29,7 +30,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 650;
+  font-weight: tokens.$font-weight-label-emphasis;
 }
 
 .demo-badge,
@@ -39,15 +40,15 @@
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: tokens.$font-size-caption;
+  font-weight: tokens.$font-weight-bold;
 }
 
 .demo-badge {
-  background: #ffffff1c;
+  background: var(--color-demo-badge-surface);
 
   span {
-    color: var(--site-on-deep-accent);
+    color: var(--color-workspace-on-deep-accent);
   }
 }
 
@@ -59,15 +60,15 @@
   gap: 14px 24px;
   margin-bottom: 16px;
   padding: 14px 18px;
-  border: 1px solid var(--site-line);
+  border: 1px solid var(--color-workspace-border);
   border-radius: 16px;
-  background: var(--site-card);
-  box-shadow: var(--site-shadow);
+  background: var(--color-workspace-surface);
+  box-shadow: var(--shadow-card);
 
   h2 {
     margin: 0 0 4px;
     font-size: clamp(20px, 3vw, 28px);
-    font-weight: 750;
+    font-weight: tokens.$font-weight-action-emphasis;
   }
 
   p {
@@ -90,9 +91,9 @@
     gap: 5px;
     padding: 4px 8px 4px 4px;
     border-radius: 999px;
-    background: var(--site-soft);
-    font-size: 12px;
-    font-weight: 700;
+    background: var(--color-surface-subtle);
+    font-size: tokens.$font-size-caption;
+    font-weight: tokens.$font-weight-bold;
   }
 
   li span {
@@ -101,8 +102,8 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--site-deep);
-    color: white;
+    background: var(--color-workspace-deep-surface);
+    color: var(--color-surface);
   }
 }
 
@@ -113,8 +114,8 @@
 }
 
 .example-badge {
-  background: var(--site-accent-soft);
-  color: var(--site-accent-hover);
+  background: var(--color-accent-subtle);
+  color: var(--color-action-hover);
 }
 
 .demo-recap {
@@ -127,22 +128,22 @@
   li::before {
     content: '✓' / '';
     margin-inline-end: 6px;
-    color: #07602d;
-    font-weight: 750;
+    color: var(--color-demo-success-text);
+    font-weight: tokens.$font-weight-action-emphasis;
   }
 }
 
 .demo-picker {
   flex: 0 1 330px;
-  border-color: #ffffff65;
-  border-radius: 14px;
-  background: #ffffff0d;
+  border-color: var(--color-header-control-border);
+  border-radius: tokens.$radius-14;
+  background: var(--color-demo-picker-surface);
 }
 
 .demo-picker .project-selector {
   width: 100%;
   min-height: 44px;
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .demo-picker .project-result {
@@ -156,11 +157,11 @@
 
   &:hover,
   &[aria-current='true'] {
-    background: var(--site-hover);
+    background: var(--color-surface-hover);
   }
 
   &:focus-visible {
-    outline: 2px solid #2574b8;
+    outline: 2px solid var(--color-workspace-control-focus);
     outline-offset: -2px;
   }
 }
@@ -216,7 +217,7 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 6px 10px;
+    gap: tokens.$space-6 tokens.$space-10;
 
     h3 {
       margin: 0;
@@ -229,18 +230,18 @@
 }
 
 .demo-conversation .chat-messages {
-  padding-bottom: 18px;
+  padding-bottom: tokens.$space-18;
 }
 
 .project-workspace.project-workspace .demo-conversation .conversation-heading {
-  background: var(--site-ink);
-  border-bottom-color: var(--site-ink);
-  color: #fff;
+  background: var(--color-text);
+  border-bottom-color: var(--color-text);
+  color: var(--color-surface);
 }
 
 .demo-estimate-note {
   margin: 0;
-  font-size: 12px;
+  font-size: tokens.$font-size-caption;
 }
 
 .demo-welcome,
@@ -249,20 +250,20 @@
 }
 
 .demo-welcome {
-  border-bottom: 1px solid var(--site-line);
+  border-bottom: 1px solid var(--color-workspace-border);
 
   h3 {
-    margin: 10px 0 4px;
-    color: var(--brand-deep);
-    font-size: 21px;
-    font-weight: 800;
+    margin: tokens.$space-10 0 4px;
+    color: var(--color-brand-deep);
+    font-size: tokens.$font-size-demo-welcome-heading;
+    font-weight: tokens.$font-weight-display;
     line-height: 1.2;
   }
 
   p {
     margin: 0;
-    color: var(--site-muted);
-    font-size: 13px;
+    color: var(--color-workspace-muted);
+    font-size: tokens.$font-size-small;
     line-height: 1.5;
   }
 }
@@ -273,9 +274,9 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 12px;
-  background: var(--site-soft);
-  color: var(--site-deep);
+  border-radius: tokens.$radius-12;
+  background: var(--color-surface-subtle);
+  color: var(--color-workspace-deep-surface);
 
   app-workspace-icon:first-child {
     width: 24px;
@@ -287,8 +288,8 @@
     inset: 4px 4px auto auto;
     width: 16px;
     height: 16px;
-    color: var(--site-accent-hover);
-    background: var(--site-soft);
+    color: var(--color-action-hover);
+    background: var(--color-surface-subtle);
   }
 }
 
@@ -303,8 +304,8 @@
   legend {
     margin-bottom: 8px;
     padding: 0;
-    color: var(--brand-deep);
-    font-weight: 750;
+    color: var(--color-brand-deep);
+    font-weight: tokens.$font-weight-action-emphasis;
     font-size: 15px;
   }
 }
@@ -317,29 +318,29 @@
   width: 100%;
   min-height: 58px;
   padding: 8px;
-  border: 1px solid var(--site-line);
-  border-radius: 12px;
-  background: var(--site-card);
-  color: var(--site-ink);
+  border: 1px solid var(--color-workspace-border);
+  border-radius: tokens.$radius-12;
+  background: var(--color-workspace-surface);
+  color: var(--color-text);
   font: inherit;
-  font-size: 13px;
+  font-size: tokens.$font-size-small;
   text-align: left;
   cursor: pointer;
 
   &:hover {
-    border-color: var(--site-control-line);
+    border-color: var(--color-workspace-control-border);
   }
 
   &[aria-pressed='true'] {
-    border-color: var(--site-accent);
-    box-shadow: inset 0 0 0 1px var(--site-accent);
-    background: var(--site-accent-soft);
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    background: var(--color-accent-subtle);
   }
 
   &[aria-pressed='true'] .example-check {
-    border-color: var(--site-accent);
-    background: var(--site-accent);
-    color: #fff;
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-surface);
   }
 }
 
@@ -353,8 +354,8 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--site-soft);
-  color: var(--site-deep);
+  background: var(--color-surface-subtle);
+  color: var(--color-workspace-deep-surface);
 }
 
 .example-label {
@@ -364,17 +365,17 @@
 
   span {
     font-size: 11px;
-    color: var(--site-muted);
+    color: var(--color-workspace-muted);
   }
 }
 
 .example-check {
   width: 19px;
   height: 19px;
-  border: 1px solid var(--site-control-line);
+  border: 1px solid var(--color-workspace-control-border);
   border-radius: 50%;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: tokens.$font-size-caption;
+  font-weight: tokens.$font-weight-display;
 }
 
 .example-option + .example-option {
@@ -383,7 +384,7 @@
 
 .example-description {
   margin-block: 8px;
-  font-size: 12px;
+  font-size: tokens.$font-size-caption;
 
   summary {
     padding-block: 6px;
@@ -392,7 +393,7 @@
 
   p {
     margin: 2px 0 8px;
-    color: var(--site-muted);
+    color: var(--color-workspace-muted);
     line-height: 1.45;
   }
 }
@@ -406,25 +407,25 @@
   min-height: 48px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 12px;
-  background: var(--site-deep);
-  color: white;
+  border-radius: tokens.$radius-12;
+  background: var(--color-workspace-deep-surface);
+  color: var(--color-surface);
   font: inherit;
-  font-size: 13px;
-  font-weight: 750;
+  font-size: tokens.$font-size-small;
+  font-weight: tokens.$font-weight-action-emphasis;
   cursor: pointer;
 
   app-workspace-icon {
-    color: var(--site-on-deep-accent);
+    color: var(--color-workspace-on-deep-accent);
   }
 
   &:hover {
-    background: var(--site-accent-hover);
+    background: var(--color-action-hover);
   }
 }
 
 .example-form :is(button, summary):focus-visible {
-  outline: 2px solid #2574b8;
+  outline: 2px solid var(--color-workspace-control-focus);
   outline-offset: 3px;
 }
 
@@ -439,10 +440,10 @@
   min-height: 44px;
   border: 0;
   background: transparent;
-  color: var(--site-ink);
+  color: var(--color-text);
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: tokens.$font-size-small;
+  font-weight: tokens.$font-weight-bold;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -450,17 +451,17 @@
 
 .demo-next {
   padding-top: 12px;
-  border-top: 1px solid var(--site-line);
+  border-top: 1px solid var(--color-workspace-border);
 
   h3 {
     margin: 0 0 4px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: tokens.$font-weight-bold;
   }
 
   p {
     margin: 0 0 12px;
-    font-size: 13px;
+    font-size: tokens.$font-size-small;
   }
 }
 
@@ -469,10 +470,10 @@
   place-items: center;
   min-height: 48px;
   padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--site-ink);
-  color: white;
-  font-weight: 700;
+  border-radius: tokens.$radius-12;
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-weight: tokens.$font-weight-bold;
   text-decoration: none;
 }
 

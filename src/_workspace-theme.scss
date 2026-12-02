@@ -1,54 +1,10 @@
-// Workspace treatment based on the approved image proposal.
-body {
-  background: #f6f1e7;
-  color: #19382e;
-  font-family: Inter, Arial, sans-serif;
-}
-
+@use 'styles/tokens' as tokens;
 
 .project-workspace {
-  background: #faf9f5;
+
   min-height: 80vh;
-  color: #19382e;
-  app-project-sidebar .project-sidebar {
-    background: #fff;
-    border: 1px solid #dfe5dc;
-    border-radius: 16px;
-    box-shadow: 0 6px 24px #12372a06;
-    overflow: hidden;
-  }
-  app-project-sidebar .sidebar-tabs {
-    background: #fff;
-    padding: 8px;
-    gap: 3px;
-    border-bottom: 1px solid #e5e9e2;
-    button {
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: #64756b;
-      font-weight: 600;
-      padding: 12px 6px;
-    }
-    button.active {
-      color: #12372a;
-      background: #edf3ec;
-      box-shadow: none;
-    }
-    button.conversation-tab {
-      background: transparent;
-      color: #64756b;
-      box-shadow: none;
-    }
-    button.conversation-tab.active {
-      background: #edf3ec;
-      color: #12372a;
-    }
-  }
-  app-project-sidebar .sidebar-content {
-    background: #fafbf8;
-    padding: 16px;
-  }
+  color: var(--color-project-workspace-text);
+
   app-project-sidebar .work-item-card,
   app-project-sidebar .material-card {
     background: #fff;
@@ -56,16 +12,7 @@ body {
     border-radius: 12px;
     box-shadow: none;
   }
-  app-project-sidebar .chat-message {
-    background: #fff;
-    border: 1px solid #e0e6dc;
-    color: #293e33;
-    border-radius: 12px;
-  }
-  app-project-sidebar .chat-message.chat-message-user {
-    background: #e8f0e4;
-    border-color: #dbe7d5;
-  }
+  app-project-sidebar .chat-message { color: var(--color-project-message-text); }
   app-project-sidebar .chat-form {
     background: #fff;
     border-color: #dbe2d7;
@@ -123,17 +70,8 @@ body {
     border-color: #dbe3d6;
   }
   :is(input, textarea, select, button, a):focus-visible {
-    outline: 2px solid #2574b8;
+    outline: 2px solid var(--color-workspace-control-focus);
     outline-offset: 3px;
-  }
-}
-
-@media (max-width: 600px) {
-  app-shell .header-shell {
-    padding: 12px 16px;
-  }
-  .project-workspace app-project-sidebar .sidebar-content {
-    padding: 12px;
   }
 }
 
@@ -440,42 +378,8 @@ body {
     border-radius: 8px;
   }
 }
-.project-workspace app-project-sidebar .project-sidebar .sidebar-tabs {
-  padding: 0 8px;
-  gap: 0;
-  button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 16px 8px;
-    font-size: 12px;
-    border-radius: 8px 8px 0 0;
-    border-bottom: 2px solid transparent;
-  }
-  button.active {
-    color: #12372a;
-    border-bottom-color: #12372a;
-    background: #edf3e9;
-    box-shadow: none;
-  }
-}
-.project-workspace app-project-sidebar .project-sidebar {
-  border-radius: 12px;
-}
-.project-workspace app-project-sidebar .sidebar-content .material-card {
-  padding: 14px;
-  margin-bottom: 12px;
-}
-.project-workspace app-project-sidebar .sidebar-content .inline-description {
-  min-height: 52px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.project-workspace app-project-sidebar .sidebar-content .inline-title {
-  font-size: 15px;
-}
-@media (min-width: 901px) {
+
+@media (min-width: tokens.$workspace-min) {
   .project-workspace app-offer-preview .offer-preview.compact-draft .offer-footer {
     position: static;
     max-height: none;
@@ -537,12 +441,7 @@ body {
 }
 
 @container (max-width: 400px) {
-  .project-workspace app-project-sidebar .project-sidebar .sidebar-tabs button {
-    flex-direction: column;
-    gap: 5px;
-    padding: 12px 6px;
-    font-size: 10px;
-  }
+
 }
 
 .project-workspace app-offer-preview .offer-preview.compact-draft {
@@ -721,11 +620,6 @@ body {
 @container (max-width: 760px) {
   .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft .draft-columns {
     grid-template-columns: 1fr;
-  }
-}
-@media (min-width: 901px) {
-  .project-workspace app-project-sidebar .chat-messages {
-    min-height: 0;
   }
 }
 
@@ -1037,34 +931,8 @@ body {
 
 // Stronger surface and control contrast in the quotation workspace.
 .project-workspace {
-  background: #eae8df;
 
   app-project-sidebar {
-    .conversation-rail {
-      border-color: #bdc9be;
-      box-shadow: 0 3px 12px #12372a0a;
-    }
-    .conversation-heading {
-      background: #12372a;
-      border-bottom-color: #12372a;
-      color: #fff;
-    }
-    .conversation-eyebrow {
-      color: #d4e3d8;
-    }
-    .conversation-body {
-      background: #f2f5ef;
-    }
-    .chat-message {
-      border-color: #c8d2c8;
-    }
-    .chat-message.chat-message-user {
-      background: #dce8d5;
-      border-color: #bccfb5;
-    }
-    .chat-message strong {
-      color: #425c48;
-    }
     .chat-form {
       border-color: #aebfb2;
       box-shadow: 0 1px 4px #12372a08;
@@ -1099,7 +967,6 @@ app-new-project-dialog .start-dialog app-speech-input .speech-composer textarea 
 app-new-project-dialog .start-dialog app-speech-input .speech-composer.is-busy textarea {
   padding-right: 114px !important;
 }
-
 
 .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft {
   .draft-task-description { position: relative; min-width: 0; }
@@ -1140,8 +1007,8 @@ app-new-project-dialog .start-dialog app-speech-input .speech-composer.is-busy t
   }
 }
 
-@media (max-width: 900px) {
-  .project-workspace { background: #f6f1e7; }
+@media (max-width: tokens.$workspace-max) {
+  .project-workspace { background: var(--color-test-banner-surface); }
   .project-workspace .project-layout[data-mobile-section='chat'] .offer-preview.compact-draft.board-draft,
   .project-workspace .project-layout[data-mobile-section='tasks'] .board-draft .draft-section.materials-column,
   .project-workspace .project-layout[data-mobile-section='materials'] .board-draft .draft-section.tasks-column,

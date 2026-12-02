@@ -58,10 +58,13 @@ Arbejdsrum og demo deler baggrunds-, panel-, kontrol- og faneroller. Header og �
 
 ### Kompatibilitet og udfasning
 
-- De 13 resterende `--site-*`-aliaser på `:root` er `bg`, `card`, `input`, `soft`, `hover`, `line`, `control-line`, `ink`, `muted`, `deep`, `accent`, `accent-hover` og `menu-shadow`. De bruges blandt andet i dialoger og øvrige endnu umigrerede sider. `--brand-shadow` bruges af ældre globale regler for tilbud, samtale, virksomhedsprofil og juridiske sider.
+- De 13 resterende `--site-*`-aliaser på `:root` er `bg`, `card`, `input`, `soft`, `hover`, `line`, `control-line`, `ink`, `muted`, `deep`, `accent`, `accent-hover` og `menu-shadow`. De bruges blandt andet i dialoger og øvrige endnu umigrerede sider. `--brand-shadow` bruges af ældre globale regler for tilbud, virksomhedsprofil og juridiske sider.
 - De 20 resterende `--workspace-*`-aliaser på `app-shell` og `app-ai-demo` er `card`, `input`, `soft`, `line`, `control-line`, `ink`, `muted`, `accent`, `focus`, `deep`, `action`, `action-hover`, `warm`, `warm-ink`, `success`, `success-ink`, `radius`, `shadow`, `gutter` og `title`. De bruges blandt andet af samtalen, kladderækker, dialoger og arbejdsrummets øvrige ruter. `--workspace-width` er et layoutmål på samme scope.
 - Skift til semantiske roller efterhånden som en produktflade migreres. Søg efter alle referencer, inklusive globale styles, inline CSS og TypeScript, inden et alias fjernes. Indfør ikke nye forbrugere af aliaserne.
-- Arbejdsrummets ramme, projekter og demo er migreret i trin 4. Trin 5A flytter samtalepanelets header, flader, beskeder, avatarer, tidsangivelser og velkomsttilstande til centrale tokens. Beskedfelt, handlinger, projektbilleder og øvrige statustilstande følger i senere trin.
+- Arbejdsrummets ramme, projekter og demo er migreret i trin 4. Trin 5A flytter samtalepanelets header, flader, beskeder, avatarer, tidsangivelser og velkomsttilstande til centrale tokens.
+- Trin 5B flytter composerens ramme, beskedfelt og knapper samt demoens eksempelvælger til centrale tokens. Send bruger arbejdsrummets handlingsfarver. Mikrofon og vedhæftning deler knapstyles, og fokusmarkeringen genbruger den fælles Sass-mixin. Placering, felthøjde og fallback for flerlinjet tekst styres fortsat i komponenten. Projektbilleder og øvrige statustilstande følger i trin 5C.
+- Trin 5C flytter billedgalleri og billedfremviser til egne stylesheets. Billed- og talefejl deler fejlrollen. Samtalens indikatorer, talestatus og AI-feedback bruger temaroller med de eksisterende statusnuancer. Demoen deler AI-feedback med arbejdsrummet. Billedmål, scroll-snap og animationer styres fortsat i komponenterne.
+- Trin 5D placerer samtaleheaderens abonnementsstyles i abonnementsindikatoren og panelets desktopplacering i projektdetaljerne. Arbejdsrum og demo deler samtalestyles og temaroller. `--chat-avatar-size` styrer avatarens bredde og beskedens gridkolonne lokalt. `--conversation-height` viderefører den målte højde, og `--project-image-grid-width` og `--usage-label-basis` styrer lokale layoutvarianter.
 
 ## Farvekontrol
 

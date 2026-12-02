@@ -5,38 +5,6 @@
   min-height: 80vh;
   color: var(--color-project-workspace-text);
 
-  app-project-sidebar .work-item-card,
-  app-project-sidebar .material-card {
-    background: #fff;
-    border: 1px solid #e1e6df;
-    border-radius: 12px;
-    box-shadow: none;
-  }
-  app-project-sidebar .chat-message { color: var(--color-project-message-text); }
-  app-project-sidebar .chat-form {
-    background: #fff;
-    border-color: #dbe2d7;
-    border-radius: 12px;
-  }
-  app-project-sidebar .chat-form > button {
-    background: #12372a;
-    color: #fff;
-  }
-  app-project-sidebar .save-field-control {
-    position: relative;
-  }
-  app-project-sidebar .save-field-control .field-save-status {
-    position: absolute;
-    top: -9px;
-    right: 8px;
-    padding: 0 4px;
-    background: #fff;
-    font-size: 10px;
-  }
-  app-project-sidebar input,
-  app-project-sidebar textarea {
-    accent-color: #12372a;
-  }
   app-offer-preview .offer-preview {
     background: #fff;
     border: 1px solid #dfe5dc;
@@ -926,24 +894,6 @@
     .review-help { color: #805121; }
     .approve { background: #12372a; border-color: #12372a; }
     .reject { color: #a13d2c; border-color: #ce8b7c; }
-  }
-}
-
-// Stronger surface and control contrast in the quotation workspace.
-.project-workspace {
-
-  app-project-sidebar {
-    .chat-form {
-      border-color: #aebfb2;
-      box-shadow: 0 1px 4px #12372a08;
-    }
-    textarea::placeholder {
-      color: #617068;
-      opacity: 1;
-    }
-    .chat-form > button:not(:disabled):hover {
-      background: #1d4d3b;
-    }
   }
 }
 

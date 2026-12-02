@@ -1,0 +1,198 @@
+@use '../../../styles/tokens';
+@use '../../../styles/components/focus';
+
+:host {
+  display: block;
+}
+.note {
+  margin: 4px 0;
+  font-size: tokens.$font-size-note;
+  color: var(--color-image-muted);
+}
+.image-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$space-8;
+  min-height: 44px;
+  color: var(--color-image-muted);
+}
+.image-count {
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.$space-8;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: tokens.$font-size-caption;
+  cursor: pointer;
+}
+.image-count:focus-visible {
+  @include focus.ring(2px, var(--color-media-control-focus));
+  border-radius: 6px;
+}
+.image-chevron.expanded {
+  transform: rotate(180deg);
+}
+.images.images-collapsed {
+  display: none;
+}
+.image-count strong {
+  color: var(--color-media-control-text);
+  font-size: tokens.$font-size-message-row;
+}
+.image-count svg,
+.info-button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-image-muted);
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.info-button:focus-visible {
+  @include focus.ring(-2px, var(--color-media-control-focus));
+}
+.image-info-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--color-media-border);
+  border-radius: tokens.$radius-14;
+  background: var(--color-media-surface);
+  color: var(--color-media-control-text);
+  overflow-y: auto;
+}
+.image-info-dialog::backdrop {
+  background: var(--color-image-info-backdrop, #{tokens.$forest-overlay-medium});
+}
+.image-info-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$space-12;
+  padding: tokens.$space-8 tokens.$space-12 0 20px;
+}
+.image-info-dialog h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.info-content {
+  padding: 0 20px tokens.$space-16;
+  font-size: tokens.$font-size-small;
+  line-height: tokens.$line-height-message-row;
+}
+.info-content p {
+  margin: tokens.$space-12 0;
+}
+.images {
+  display: flex;
+  gap: tokens.$space-8;
+  flex-wrap: wrap;
+}
+figure {
+  position: relative;
+  margin: tokens.$space-6 0;
+}
+img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: tokens.$radius-8;
+}
+.image-remove {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid var(--color-media-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-media-control-text);
+  cursor: pointer;
+}
+.image-remove svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.image-open {
+  position: static;
+  display: block;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  border-radius: tokens.$radius-8;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+.composer-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: var(--project-image-grid-width, 296px);
+  gap: tokens.$space-10;
+  padding: 0;
+  margin: tokens.$space-8 0 14px;
+}
+.composer-images:empty {
+  display: none;
+}
+.composer-images figure {
+  margin: 0;
+}
+.composer-images .image-remove {
+  top: tokens.$space-5;
+  right: tokens.$space-5;
+  width: 26px;
+  height: 26px;
+  font-size: 18px;
+}
+.composer-images .image-open {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: tokens.$radius-12;
+}
+.composer-images img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: tokens.$radius-12;
+}
+.image-open:focus-visible {
+  @include focus.ring(2px, var(--color-media-control-focus));
+}
+.error {
+  color: var(--color-error-text);
+  font-size: tokens.$font-size-caption;
+}
+.missing {
+  font-size: tokens.$font-size-note;
+  color: var(--color-image-muted);
+}

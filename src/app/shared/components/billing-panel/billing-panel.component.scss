@@ -1,3 +1,5 @@
+@use '../../../../styles/tokens';
+
 :host {
   display: block;
   min-width: 0;
@@ -6,7 +8,7 @@ section {
   padding: 24px;
   border: 1px solid var(--site-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--site-ink);
   scroll-margin-top: 24px;
 }
@@ -79,7 +81,7 @@ progress {
   text-decoration-thickness: 2px;
 }
 button:focus-visible {
-  outline: 2px solid #8fa57d;
+  outline: 2px solid tokens.$green-tone-38;
   outline-offset: 2px;
 }
 
@@ -138,7 +140,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   border: 0;
   background: transparent;
 }
-.composer-status .usage-label { flex: 1 1 var(--usage-label-basis, 120px); color: var(--color-subscription-label); font-size: max(12px, .6875rem); }
+.composer-status .usage-label { flex: 1 1 var(--usage-label-basis, 120px); color: var(--color-workspace-muted); font-size: max(12px, .6875rem); }
 .composer-status .subscription-link {
   display: inline-flex;
   align-items: center;
@@ -146,13 +148,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   min-height: 32px;
   margin-left: auto;
   padding: 3px 9px;
-  border: 1px solid var(--color-subscription-border);
+  border: 1px solid var(--color-workspace-control-border);
   border-radius: 999px;
-  background: var(--color-surface-subtle);
-  color: var(--color-subscription-text);
+  background: var(--color-workspace-subtle);
+  color: var(--color-workspace-text);
   font-size: max(13px, .75rem);
   font-weight: var(--type-heading-weight);
   white-space: nowrap;
 }
-.subscription-link:hover { background: var(--color-surface-subtle); }
 .subscription-link svg { width: 18px; height: 18px; color: var(--color-subscription-icon); }

@@ -44,38 +44,7 @@ import { ProjectImageSlide, ProjectImageViewerComponent } from './project-image-
       <app-project-image-viewer [images]="gallery()" [initialIndex]="galleryIndex()" (closed)="closeGallery()" />
     }
   `,
-  styles: `
-    :host { display: block; } .note { margin: 4px 0; font-size: 11px; color: #687664; }
-    .image-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .image-heading { min-height: 44px; color: #687664; }
-    .image-count { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
-    .image-count:focus-visible { outline: 2px solid #b98131; outline-offset: 2px; border-radius: 6px; }
-    .image-chevron.expanded { transform: rotate(180deg); }
-    .images.images-collapsed { display: none; }
-    .image-count strong { color: #12372a; font-size: 14px; }
-    .image-count svg, .info-button svg { width: 18px; height: 18px; flex: none; }
-    .info-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #687664; font: inherit; font-size: 24px; cursor: pointer; }
-    .info-button:focus-visible { outline: 2px solid #b98131; outline-offset: -2px; }
-    .image-info-dialog { box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; margin: auto; border: 1px solid #d9ded5; border-radius: 14px; background: #fafbf8; color: #12372a; overflow-y: auto; }
-    .image-info-dialog::backdrop { background: #061b1680; }
-    .image-info-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 0 20px; }
-    .image-info-dialog h2 { margin: 0; font-size: 17px; }
-    .info-content { padding: 0 20px 16px; font-size: 13px; line-height: 1.55; }
-    .info-content p { margin: 12px 0; }
-    .images { display: flex; gap: 8px; flex-wrap: wrap; } figure { position: relative; margin: 6px 0; }
-    img { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; }
-    .image-remove { position: absolute; top: -4px; right: -4px; display: grid; place-items: center; box-sizing: border-box; width: 25px; height: 25px; padding: 0; border: 1px solid #d9ded5; border-radius: 50%; background: #fff; color: #12372a; cursor: pointer; }
-    .image-remove svg { display: block; width: 16px; height: 16px; }
-    .image-open { position: static; display: block; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: transparent; cursor: pointer; }
-    .composer-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--project-image-grid-width, 296px); gap: 10px; padding: 0; margin: 8px 0 14px; }
-    .composer-images:empty { display: none; }
-    .composer-images figure { margin: 0; }
-    .composer-images .image-remove { top: 5px; right: 5px; width: 26px; height: 26px; font-size: 18px; }
-    .composer-images .image-open { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
-    .composer-images img { display: block; width: 100%; height: 100%; border-radius: 12px; }
-    .image-open:focus-visible { outline: 2px solid #b98131; outline-offset: 2px; }
-    .error { color: var(--color-error-text); font-size: 12px; } .missing { font-size: 11px; color: #687664; }
-  `,
+  styleUrl: './project-images.component.scss',
 })
 export class ProjectImagesComponent implements OnDestroy {
   readonly imageRegionId = `project-images-${crypto.randomUUID()}`;

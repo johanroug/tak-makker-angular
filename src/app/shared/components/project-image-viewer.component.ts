@@ -25,21 +25,7 @@ export interface ProjectImageSlide { id: string; url: string; }
       }
     </dialog>
   `,
-  styles: `
-    dialog { width: min(1000px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; margin: auto; border: 1px solid #d9ded5; border-radius: 16px; background: #fafbf8; color: #12372a; overflow: auto; }
-    dialog::backdrop { background: #061b16bd; }
-    header, nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; }
-    header { font-size: 14px; font-weight: 600; }
-    button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: #e7eee2; color: #12372a; font: inherit; cursor: pointer; }
-    button:disabled { opacity: .4; cursor: default; }
-    button:focus-visible, .viewport:focus-visible { outline: 2px solid #b98131; outline-offset: -2px; }
-    .close { width: 44px; padding: 0; font-size: 26px; background: transparent; }
-    .viewport { display: flex; width: 100%; overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: #102b23; }
-    .viewport::-webkit-scrollbar { display: none; }
-    .slide { display: flex; flex: 0 0 100%; min-width: 0; height: min(68dvh, 700px); align-items: center; justify-content: center; scroll-snap-align: start; scroll-snap-stop: always; }
-    img { width: 100%; height: 100%; object-fit: contain; }
-    @media (max-width: 600px) { dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 12px; } header, nav { padding: 6px 10px; } }
-  `,
+  styleUrl: './project-image-viewer.component.scss',
 })
 export class ProjectImageViewerComponent implements OnDestroy {
   readonly images = input.required<ProjectImageSlide[]>();

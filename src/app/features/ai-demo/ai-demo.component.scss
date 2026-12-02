@@ -1,4 +1,5 @@
 @use '../../../styles/tokens' as tokens;
+@use '../../../styles/components/focus';
 @use '../../shared/components/app-shell/project-picker';
 
 :host {
@@ -302,7 +303,7 @@
   }
 
   legend {
-    margin-bottom: 8px;
+    margin-bottom: tokens.$space-8;
     padding: 0;
     color: var(--color-brand-deep);
     font-weight: tokens.$font-weight-action-emphasis;
@@ -314,10 +315,10 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 9px;
+  gap: tokens.$space-9;
   width: 100%;
   min-height: 58px;
-  padding: 8px;
+  padding: tokens.$space-8;
   border: 1px solid var(--color-workspace-border);
   border-radius: tokens.$radius-12;
   background: var(--color-workspace-surface);
@@ -353,14 +354,14 @@
 .example-icon {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: tokens.$radius-9;
   background: var(--color-surface-subtle);
   color: var(--color-workspace-deep-surface);
 }
 
 .example-label {
   display: grid;
-  gap: 2px;
+  gap: tokens.$space-2;
   line-height: 1.25;
 
   span {
@@ -379,22 +380,22 @@
 }
 
 .example-option + .example-option {
-  margin-top: 8px;
+  margin-top: tokens.$space-8;
 }
 
 .example-description {
-  margin-block: 8px;
+  margin-block: tokens.$space-8;
   font-size: tokens.$font-size-caption;
 
   summary {
-    padding-block: 6px;
+    padding-block: tokens.$space-6;
     cursor: pointer;
   }
 
   p {
-    margin: 2px 0 8px;
+    margin: tokens.$space-2 0 tokens.$space-8;
     color: var(--color-workspace-muted);
-    line-height: 1.45;
+    line-height: tokens.$line-height-compact;
   }
 }
 
@@ -402,10 +403,10 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 8px;
+  gap: tokens.$space-8;
   width: 100%;
   min-height: 48px;
-  padding: 8px 10px;
+  padding: tokens.$space-8 tokens.$space-10;
   border: 0;
   border-radius: tokens.$radius-12;
   background: var(--color-workspace-deep-surface);
@@ -425,8 +426,7 @@
 }
 
 .example-form :is(button, summary):focus-visible {
-  outline: 2px solid var(--color-workspace-control-focus);
-  outline-offset: 3px;
+  @include focus.ring(3px, var(--color-workspace-control-focus));
 }
 
 .review-actions {

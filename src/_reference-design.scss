@@ -58,8 +58,6 @@ app-legal main { background: #fffaf4; border-color: #e4dace; box-shadow: var(--b
 .project-workspace.project-workspace {
   .project-shell { max-width: 1900px; padding: 18px 20px 32px; }
   .workspace-heading { margin-bottom: 14px; }
-  .chat-form { background: #fffaf4; }
-  .chat-form > button { background: linear-gradient(120deg, #ff790c, #fa5d00); border-radius: 12px; }
 }
 app-company-profile .company-profile {
   color: #0c3529;
@@ -139,7 +137,6 @@ app-new-project-dialog .start-dialog {
 }
 @media (min-width: 1200px) {
   .project-workspace.project-workspace .project-layout { grid-template-columns: clamp(280px, 22vw, 360px) minmax(0, 1fr); gap: 14px; }
-  .project-workspace.project-workspace .project-layout > app-project-sidebar { grid-column: 1; top: 18px; height: calc(100dvh - 145px); }
   .project-workspace .project-main { grid-column: 2; }
 }
 @media (min-width: 901px) and (max-width: 1199px) {

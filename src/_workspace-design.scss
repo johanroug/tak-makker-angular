@@ -194,29 +194,7 @@ app-shell .workspace-shell {
 
   .heading-actions .history-button > span { color: var(--color-warning-text); }
 
-  .conversation-rail {
-    :is(.usage-label, .composer-row textarea) {
-      color: var(--workspace-muted);
-    }
-
-    .subscription-link {
-      background: var(--color-workspace-subtle);
-      border-color: var(--color-workspace-control-border);
-      color: var(--color-workspace-text);
-    }
-  }
-
   .workspace-heading > div:first-child > p { color: var(--workspace-accent); }
-  .conversation-rail .chat-form {
-    background: var(--workspace-input);
-    color: var(--workspace-ink);
-  }
-  .conversation-rail .composer-row button[type='submit']:not(:disabled) {
-    background: var(--workspace-action);
-    color: var(--workspace-ink);
-
-    &:hover { background: var(--workspace-action-hover); }
-  }
 
   app-offer-preview .offer-preview.compact-draft.board-draft {
     :is(.quotation-editor, .quotation-summary) {

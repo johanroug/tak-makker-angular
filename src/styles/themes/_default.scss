@@ -1,10 +1,13 @@
 @use '../tokens';
+@use '../tokens/document-palette' as palette;
 @use 'public';
 @use 'workspace';
+@use 'document';
+@use 'dialogs';
 
 :root {
   --color-background: #{tokens.$blue-50};
-  --color-surface: #{tokens.$white};
+  --color-surface: #{palette.$paper};
   --color-input-surface: #{tokens.$blue-25};
   --color-surface-subtle: #{tokens.$blue-100};
   --color-surface-hover: #{tokens.$blue-200};
@@ -17,12 +20,10 @@
   --color-action-hover: #{tokens.$violet-dark};
   --color-accent-subtle: #{tokens.$violet-pale};
   --color-on-primary-accent: #{tokens.$violet-light};
-  --color-brand-primary: #{tokens.$pine};
   --color-brand-deep: #{tokens.$pine-deep};
   --color-brand-accent: #{tokens.$orange-brand};
   --color-brand-paper: #{tokens.$paper};
   --color-brand-background: #{tokens.$cream};
-  --color-reference-text: #{tokens.$public-text-legacy};
   --color-workspace-background: #{tokens.$workspace-blue-50};
   --color-workspace-subtle: #{tokens.$workspace-blue-100};
   --color-workspace-text: #{tokens.$workspace-navy};
@@ -40,12 +41,10 @@
   --color-chart-costs: #{tokens.$chart-blue};
   --color-chart-profit: #{tokens.$chart-violet};
 
-  --color-icon: var(--color-text);
   --color-button-primary: var(--color-accent);
   --color-button-primary-text: var(--color-surface);
   --color-button-primary-hover: var(--color-action-hover);
   --color-focus: var(--color-accent);
-  --color-input-text: var(--color-text);
   --color-input-border: var(--color-border-control);
   --color-workspace-focus: var(--color-workspace-accent);
   --color-workspace-surface: var(--color-surface);
@@ -78,7 +77,6 @@
   --color-chart-salary: var(--color-primary);
 
   --type-body-family: #{tokens.$font-family-ui};
-  --type-system-family: #{tokens.$font-family-system};
   --type-editorial-family: #{tokens.$font-family-serif};
   --type-caption-size: #{tokens.$font-size-caption};
   --type-small-size: #{tokens.$font-size-small};
@@ -103,9 +101,10 @@
 
   @include public.roles;
   @include workspace.roles;
+  @include document.roles;
+  @include dialogs.roles;
 
   // Compatibility aliases during component migration.
-  --site-bg: var(--color-background);
   --site-card: var(--color-surface);
   --site-input: var(--color-input-surface);
   --site-soft: var(--color-surface-subtle);
@@ -118,7 +117,6 @@
   --site-accent: var(--color-accent);
   --site-accent-hover: var(--color-action-hover);
   --site-menu-shadow: var(--shadow-menu);
-  --brand-shadow: var(--shadow-brand);
 }
 
 app-shell, app-ai-demo {
@@ -129,16 +127,9 @@ app-shell, app-ai-demo {
   --workspace-line: var(--color-workspace-border);
   --workspace-control-line: var(--color-workspace-control-border);
   --workspace-ink: var(--color-workspace-text);
-  --workspace-muted: var(--color-workspace-muted);
   --workspace-accent: var(--color-workspace-accent);
   --workspace-focus: var(--color-workspace-focus);
   --workspace-deep: var(--color-workspace-primary);
-  --workspace-action: var(--color-workspace-action);
-  --workspace-action-hover: var(--color-workspace-action-hover);
-  --workspace-warm: var(--color-warning-surface);
-  --workspace-warm-ink: var(--color-warning-text);
-  --workspace-success: var(--color-success-surface);
-  --workspace-success-ink: var(--color-success-text);
   --workspace-radius: var(--radius-workspace-panel);
   --workspace-shadow: var(--shadow-card);
   --workspace-width: 1600px;

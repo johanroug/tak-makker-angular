@@ -1,0 +1,94 @@
+@use '../../../../styles/tokens';
+
+.project-workspace
+  app-offer-preview
+  .offer-preview.compact-draft.board-draft
+  .draft-row
+  .line-check {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  > span {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--color-line-check-border);
+    border-radius: 6px;
+    background: tokens.$neutral-tone-9;
+    color: var(--color-surface);
+    svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      visibility: hidden;
+    }
+  }
+  &.checked {
+    border: 0;
+    background: transparent;
+    > span {
+      border-color: var(--color-line-accepted-surface);
+      background: var(--color-line-accepted-surface);
+      svg {
+        visibility: visible;
+      }
+    }
+  }
+  &:hover:not(:disabled) > span {
+    border-color: var(--color-line-accepted-surface);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-media-control-focus);
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 901px) {
+  .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft {
+    .draft-row {
+      padding-right: 12px;
+    }
+    .draft-row:has(:is(.mobile-work-reject, .mobile-material-reject)) {
+      padding-right: 58px;
+    }
+    :is(.mobile-work-reject, .mobile-material-reject) {
+      display: inline-flex;
+      position: absolute;
+      right: 7px;
+      top: 12px;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      width: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: tokens.$radius-8;
+      background: transparent;
+      color: var(--color-line-reject-text);
+      font: inherit;
+      font-size: tokens.$font-size-caption;
+      cursor: pointer;
+      &:hover:not(:disabled) {
+        background: var(--color-line-reject-hover);
+      }
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+    .desktop-work-rate {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

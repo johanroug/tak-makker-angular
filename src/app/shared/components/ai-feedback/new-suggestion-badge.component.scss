@@ -1,11 +1,13 @@
+@use '../../../../styles/tokens';
+
 :host {
   display: inline-block;
-  margin-bottom: 8px;
+  margin-bottom: tokens.$space-8;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #f3e8ff;
-  color: #7e22ce;
+  background: var(--color-suggestion-badge-surface);
+  color: var(--color-suggestion-badge-text);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: tokens.$font-weight-bold;
   letter-spacing: 0.3px;
 }

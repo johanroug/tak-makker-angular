@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "paper": "#fff",
+    "text": "#303a33",
+    "heading": "#23483b",
+    "accent": "#c99153",
+    "tint": "#f3f6f2",
+    "muted": "#5c685f",
+    "rule": "#ccd6cd",
+    "web-section-number": "#93612e"
+  },
+  "pdf": {
+    "green": "heading",
+    "copper": "accent",
+    "sage": "tint",
+    "graphite": "text",
+    "muted": "muted",
+    "rule": "rule"
+  }
+}

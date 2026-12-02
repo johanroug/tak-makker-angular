@@ -436,16 +436,7 @@ h2 {
   max-height: 90dvh;
   overflow-y: auto;
   margin: auto;
-  padding: 28px;
-  border: 1px solid var(--color-public-border-green-4);
-  border-radius: tokens.$radius-14;
-  background: var(--color-public-surface-red-4);
-  color: var(--color-public-ink);
   font-family: var(--type-body-family);
-  &::backdrop {
-    background: var(--color-public-surface-green-alpha-2);
-    backdrop-filter: blur(4px);
-  }
 }
 .demo-dialog-heading {
   display: flex;
@@ -459,14 +450,6 @@ h2 {
     font-size: 28px;
     margin: 0;
   }
-}
-.demo-close {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--color-public-border-green-5);
-  border-radius: tokens.$radius-8;
-  background: var(--color-surface);
-  cursor: pointer;
 }
 .demo-tabs {
   display: flex;
@@ -613,8 +596,5 @@ h2 {
     button > span:last-child {
       font-size: 10px;
     }
-  }
-  .demo-dialog {
-    padding: 18px;
   }
 }

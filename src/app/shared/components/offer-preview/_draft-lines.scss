@@ -1,0 +1,832 @@
+@use '../../../../styles/tokens';
+
+@mixin base-fields {
+  .draft-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: tokens.$space-10;
+    margin-bottom: 14px;
+    h3 {
+      font-size: 15px;
+      color: var(--color-line-field-text);
+      margin: 0;
+      font-weight: tokens.$font-weight-bold;
+    }
+    > span {
+      font-size: 10px;
+      color: tokens.$gray-sage-label;
+    }
+  }
+  .work-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(54px, 0.65fr) minmax(55px, 0.75fr) minmax(
+        65px,
+        0.85fr
+      );
+    gap: tokens.$space-10;
+    align-items: center;
+  }
+  .material-columns {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.5fr) minmax(42px, 0.55fr) minmax(42px, 0.65fr) minmax(52px, 0.75fr)
+      minmax(60px, 0.85fr);
+    gap: tokens.$space-8;
+    align-items: center;
+  }
+  .draft-column-headings {
+    padding: 0 0 8px;
+    border-bottom: 1px solid tokens.$sage-column-rule;
+    color: tokens.$sage-column-text;
+    font-size: 10px;
+    > span:last-child {
+      text-align: right;
+    }
+  }
+  .draft-row {
+    padding: 10px 0;
+    border-bottom: 1px solid tokens.$pale-row-rule;
+  }
+  .draft-fields label {
+    display: block;
+    min-width: 0;
+    position: relative;
+  }
+  .draft-fields input {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    height: 36px;
+    padding: tokens.$space-6;
+    border: 1px solid var(--color-line-card-border);
+    border-radius: 6px;
+    color: tokens.$dark-fern-text;
+    background: var(--color-surface);
+    font: inherit;
+    font-size: tokens.$font-size-caption;
+  }
+  .draft-fields .draft-name input {
+    border-color: transparent;
+    font-size: tokens.$font-size-caption;
+    font-weight: tokens.$font-weight-semibold;
+  }
+  .draft-fields input:hover {
+    border-color: tokens.$sage-field-hover;
+    background: tokens.$sage-field-surface;
+  }
+  .draft-fields input:focus {
+    outline: 2px solid var(--color-workspace-control-focus);
+    outline-offset: 1px;
+  }
+  .draft-rate {
+    color: tokens.$sage-rate-text;
+    font-size: tokens.$font-size-note;
+    text-align: center;
+  }
+  .draft-line-total {
+    color: tokens.$forest-total-text;
+    font-size: tokens.$font-size-note;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .field-caption {
+    display: none;
+  }
+  .draft-save-status {
+    min-height: 0;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .draft-save-status:empty {
+    display: none;
+  }
+  .draft-fields .draft-save-status {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 100%;
+    background: var(--color-surface);
+    padding: 2px 4px;
+    border-radius: 3px;
+    box-shadow: 0 2px 6px tokens.$pine-shadow-muted;
+    max-width: 170px;
+  }
+  .offer-empty {
+    padding: 14px 0;
+    font-size: tokens.$font-size-caption;
+    color: var(--color-line-empty-text);
+  }
+}
+
+@mixin board-cards {
+  .draft-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+  }
+  .draft-section {
+    container-type: inline-size;
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid tokens.$sage-section-border;
+    border-radius: tokens.$radius-12;
+    padding: tokens.$space-18;
+    scroll-margin-top: 20px;
+  }
+  .draft-section-heading {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 7px;
+    h3 {
+      font-size: 18px;
+    }
+  }
+  .draft-row {
+    padding: tokens.$space-12;
+    margin-top: tokens.$space-10;
+    border: 1px solid tokens.$sage-card-border;
+    border-radius: tokens.$radius-9;
+    background: var(--color-surface);
+    scroll-margin-top: 20px;
+  }
+  .draft-row.line-suggested {
+    background: var(--color-navigation-background);
+    border-color: tokens.$sand-suggestion-border;
+  }
+  .draft-row.line-rejected {
+    background: tokens.$stone-suggestion-surface;
+    border-style: dashed;
+    .draft-fields {
+      opacity: 0.6;
+    }
+  }
+  .column-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: tokens.$space-12;
+    margin-top: tokens.$space-18;
+    padding-top: 14px;
+    border-top: 1px solid tokens.$sage-card-border;
+    font-size: tokens.$font-size-caption;
+    color: tokens.$sage-total-text;
+    strong {
+      color: tokens.$forest-heading-text;
+    }
+  }
+}
+
+@mixin compact-fields {
+  .draft-column-headings {
+    display: grid;
+  }
+  .work-columns {
+    grid-template-columns: minmax(0, 3.2fr) minmax(48px, 0.45fr) minmax(44px, 0.45fr) minmax(
+        62px,
+        0.65fr
+      );
+    gap: tokens.$space-10;
+  }
+  .material-columns {
+    grid-template-columns:
+      minmax(0, 1.6fr) minmax(38px, 0.55fr) minmax(38px, 0.6fr) minmax(48px, 0.75fr)
+      minmax(58px, 0.85fr);
+    gap: tokens.$space-8;
+  }
+  .draft-fields .draft-name {
+    grid-column: auto;
+  }
+  .field-caption {
+    display: none;
+  }
+  .draft-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: tokens.$space-10;
+    padding: 7px 4px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid tokens.$sage-row-rule;
+    border-radius: 0;
+    background: transparent;
+  }
+  .draft-row.line-suggested {
+    background: transparent;
+    border-color: tokens.$sage-row-rule;
+  }
+  .draft-row.line-rejected {
+    background: tokens.$stone-rejected-surface;
+    border-style: solid;
+  }
+  .draft-fields {
+    grid-column: 1 / -1;
+  }
+  .draft-fields input,
+  .draft-fields .draft-name input {
+    font-size: tokens.$font-size-caption;
+  }
+  .draft-fields input {
+    height: 32px;
+  }
+  .draft-line-total {
+    align-self: center;
+    padding: 0;
+    text-align: right;
+  }
+  .draft-rate {
+    text-align: right;
+  }
+  .work-columns > :nth-child(2),
+  .work-columns > :nth-child(3),
+  .work-columns > :nth-child(4) {
+    text-align: right;
+  }
+  .material-columns > :nth-child(2),
+  .material-columns > :nth-child(4),
+  .material-columns > :nth-child(5) {
+    text-align: right;
+  }
+}
+
+@mixin line-controls {
+  .mobile-work-description,
+  .mobile-detail-icon,
+  .mobile-price {
+    display: none;
+  }
+  .material-quantity {
+    display: contents;
+  }
+
+  .draft-add-line {
+    display: grid;
+    justify-items: start;
+    gap: tokens.$space-5;
+    margin-top: tokens.$space-12;
+    button {
+      min-height: 44px;
+      padding-inline: 16px;
+      border: 0;
+      border-radius: tokens.$radius-pill;
+      background: var(--color-navigation-text);
+      color: var(--color-surface);
+      font: inherit;
+      font-weight: tokens.$font-weight-bold;
+      cursor: pointer;
+      > span {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        margin-inline-end: 4px;
+        border-radius: 50%;
+        background: var(--color-surface);
+        color: var(--color-navigation-text);
+        vertical-align: middle;
+        svg {
+          display: block;
+          width: 14px;
+          height: 14px;
+        }
+      }
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+@mixin mobile-cards {
+  :is(.draft-trade-group, .draft-material-group):first-of-type {
+    margin-top: 0;
+  }
+  .draft-trade-heading {
+    padding: 8px 10px;
+  }
+  .tasks-column .draft-trade-heading h4 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .draft-section .draft-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    margin: 8px 0;
+    padding: tokens.$space-10;
+    border: 1px solid var(--color-line-card-border);
+    border-radius: tokens.$radius-12;
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px tokens.$pine-shadow-soft;
+  }
+  .tasks-column .draft-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .draft-fields.work-columns {
+    display: contents;
+    > .draft-name {
+      grid-area: 2 / 1 / auto / -1;
+    }
+    .draft-hours {
+      grid-area: 3 / 1;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding-inline: 7px;
+      isolation: isolate;
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 8px 0;
+        border-radius: tokens.$radius-8;
+        background: var(--color-line-mobile-value-surface);
+      }
+      > .mobile-price {
+        font-size: tokens.$font-size-small;
+        color: var(--color-line-muted-text);
+      }
+    }
+    .draft-hours > .draft-hours-input {
+      width: 48px;
+      text-align: center;
+      padding-inline: 2px;
+    }
+    .draft-line-total {
+      grid-area: 3 / 2;
+    }
+  }
+  .draft-fields .draft-line-total {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: tokens.$space-5;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 7px;
+    border-radius: tokens.$radius-8;
+    background: var(--color-line-mobile-value-surface);
+    text-align: left;
+    font-size: tokens.$font-size-message-row;
+  }
+
+  .draft-section .draft-fields input:not([type='checkbox']) {
+    height: 48px;
+    font-size: tokens.$font-size-body;
+  }
+
+  .column-total {
+    margin: 12px 0;
+    padding: tokens.$space-12;
+    gap: tokens.$space-8;
+    border: 0;
+    border-radius: tokens.$radius-10;
+    background: var(--color-line-group-surface);
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    > strong {
+      font-size: 17px;
+      text-align: right;
+    }
+  }
+  .draft-add-line {
+    justify-items: stretch;
+    margin-top: 0;
+    text-align: center;
+    button {
+      min-height: 48px;
+    }
+  }
+}
+
+@mixin pending-note {
+  .draft-pending-note {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    background: tokens.$apricot-note-surface;
+    border: 1px solid tokens.$sand-note-border;
+    border-radius: tokens.$radius-8;
+    color: tokens.$umber-note-text;
+    font-size: tokens.$font-size-note;
+  }
+}
+
+@mixin pending-contrast {
+  .draft-pending-note {
+    background: var(--color-line-warning-surface);
+    border-color: var(--color-line-warning-border);
+    border-left: 3px solid var(--color-line-group-marker);
+    color: var(--color-line-warning-text);
+  }
+}
+
+@mixin field-contrast {
+  .draft-section {
+    border-color: tokens.$sage-board-border;
+    box-shadow: 0 3px 12px tokens.$green-alpha-tone;
+  }
+  .draft-section-heading > span,
+  .draft-column-headings,
+  .draft-rate,
+  .column-total {
+    color: var(--color-line-muted-text);
+  }
+
+  .draft-section-heading h3 {
+    color: var(--color-navigation-text);
+    font-weight: tokens.$font-weight-action-emphasis;
+  }
+  .draft-trade-heading {
+    background: var(--color-line-group-surface);
+    border-left: 3px solid var(--color-line-group-marker);
+    h4 {
+      color: var(--color-navigation-text);
+    }
+    > span {
+      color: tokens.$sage-group-text;
+    }
+  }
+  .draft-column-headings,
+  .draft-row,
+  .draft-row.line-suggested,
+  .column-total {
+    border-color: var(--color-line-divider);
+  }
+  .draft-fields input:not([type='checkbox']) {
+    border-color: var(--color-line-edit-border);
+    background: var(--color-surface);
+    color: var(--color-line-field-text);
+    &:hover {
+      border-color: var(--color-line-edit-hover);
+    }
+  }
+  .draft-fields .draft-name input {
+    border-color: transparent;
+    &:hover {
+      border-color: var(--color-line-edit-border);
+    }
+  }
+  .draft-fields .draft-hours-input,
+  .draft-fields.material-columns input:not([type='checkbox']) {
+    appearance: textfield;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    padding: 0 6px;
+    box-shadow: none;
+  }
+  .draft-fields .draft-hours-input {
+    text-align: right;
+  }
+  .draft-fields.material-columns input[type='number'] {
+    text-align: right;
+  }
+  .draft-fields .draft-hours-input:is(:hover, :focus),
+  .draft-fields.material-columns input:not([type='checkbox']):is(:hover, :focus) {
+    border-color: var(--color-line-edit-border) !important;
+    background: var(--color-surface) !important;
+  }
+  .draft-fields .draft-hours-input::-webkit-inner-spin-button,
+  .draft-fields .draft-hours-input::-webkit-outer-spin-button,
+  .draft-fields.material-columns input[type='number']::-webkit-inner-spin-button,
+  .draft-fields.material-columns input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .draft-fields input:focus-visible {
+    outline: 2px solid var(--color-workspace-control-focus);
+    outline-offset: 2px;
+  }
+}
+
+@mixin hourly-rate-warning {
+  .project-workspace
+    app-offer-preview
+    .offer-preview.compact-draft.board-draft
+    .draft-row
+    button.missing-hourly-rate-link {
+    color: var(--color-line-validation-text);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: tokens.$font-size-caption;
+    font-weight: tokens.$font-weight-bold;
+    line-height: 1.3;
+    white-space: normal;
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: tokens.$space-8;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: normal;
+    word-break: normal;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+@mixin reference-layout {
+  .quotation-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 -12px 12px;
+    background: var(--color-preview-surface-red-4);
+  }
+  .quotation-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: tokens.$space-9;
+    min-width: 0;
+    min-height: 70px;
+    padding: 12px 8px;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    border-radius: 16px 16px 0 0;
+    background: transparent;
+    color: var(--color-quotation-tabs-text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: tokens.$font-weight-bold;
+    cursor: pointer;
+  }
+  .quotation-tabs button[aria-selected='true'] {
+    background: var(--color-public-action-surface-red);
+    border-bottom-color: var(--color-quotation-tabs-border);
+  }
+  .quotation-tabs app-workspace-icon {
+    width: 25px;
+    height: 25px;
+    flex: none;
+  }
+  .quotation-editor[data-active-section='materials'] .tasks-column,
+  .quotation-editor:not([data-active-section='materials']) .materials-column {
+    display: none;
+  }
+  .draft-columns {
+    display: block;
+    margin: 0;
+  }
+  .draft-section {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .draft-section-heading {
+    display: none;
+  }
+  .draft-trade-heading {
+    border: 0;
+    border-radius: tokens.$radius-9;
+    background: tokens.$green-tone-60;
+    margin-bottom: tokens.$space-10;
+  }
+  .draft-row {
+    position: relative;
+    border: 1px solid tokens.$red-tone-22;
+    border-radius: 13px;
+    background: tokens.$neutral-tone-5;
+    box-shadow: 0 3px 7px tokens.$warm-alpha-tone-8;
+    margin-bottom: tokens.$space-10;
+    padding: 12px 39px 12px 44px;
+  }
+  .line-check {
+    position: absolute;
+    left: 10px;
+    top: 16px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 5px;
+    font-size: 19px;
+    cursor: pointer;
+  }
+  .line-check:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .draft-fields.work-columns,
+  .draft-column-headings.work-columns {
+    grid-template-columns: minmax(0, 1fr) 60px 54px 78px;
+    gap: tokens.$space-6;
+  }
+  .draft-fields.material-columns,
+  .draft-column-headings.material-columns {
+    grid-template-columns: minmax(0, 1fr) 48px 42px 58px 68px;
+    gap: tokens.$space-6;
+  }
+  .draft-fields input {
+    border-color: tokens.$red-tone-23;
+    border-radius: tokens.$radius-9;
+    background: tokens.$neutral-tone-8;
+  }
+  .draft-fields.work-columns input[type='number'],
+  .draft-fields.material-columns input:not([type='checkbox']),
+  .draft-fields.work-columns .draft-name input {
+    border: 1px solid tokens.$red-tone-23;
+    border-radius: tokens.$radius-9;
+    background: tokens.$neutral-tone-8;
+    text-align: left;
+  }
+  .draft-fields .draft-name input {
+    text-align: left;
+  }
+  .draft-fields .draft-name input:hover,
+  .draft-fields .draft-name input:focus {
+    border-color: var(--color-border-control) !important;
+    background: var(--color-surface) !important;
+  }
+  .draft-fields .draft-name input {
+    font-size: tokens.$font-size-message-row;
+    font-weight: tokens.$font-weight-label-emphasis;
+  }
+  .draft-line-total {
+    color: tokens.$forest-line-text;
+    font-size: tokens.$font-size-small;
+    font-weight: tokens.$font-weight-action-emphasis;
+  }
+  .column-total {
+    border: 0;
+    border-radius: tokens.$radius-12;
+    padding: 14px 12px;
+    margin-top: tokens.$space-18;
+    background: tokens.$green-tone-64;
+    color: tokens.$deep-forest-total;
+    font-size: tokens.$font-size-message-row;
+  }
+  .column-total strong {
+    font-size: 18px;
+  }
+  .draft-add-line button {
+    border-radius: tokens.$radius-10;
+    background: tokens.$green-tone-66;
+  }
+}
+
+@mixin workspace-theme {
+  .quotation-tabs {
+    background: var(--color-tab-background);
+  }
+  .quotation-tabs button[aria-selected='true'] {
+    background: var(--color-tab-active-surface);
+    border-bottom-color: var(--color-tab-active-indicator);
+  }
+  .quotation-tabs button {
+    color: var(--color-tab-text);
+  }
+
+  .draft-row {
+    background: var(--color-workspace-input);
+    border-color: var(--color-workspace-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .draft-trade-heading {
+    background: var(--color-workspace-subtle);
+  }
+  .column-total {
+    background: var(--color-success-surface);
+    color: var(--color-success-text);
+  }
+  .draft-add-line button {
+    background: var(--color-workspace-primary);
+  }
+
+  .draft-fields :is(input[type='number'], input[type='text']) {
+    border-color: var(--color-workspace-control-border);
+    background: var(--color-workspace-input);
+  }
+
+  @media (min-width: 901px) {
+    .work-columns :is(.draft-hours-input, .draft-rate, .draft-line-total),
+    .draft-column-headings.work-columns > :not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+@mixin trade-heading {
+  .draft-trade-group {
+    margin-top: tokens.$space-18;
+  }
+  .draft-trade-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$space-12;
+    padding: 9px 12px;
+    background: tokens.$sage-trade-surface;
+    border-radius: tokens.$radius-7;
+    h4 {
+      margin: 0;
+      font-size: tokens.$font-size-small;
+      font-weight: tokens.$font-weight-bold;
+      color: tokens.$forest-heading-text;
+    }
+    > span {
+      color: tokens.$sage-trade-text;
+      font-size: 10px;
+    }
+  }
+}
+
+@mixin container-fields {
+  .draft-column-headings {
+    display: none;
+  }
+  .draft-fields .draft-name {
+    grid-column: 1 / -1;
+  }
+  .draft-fields input,
+  .draft-fields .draft-name input {
+    font-size: 16px;
+  }
+  .work-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .material-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .field-caption {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    color: tokens.$sage-field-caption;
+    font-weight: 400;
+  }
+  .draft-rate,
+  .draft-line-total {
+    text-align: left;
+  }
+  .draft-line-total {
+    align-self: end;
+    padding-bottom: 10px;
+  }
+}
+
+@mixin board-container-fields {
+  .draft-column-headings {
+    display: none;
+  }
+  .draft-fields .draft-name {
+    grid-column: 1 / -1;
+  }
+  .work-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .material-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .field-caption {
+    display: block;
+  }
+  .draft-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .draft-fields {
+    grid-column: auto;
+  }
+  .draft-rate,
+  .draft-line-total {
+    text-align: left;
+  }
+}
+
+@mixin mobile-line-visibility {
+  .draft-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .draft-section {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .draft-column-headings,
+  .draft-section-heading,
+  .draft-fields.work-columns .draft-rate,
+  .draft-fields.work-columns .field-caption,
+  .desktop-price {
+    display: none;
+  }
+  .mobile-price {
+    display: inline;
+  }
+  .mobile-detail-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+  }
+}

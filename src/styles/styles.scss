@@ -4,12 +4,11 @@
 @use '../public-pages';
 @use '../reference-design';
 @use '../marketing-showcases';
-@use '../material-mobile';
-@use '../work-mobile';
+@use '../app/shared/components/offer-preview/draft-lines-mobile';
 @use '../mobile-page-spacing';
-@use '../line-actions';
-@use '../offer-readiness';
-@use '../modal-layout';
-@use '../new-project-composer';
+@use '../app/shared/components/offer-preview/draft-line-actions';
+@use '../app/shared/components/offer-preview/offer-readiness';
+@use 'components/dialogs';
+@use '../app/shared/components/new-project-dialog/project-composer';
 @use '../workspace-design';
 @use '../public-palette';

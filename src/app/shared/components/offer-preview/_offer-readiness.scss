@@ -1,0 +1,95 @@
+@use '../../../../styles/tokens';
+
+.project-workspace
+  app-offer-preview
+  .offer-preview.compact-draft.board-draft
+  .offer-footer
+  .draft-readiness {
+  padding: 0;
+  border: 1px solid var(--color-offer-checklist-border);
+  border-radius: tokens.$radius-12;
+  background: var(--color-speech-warning-surface);
+  color: var(--color-offer-checklist-text);
+  font-size: tokens.$font-size-small;
+  line-height: 1.5;
+  summary {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: tokens.$space-9;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-weight: tokens.$font-weight-label-emphasis;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-media-control-focus);
+      outline-offset: 2px;
+      border-radius: tokens.$radius-10;
+    }
+  }
+  :is(.readiness-icon, .readiness-chevron) {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+  }
+  .readiness-chevron {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s ease;
+  }
+  &[open] .readiness-chevron {
+    transform: rotate(90deg);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 12px;
+  }
+  li {
+    margin: 0;
+    padding: 0;
+  }
+  li + li {
+    border-top: 1px solid var(--color-offer-checklist-divider);
+  }
+  li > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$space-12;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-speech-warning-text);
+    font: inherit;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover {
+      background: var(--color-workspace-subtle);
+      color: var(--color-workspace-text);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-media-control-focus);
+      outline-offset: 1px;
+    }
+  }
+  li:not(:has(button)) {
+    padding: 8px 10px;
+  }
+  &.is-ready {
+    border-color: var(--color-offer-ready-border);
+    background: var(--color-offer-ready-surface);
+    color: var(--color-offer-ready-text);
+  }
+}

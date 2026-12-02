@@ -40,7 +40,7 @@ body {
     :is(p, li, .breadcrumb) { color: var(--color-surface); }
   }
 
-  :is(.value-strip, .faq details, .example-card, .format-card, .product-panel, .demo-dialog) {
+  :is(.value-strip, .faq details, .example-card, .format-card, .product-panel) {
     background: var(--color-surface);
     border-color: var(--color-border);
     color: var(--color-text);

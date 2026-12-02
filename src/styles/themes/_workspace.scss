@@ -1,4 +1,5 @@
 @use '../tokens';
+@use '../tokens/document-palette' as palette;
 
 @mixin roles {
   --color-workspace-deep-surface: var(--color-primary);
@@ -116,4 +117,90 @@
   --color-thinking-surface: #{tokens.$paper-warm};
   --shadow-thinking: 0 2px 6px #{tokens.$umber-shadow-light};
   --shadow-ai-notice: 0 6px 24px #{tokens.$pine-shadow-notice};
+
+  --color-line-field-text: #{tokens.$project-workspace-text};
+  --color-line-card-border: #{tokens.$sage-border};
+  --color-line-empty-text: #{tokens.$sage-empty-text};
+  --color-line-mobile-value-surface: #{tokens.$test-banner-surface};
+  --color-line-muted-text: #{tokens.$sage-detail-text};
+  --color-line-group-surface: #{tokens.$progress-surface};
+  --color-line-warning-surface: #{tokens.$peach-note-surface};
+  --color-line-warning-border: #{tokens.$apricot-note-border};
+  --color-line-group-marker: #{tokens.$warm-tone-4};
+  --color-line-warning-text: #{tokens.$deep-umber-text};
+  --color-line-divider: #{tokens.$sage-card-divider};
+  --color-line-edit-border: #{tokens.$sage-editable-border};
+  --color-line-edit-hover: #{tokens.$sage-editable-hover};
+  --color-line-validation-text: #{tokens.$rust-validation};
+  --color-line-reject-text: #{tokens.$brick-action-text};
+  --color-line-reject-hover: #{tokens.$red-tone-12};
+  --color-line-total-divider: #{tokens.$red-tone-17};
+  --color-line-check-border: #{tokens.$sage-check-border};
+  --color-line-accepted-surface: #{tokens.$green-tone-62};
+  --color-line-save-text: #{tokens.$sage-save-text};
+
+  --color-offer-history-card-border: #{tokens.$sage-section-border};
+  --color-offer-footer-help: #{tokens.$sage-footer-help};
+  --color-offer-footer-error-surface: #{tokens.$brick-footer-error};
+  --color-offer-warning-border: #{tokens.$peach-readiness-border};
+  --color-offer-checklist-border: #{tokens.$sand-checklist-border};
+  --color-offer-checklist-text: #{tokens.$brown-checklist-text};
+  --color-offer-checklist-divider: #{tokens.$sand-checklist-divider};
+  --color-offer-ready-border: #{tokens.$sage-ready-border};
+  --color-offer-ready-surface: #{tokens.$sage-ready-surface};
+  --color-offer-ready-text: #{tokens.$leaf-ready-text};
+  --color-offer-error-text: #{tokens.$red-offer-error};
+  --color-offer-finalized-border: #{tokens.$mint-finalized-border};
+  --color-offer-finalized-surface: #{tokens.$mint-finalized-surface};
+  --color-offer-finalized-text: #{tokens.$green-finalized-text};
+  --color-offer-finalized-action-border: #{tokens.$mint-finalized-action-border};
+  --color-offer-finalized-action-hover: #{tokens.$mint-finalized-action-hover};
+  --color-offer-history-control-border: #{tokens.$sage-history-border};
+  --color-offer-history-control-surface: #{tokens.$sage-history-surface};
+
+  --color-offer-detail-muted: #{tokens.$green-tone-9};
+  --color-offer-detail-breadcrumb: #{tokens.$sage-breadcrumb-text};
+  --color-offer-status-border: #{palette.$rule};
+  --color-offer-status-finalized-surface: #{tokens.$sand-status-surface};
+  --color-offer-status-finalized-text: #{tokens.$ochre-status-text};
+  --color-offer-status-sent-surface: #{tokens.$blue-status-surface};
+  --color-offer-status-sent-text: #{tokens.$blue-status-text};
+  --color-offer-status-sent-border: #{tokens.$blue-status-border};
+  --color-offer-status-accepted-surface: #{tokens.$sage-status-surface};
+  --color-offer-status-accepted-text: #{tokens.$sage-status-text};
+  --color-offer-status-accepted-border: #{tokens.$sage-status-border};
+  --color-offer-status-rejected-surface: #{tokens.$rose-status-surface};
+  --color-offer-status-rejected-text: #{tokens.$rose-status-text};
+  --color-offer-status-rejected-border: #{tokens.$rose-status-border};
+  --color-offer-summary-divider: #{tokens.$white-summary-divider};
+  --color-offer-detail-error-border: #{tokens.$rose-offer-error-border};
+  --color-offer-detail-error-surface: #{tokens.$rose-offer-error-surface};
+  --color-offer-detail-error-text: #{tokens.$brick-offer-error-text};
+
+  --color-admin-label: #{tokens.$ochre-admin-label};
+  --color-admin-muted: #{tokens.$taupe-admin-muted};
+  --color-admin-success-surface: #{tokens.$sage-admin-success};
+  --color-activity-error-text: #{tokens.$brick-activity-error};
+  --color-admin-error-surface: #{tokens.$rose-admin-error};
+  --color-profile-invalid-border: #{tokens.$rose-invalid-border};
+  --color-profile-error-text: #{tokens.$red-profile-error};
+  --color-customer-detail-heading: #{tokens.$pine-customer-heading};
+  --color-customer-field-border: #{tokens.$sage-contact-border};
+  --color-customer-field-surface: #{tokens.$paper-customer-input};
+  --color-customer-field-placeholder: #{tokens.$sage-contact-placeholder};
+  --color-customer-field-focus: #{tokens.$fern-contact-focus};
+  --color-customer-list-divider: #{tokens.$sage-customer-row-rule};
+  --color-user-error-text: #{tokens.$brick-users-error};
+  --color-user-success-text: #{tokens.$fern-user-success};
+  --color-user-pending-text: #{tokens.$ochre-user-pending};
+  --color-user-pending-surface: #{tokens.$sand-user-pending};
+  --color-suggestion-badge-surface: #{tokens.$lilac-suggestion-surface};
+  --color-suggestion-badge-text: #{tokens.$purple-suggestion-text};
+  --color-loading-text: #{tokens.$taupe-loading-text};
+  --color-skeleton-base: #{tokens.$linen-skeleton-base};
+  --color-skeleton-highlight: #{tokens.$linen-skeleton-highlight};
+  --color-skeleton-divider: #{tokens.$linen-skeleton-divider};
+  --color-route-progress-track: #{tokens.$linen-progress-track};
+  --color-route-progress-start: #{tokens.$ochre-progress};
+  --color-route-progress-end: #{tokens.$amber-progress};
 }

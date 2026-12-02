@@ -1,26 +1,28 @@
+@use '../../../../styles/tokens';
+
 :host {
   display: block;
-  margin-top: 12px;
+  margin-top: tokens.$space-12;
 }
 .line-review {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: tokens.$space-8;
 }
 .review-state {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: #8a6226;
+  gap: tokens.$space-5;
+  font-size: tokens.$font-size-note;
+  color: tokens.$ochre-review-text;
 }
 .accepted {
-  color: #64816a;
+  color: tokens.$sage-review-text;
 }
 .rejected {
-  color: #857c75;
+  color: tokens.$stone-review-text;
 }
 .review-actions {
   display: flex;
@@ -30,32 +32,32 @@ button {
   min-height: 36px;
   padding: 7px 10px;
   border-radius: 6px;
-  border: 1px solid #d4e0cd;
+  border: 1px solid tokens.$sage-review-border;
   font: inherit;
-  font-size: 11px;
+  font-size: tokens.$font-size-note;
   cursor: pointer;
 }
 .approve {
-  color: #fff;
-  background: #21573a;
-  border-color: #21573a;
+  color: var(--color-surface);
+  background: tokens.$pine-approve;
+  border-color: tokens.$pine-approve;
 }
 .reject {
-  color: #a54940;
-  background: #fff;
-  border-color: #ecd9d5;
+  color: var(--color-line-reject-text);
+  background: var(--color-surface);
+  border-color: tokens.$rose-review-border;
 }
 button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 button:focus-visible {
-  outline: 2px solid #2574b8;
+  outline: 2px solid var(--color-workspace-control-focus);
   outline-offset: 2px;
 }
 .review-help {
   margin: 6px 0 0;
-  color: #917a54;
+  color: tokens.$sand-review-text;
   font-size: 10px;
 }
 @media (pointer: coarse) {

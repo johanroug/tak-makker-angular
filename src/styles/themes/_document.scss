@@ -1,0 +1,12 @@
+@use '../tokens/document-palette' as palette;
+
+@mixin roles {
+  --color-document-paper: #{palette.$paper};
+  --color-document-text: #{palette.$text};
+  --color-document-heading: #{palette.$heading};
+  --color-document-accent: #{palette.$accent};
+  --color-document-tint: #{palette.$tint};
+  --color-document-muted: #{palette.$muted};
+  --color-document-rule: #{palette.$rule};
+  --color-document-section-number: #{palette.$web-section-number};
+}

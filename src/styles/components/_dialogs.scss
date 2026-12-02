@@ -1,0 +1,166 @@
+@use '../tokens';
+@use 'focus';
+@use '../../app/shared/components/offer-preview/offer-panel' as panel;
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+// Keep the frame still: only the inset body owns scrolling.
+dialog[open]:is(.details-dialog, .tool-dialog, .history-dialog, .demo-dialog, .start-dialog) {
+  --modal-space: clamp(16px, 3vw, 28px);
+  box-sizing: border-box;
+  border: 1px solid var(--color-dialog-border);
+  border-radius: tokens.$radius-22;
+  background: var(--color-surface);
+  color: var(--color-navigation-text);
+  box-shadow: var(--shadow-dialog);
+  &::backdrop {
+    background: var(--color-dialog-backdrop, #{tokens.$forest-modal-backdrop});
+    backdrop-filter: blur(4px);
+  }
+  :is(.modal-close, .history-close, .demo-close, .close-button),
+  .tool-dialog-header > button {
+    position: static;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: tokens.$radius-12;
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    &:focus-visible {
+      @include focus.ring(2px, var(--color-media-control-focus));
+    }
+  }
+}
+
+:is(
+  .modal-scroll-body,
+  .tool-form-content,
+  .dialog-content,
+  .demo-scroll-body,
+  .history-dialog .offers-panel
+) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dialog-scrollbar) transparent;
+}
+
+app-offer-preview dialog.details-dialog.details-dialog:not(.success-dialog) {
+  padding: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - 32px);
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    height: min(840px, calc(100dvh - 32px));
+  }
+  @include panel.details-content;
+}
+
+app-project-sidebar dialog.history-dialog.history-dialog {
+  width: min(680px, calc(100vw - 32px));
+  padding: 0;
+  overflow: hidden;
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .history-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$space-16;
+    flex: none;
+    padding: var(--modal-space);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .history-dialog-header h2 {
+    margin: 0;
+    font-size: clamp(18px, 2.5vw, 23px);
+    line-height: 1.3;
+  }
+  .history-close {
+    min-width: 40px;
+  }
+  .offers-panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 10px;
+    padding: 8px calc(var(--modal-space) - 10px) 18px;
+    scrollbar-gutter: stable;
+  }
+}
+
+.marketing-page.marketing-page dialog.demo-dialog {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.marketing-page dialog.demo-dialog {
+  padding: 0;
+  overflow: hidden;
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .demo-dialog-heading {
+    flex: none;
+    padding: var(--modal-space);
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .demo-tabs {
+    flex: none;
+    margin: 0;
+    padding: 14px var(--modal-space) 0;
+  }
+  .demo-scroll-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    margin: 10px;
+    padding: 0 calc(var(--modal-space) - 10px);
+  }
+  .demo-dialog-footer {
+    flex: none;
+    padding: 16px var(--modal-space);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+dialog.tool-dialog {
+  .tool-dialog-header {
+    padding: var(--modal-space);
+    background: var(--color-surface);
+  }
+  .tool-form-content {
+    margin: 10px;
+    padding: 8px calc(var(--modal-space) - 10px) 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  app-offer-preview dialog.details-dialog:not(.success-dialog),
+  dialog.tool-dialog,
+  dialog.history-dialog,
+  .marketing-page dialog.demo-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: tokens.$radius-18;
+  }
+  app-offer-preview dialog.details-dialog:not(.success-dialog)[open] {
+    height: calc(100dvh - 20px);
+  }
+}

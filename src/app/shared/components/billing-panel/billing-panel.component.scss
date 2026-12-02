@@ -5,12 +5,12 @@
   min-width: 0;
 }
 section {
-  padding: 24px;
-  border: 1px solid var(--site-line);
-  border-radius: 16px;
+  padding: tokens.$space-24;
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-16;
   background: var(--color-surface);
-  color: var(--site-ink);
-  scroll-margin-top: 24px;
+  color: var(--color-text);
+  scroll-margin-top: tokens.$space-24;
 }
 h2 {
   margin: 0 0 16px;
@@ -18,26 +18,26 @@ h2 {
 }
 p {
   margin: 8px 0;
-  font-size: 13px;
+  font-size: tokens.$font-size-small;
   line-height: 1.6;
 }
 strong {
-  font-size: 14px;
+  font-size: tokens.$font-size-message-row;
 }
 button {
   border: 0;
   border-radius: 6px;
   padding: 9px 12px;
-  color: var(--site-deep);
-  background: var(--site-soft);
+  color: var(--color-primary);
+  background: var(--color-surface-subtle);
   font: inherit;
-  font-size: 12px;
+  font-size: tokens.$font-size-caption;
   cursor: pointer;
 }
 progress {
   width: 100%;
   height: 8px;
-  accent-color: var(--site-deep);
+  accent-color: var(--color-primary);
 }
 .compact {
   display: flex;
@@ -51,14 +51,14 @@ progress {
   background: transparent;
 }
 .compact strong {
-  font-size: 11px;
+  font-size: tokens.$font-size-note;
   font-weight: 400;
-  color: var(--site-muted);
+  color: var(--color-text-muted);
 }
 .compact p {
   flex-basis: 100%;
   margin: 4px 0;
-  font-size: 12px;
+  font-size: tokens.$font-size-caption;
 }
 .compact button {
   display: inline;
@@ -69,15 +69,15 @@ progress {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #365b44;
-  font-size: 11px;
+  color: var(--color-ai-notice-action);
+  font-size: tokens.$font-size-note;
   font-weight: 400;
   text-decoration: underline;
   white-space: nowrap;
 }
 .compact button:hover {
   background: transparent;
-  color: var(--site-deep);
+  color: var(--color-primary);
   text-decoration-thickness: 2px;
 }
 button:focus-visible {
@@ -85,17 +85,17 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-button.subscribe { background: var(--site-deep); color: #fff; }
+button.subscribe { background: var(--color-primary); color: var(--color-surface); }
 button:disabled { opacity: .5; cursor: not-allowed; }
-.test-note { color: #876321; }
+.test-note { color: tokens.$ochre-billing-test; }
 .cancellation-notice {
   margin: 16px 0;
   padding: 14px 16px;
-  border: 1px solid #e5d6b6;
-  border-left: 4px solid #ae7b24;
-  border-radius: 8px;
-  background: #fff7e9;
-  color: #654919;
+  border: 1px solid tokens.$sand-cancellation-border;
+  border-left: 4px solid tokens.$ochre-cancellation-marker;
+  border-radius: tokens.$radius-8;
+  background: var(--color-billing-warning-surface);
+  color: var(--color-billing-warning-text);
 
   strong { display: block; }
   p { margin: 6px 0 0; }
@@ -103,39 +103,39 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 
 .plan {
-  position: relative; overflow: hidden; margin-top: 24px; padding: 28px 22px 22px;
-  border: 1px solid #345a47; border-radius: 14px;
-  background: var(--site-deep);
-  color: #fffdf5; box-shadow: 0 12px 26px #12372a20;
+  position: relative; overflow: hidden; margin-top: tokens.$space-24; padding: 28px 22px 22px;
+  border: 1px solid tokens.$pine-plan-border; border-radius: tokens.$radius-14;
+  background: var(--color-primary);
+  color: tokens.$paper-plan-text; box-shadow: 0 12px 26px tokens.$green-alpha-tone-8;
 }
-.plan-label { display: block; color: #e6c58e; font-size: 9px; letter-spacing: .14em; font-weight: 700; }
-.plan h3 { margin: 14px 0 22px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.03em; color: #fffdf5; }
-.plan-price { display: flex; align-items: center; gap: 10px; }
-.plan-price > span { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.06em; }
+.plan-label { display: block; color: tokens.$sand-plan-label; font-size: 9px; letter-spacing: .14em; font-weight: tokens.$font-weight-bold; }
+.plan h3 { margin: 14px 0 22px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.03em; color: tokens.$paper-plan-text; }
+.plan-price { display: flex; align-items: center; gap: tokens.$space-10; }
+.plan-price > span { font-size: 64px; line-height: 1; font-weight: tokens.$font-weight-action-emphasis; letter-spacing: -.06em; }
 .plan-price b { font-size: 22px; }
-.plan-price small { display: block; margin-top: 4px; font-size: 11px; color: #dae5d6; }
-.plan .plan-tax { margin: 8px 0 22px; color: #c4d5c7; font-size: 11px; }
-.plan-benefits { display: grid; gap: 13px; margin: 0 0 24px; padding: 20px 0 0; border-top: 1px solid #ffffff26; list-style: none; }
-.plan-benefits li { display: flex; align-items: baseline; gap: 9px; font-size: 12px; line-height: 1.5; }
-.plan-benefits li > span:first-child { color: #eecb8d; font-weight: bold; }
-.plan button.subscribe { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px; border-radius: 8px; background: #ff7936; color: #142e23; font-size: 14px; font-weight: 750; box-shadow: 0 4px 12px #0002; }
-.plan button.subscribe:not(:disabled):hover { background: #ff925b; }
+.plan-price small { display: block; margin-top: 4px; font-size: tokens.$font-size-note; color: tokens.$sage-plan-note; }
+.plan .plan-tax { margin: 8px 0 22px; color: tokens.$sage-plan-tax; font-size: tokens.$font-size-note; }
+.plan-benefits { display: grid; gap: 13px; margin: 0 0 24px; padding: 20px 0 0; border-top: 1px solid tokens.$neutral-alpha-tone-5; list-style: none; }
+.plan-benefits li { display: flex; align-items: baseline; gap: tokens.$space-9; font-size: tokens.$font-size-caption; line-height: 1.5; }
+.plan-benefits li > span:first-child { color: tokens.$sand-plan-accent; font-weight: bold; }
+.plan button.subscribe { display: flex; align-items: center; justify-content: center; gap: tokens.$space-12; width: 100%; min-height: 48px; padding: tokens.$space-12; border-radius: tokens.$radius-8; background: tokens.$orange-subscription-action; color: tokens.$pine-plan-action-text; font-size: tokens.$font-size-message-row; font-weight: tokens.$font-weight-action-emphasis; box-shadow: 0 4px 12px tokens.$black-plan-action-shadow; }
+.plan button.subscribe:not(:disabled):hover { background: tokens.$peach-subscription-hover; }
 .plan button.subscribe svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
-.plan .plan-terms { margin: 14px 0 0; text-align: center; color: #d0dfd0; font-size: 11px; line-height: 1.7; }
+.plan .plan-terms { margin: 14px 0 0; text-align: center; color: tokens.$sage-plan-terms; font-size: tokens.$font-size-note; line-height: 1.7; }
 @media (max-width: 380px) { .plan { padding: 24px 16px 20px; } }
 
-.compact.usage-alert { justify-content: flex-start; gap: 10px 16px; padding: 16px 18px; margin-bottom: 18px; border: 1px solid #e0c48d; border-left: 4px solid #b57b23; border-radius: 10px; background: #fff7e7; color: #624817; }
-.compact.usage-alert strong { order: 0; flex: 1 1 250px; font-size: 17px; line-height: 1.4; font-weight: 700; color: #624817; }
-.compact.usage-alert button { order: 1; padding: 7px 10px; min-height: 36px; border: 1px solid #c8ab72; border-radius: 6px; color: #624817; background: #fffdf7; font-size: 13px; font-weight: 600; text-decoration: none; }
-.compact.usage-alert button:hover { background: #f3e6ca; }
-.compact.usage-alert p { order: 2; margin: 0; font-size: 13px; line-height: 1.5; }
+.compact.usage-alert { justify-content: flex-start; gap: 10px 16px; padding: 16px 18px; margin-bottom: tokens.$space-18; border: 1px solid tokens.$sand-quota-border; border-left: 4px solid tokens.$ochre-quota-marker; border-radius: tokens.$radius-10; background: tokens.$amber-quota-surface; color: var(--color-billing-quota-text); }
+.compact.usage-alert strong { order: 0; flex: 1 1 250px; font-size: 17px; line-height: 1.4; font-weight: tokens.$font-weight-bold; color: var(--color-billing-quota-text); }
+.compact.usage-alert button { order: 1; padding: 7px 10px; min-height: 36px; border: 1px solid tokens.$sand-billing-border; border-radius: 6px; color: var(--color-billing-quota-text); background: tokens.$paper-billing-action; font-size: tokens.$font-size-small; font-weight: tokens.$font-weight-semibold; text-decoration: none; }
+.compact.usage-alert button:hover { background: tokens.$sand-billing-hover; }
+.compact.usage-alert p { order: 2; margin: 0; font-size: tokens.$font-size-small; line-height: 1.5; }
 
 .composer-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: tokens.$space-8;
   padding: 0;
   border: 0;
   background: transparent;
@@ -144,12 +144,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .composer-status .subscription-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: tokens.$space-5;
   min-height: 32px;
   margin-left: auto;
   padding: 3px 9px;
   border: 1px solid var(--color-workspace-control-border);
-  border-radius: 999px;
+  border-radius: tokens.$radius-pill;
   background: var(--color-workspace-subtle);
   color: var(--color-workspace-text);
   font-size: max(13px, .75rem);

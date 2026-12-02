@@ -1,17 +1,12 @@
 import { ActivityService } from '../activity/activity.service';
 import { Injectable, inject } from '@angular/core';
 import type { Content, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces';
+import { pdfDocumentColors } from './document-palette.generated';
 import { groupOfferWorkItems, separateWorkAddress, type OfferDocumentData } from './offer-document';
 
 @Injectable({ providedIn: 'root' })
 export class OfferPdfService {
   private readonly activity = inject(ActivityService);
-  private readonly green = '#23483b';
-  private readonly copper = '#c99153';
-  private readonly sage = '#f3f6f2';
-  private readonly graphite = '#303a33';
-  private readonly muted = '#5c685f';
-  private readonly rule = '#ccd6cd';
   private readonly margin = 42;
   private readonly pageWidth = 595.28 - 2 * this.margin;
 
@@ -37,7 +32,7 @@ export class OfferPdfService {
     if (workItems.length) {
       const rows = groupOfferWorkItems(workItems).flatMap(({ trade, items }) =>
         items.map((item, index): TableCell[] => [
-          index === 0 ? { text: trade, bold: true, color: this.green } : '',
+          index === 0 ? { text: trade, bold: true, color: pdfDocumentColors.green } : '',
           { text: item.description ?? '' },
           this.number(this.formatQuantity(item.estimated_hours)),
           this.number(this.formatMoney(item.total_price)),
@@ -94,10 +89,10 @@ export class OfferPdfService {
         author: offer.company_name ?? 'Hovedet på sømmet',
         subject: offer.project_title ?? 'Tilbud',
       },
-      defaultStyle: { font: 'Roboto', fontSize: 9.5, color: this.graphite, lineHeight: 1.12 },
+      defaultStyle: { font: 'Roboto', fontSize: 9.5, color: pdfDocumentColors.graphite, lineHeight: 1.12 },
       styles: {
-        label: { fontSize: 7.5, bold: true, color: this.muted },
-        tableHeader: { fontSize: 8.5, bold: true, color: this.green },
+        label: { fontSize: 7.5, bold: true, color: pdfDocumentColors.muted },
+        tableHeader: { fontSize: 8.5, bold: true, color: pdfDocumentColors.green },
       },
       content,
       pageBreakBefore: (node, queries) =>
@@ -105,11 +100,11 @@ export class OfferPdfService {
       footer: (page, pages) => ({
         margin: [this.margin, 14, this.margin, 0],
         stack: [
-          this.line(this.pageWidth, this.rule),
+          this.line(this.pageWidth, pdfDocumentColors.rule),
           {
             margin: [0, 6, 0, 0],
             fontSize: 7,
-            color: this.muted,
+            color: pdfDocumentColors.muted,
             columnGap: 12,
             columns: [
               {
@@ -143,13 +138,13 @@ export class OfferPdfService {
   private letterhead(offer: OfferDocumentData['offer']): Content {
     return {
       columns: [
-        { width: 20, stack: [this.line(20, this.copper, 3)], margin: [0, 20, 0, 0] },
+        { width: 20, stack: [this.line(20, pdfDocumentColors.copper, 3)], margin: [0, 20, 0, 0] },
         {
           width: '*',
           text: 'TILBUD / ' + (offer.offer_number ?? ''),
           bold: true,
           fontSize: 8.5,
-          color: this.green,
+          color: pdfDocumentColors.green,
           margin: [0, 15, 0, 0],
         },
         ...(offer.company_logo_data_url
@@ -190,7 +185,7 @@ export class OfferPdfService {
               text: offer.project_title || 'Tilbud',
               fontSize: 24,
               bold: true,
-              color: this.green,
+              color: pdfDocumentColors.green,
               margin: [0, 0, 0, 7],
             },
             ...(offer.offer_description?.trim()
@@ -207,7 +202,7 @@ export class OfferPdfService {
         {
           width: 152,
           fontSize: 7.5,
-          color: this.muted,
+          color: pdfDocumentColors.muted,
           stack: [
             { stack: company, margin: [0, 0, 0, 9] },
             { stack: customer, margin: [0, 0, 0, 9] },
@@ -228,8 +223,8 @@ export class OfferPdfService {
     return {
       headlineLevel: 1,
       text: [
-        { text: number + '    ', color: this.copper, fontSize: 10 },
-        { text: title, color: this.green, fontSize: 15 },
+        { text: number + '    ', color: pdfDocumentColors.copper, fontSize: 10 },
+        { text: title, color: pdfDocumentColors.green, fontSize: 15 },
       ],
       bold: true,
       margin: [0, 0, 0, 8],
@@ -260,21 +255,21 @@ export class OfferPdfService {
               labels.map((text, index): TableCell => ({
                 text,
                 style: 'tableHeader',
-                fillColor: this.sage,
+                fillColor: pdfDocumentColors.sage,
                 alignment: index >= numericStart ? 'right' : 'left',
               })),
               ...rows,
               [
-                { text: subtotalLabel, colSpan: 3, fontSize: 8.5, color: this.muted },
+                { text: subtotalLabel, colSpan: 3, fontSize: 8.5, color: pdfDocumentColors.muted },
                 {},
                 {},
-                { ...this.number(this.formatMoney(subtotal)), bold: true, color: this.green },
+                { ...this.number(this.formatMoney(subtotal)), bold: true, color: pdfDocumentColors.green },
               ],
             ],
           },
           layout: {
             hLineWidth: (i) => (i > 2 && i < rows.length + 3 ? 0.45 : 0),
-            hLineColor: () => this.rule,
+            hLineColor: () => pdfDocumentColors.rule,
             vLineWidth: () => 0,
             paddingTop: (i) => (i === 0 ? 0 : 4),
             paddingBottom: (i) => (i === 0 ? 0 : 4),
@@ -315,15 +310,15 @@ export class OfferPdfService {
               ...this.number(this.formatMoney(offer.pricing_total)),
               fontSize: 23,
               bold: true,
-              color: this.green,
+              color: pdfDocumentColors.green,
             },
           ],
         ],
       },
       layout: {
-        fillColor: () => this.sage,
+        fillColor: () => pdfDocumentColors.sage,
         hLineWidth: (i) => (i === 0 ? 1.5 : i === 5 ? 0.6 : 0),
-        hLineColor: (i) => (i === 0 ? this.green : this.rule),
+        hLineColor: (i) => (i === 0 ? pdfDocumentColors.green : pdfDocumentColors.rule),
         vLineWidth: () => 0,
         paddingLeft: () => 14,
         paddingRight: () => 14,

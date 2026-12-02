@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { HtmlParser, Lexer, Parser, RecursiveAstVisitor } from '@angular/compiler';
 import postcss from 'postcss';
 import ts from 'typescript';
+import { documentPaletteOutputs, staleDocumentPaletteOutputs } from './generate-document-palette.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const approved = new Set([
   'src/styles/tokens/_colors.scss',
-  // The approved offer PDF has its own fixed document definition.
-  'src/app/core/offers/offer-pdf.service.ts',
+  ...documentPaletteOutputs,
 ]);
 
 const namedColors = new Set(`
@@ -135,6 +135,7 @@ function readHtml(text, emit, base = 0) {
 
 function readTypeScript(text, file, emit) {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const isPdf = /(?:^|\/)pdf\/|(?:^|\/)[^/]*\bpdf\b[^/]*\.ts$/i.test(file);
   const isLiteral = node => node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node));
   const emitExpression = (node, context) => {
     if (!node) return;
@@ -161,15 +162,23 @@ function readTypeScript(text, file, emit) {
   };
   const isStyleAccess = node => ts.isPropertyAccessExpression(node) && node.name.text === 'style';
   function visit(node) {
+    // PDFMake accepts concrete strings in fields, callbacks and helper arguments.
+    if (isPdf && isLiteral(node) && node.parent.name !== node) {
+      const value = node.text.trim();
+      const [color] = colorLiterals(value);
+      if (color?.offset === 0 && color.value === value.toLowerCase().replace(/\s+/g, ' ')) {
+        emit(value, 'ts:pdf-color', node.getStart(source) + 1 + node.text.indexOf(value));
+      }
+    }
     if (ts.isPropertyAssignment(node)) {
       const name = node.name.text;
       const value = node.initializer;
       if (name === 'styles') {
         const entries = ts.isArrayLiteralExpression(value) ? value.elements : [value];
         for (const entry of entries) if (isLiteral(entry)) readCss(entry.text, emit, entry.getStart(source) + 1);
-      } else if (name === 'template' && isLiteral(value)) {
+      } else if ((name === 'template' || (isPdf && name === 'svg')) && isLiteral(value)) {
         readHtml(value.text, emit, value.getStart(source) + 1);
-      } else if (/^(?:color|fillColor|lineColor|backgroundColor|borderColor|stroke|fill)$/i.test(name ?? '')) {
+      } else if (!isPdf && /^(?:color|fillColor|lineColor|backgroundColor|borderColor|stroke|fill)$/i.test(name ?? '')) {
         emitExpression(value, 'ts:' + name);
       }
     }
@@ -252,13 +261,15 @@ export function compareBaseline(findings, baseline, exceptions = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
+    const stalePalette = staleDocumentPaletteOutputs();
     const { baseline, exceptions } = JSON.parse(readFileSync(new URL('./style-colors-baseline.json', import.meta.url), 'utf8'));
     const findings = collectFindings();
     const { violations, stale, excepted } = compareBaseline(findings, baseline, exceptions);
     for (const hit of violations) console.error(`${hit.file}:${hit.line} ${hit.value} (${hit.context})`);
     for (const [key, count] of stale) console.error(`Reducér baseline til ${count}: ${key}`);
+    for (const path of stalePalette) console.error(`Manglende eller forældet dokumentpalet: ${path}. Kør npm run generate:document-palette.`);
     console.log(`Stylingkontrol: ${findings.length - excepted} forekomster under kontrol, ${excepted} deklarationsundtagelser, ${violations.length} nye fund, ${stale.length} baseline-poster til reduktion.`);
-    if (violations.length || stale.length) process.exitCode = 1;
+    if (violations.length || stale.length || stalePalette.length) process.exitCode = 1;
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

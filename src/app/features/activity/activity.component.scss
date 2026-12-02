@@ -1,39 +1,41 @@
+@use '../../../styles/tokens';
+
 .activity-page {
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px 16px 40px;
-  color: #302c26;
+  color: tokens.$charcoal-admin-text;
 }
 header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: tokens.$space-18;
+  margin-bottom: tokens.$space-18;
 }
 .eyebrow {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #9b7a3c;
-  font-weight: 700;
+  color: var(--color-admin-label);
+  font-weight: tokens.$font-weight-bold;
 }
 h1 {
   font-size: 28px;
   margin: 8px 0;
-  font-weight: 700;
+  font-weight: tokens.$font-weight-bold;
 }
 header p,
 .scope {
-  color: #857967;
-  font-size: 13px;
+  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-small;
   line-height: 1.7;
 }
 button {
   padding: 12px 20px;
-  border-radius: 10px;
-  background: #292923;
-  color: white;
+  border-radius: tokens.$radius-10;
+  background: tokens.$charcoal-action;
+  color: var(--color-surface);
   cursor: pointer;
 }
 button:disabled {
@@ -47,66 +49,66 @@ button:disabled {
   margin: 24px 0;
 }
 label {
-  font-size: 13px;
+  font-size: tokens.$font-size-small;
 }
 select {
   display: block;
-  margin-top: 8px;
-  border: 1px solid #e2d7c3;
-  border-radius: 10px;
-  padding: 12px;
-  background: white;
+  margin-top: tokens.$space-8;
+  border: 1px solid tokens.$sand-filter-border;
+  border-radius: tokens.$radius-10;
+  padding: tokens.$space-12;
+  background: var(--color-surface);
   max-width: 100%;
 }
 .checkbox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: tokens.$space-8;
 }
 .stats {
   display: grid;
-  gap: 12px;
+  gap: tokens.$space-12;
   margin-bottom: 28px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .stats div {
   padding: 20px;
-  border: 1px solid #e8e0d2;
-  border-radius: 14px;
-  background: #fbf8f1;
+  border: 1px solid tokens.$linen-stat-border;
+  border-radius: tokens.$radius-14;
+  background: tokens.$linen-stat-surface;
 }
 .stats span {
   display: block;
-  color: #8b7a5e;
-  font-size: 11px;
+  color: tokens.$sand-stat-text;
+  font-size: tokens.$font-size-note;
 }
 .stats strong {
   display: block;
-  margin-top: 12px;
+  margin-top: tokens.$space-12;
   font-size: 24px;
 }
 .timeline {
   padding: 20px;
-  border: 1px solid #eee7db;
-  border-radius: 16px;
-  background: white;
+  border: 1px solid tokens.$linen-list-border;
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
 }
 h2 {
   font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: tokens.$font-weight-semibold;
+  margin-bottom: tokens.$space-12;
 }
 h2 span {
-  font-size: 12px;
-  color: #9b7a3c;
+  font-size: tokens.$font-size-caption;
+  color: var(--color-admin-label);
 }
 article {
   display: flex;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: tokens.$space-12;
   padding: 20px 0;
-  border-top: 1px solid #f0ede7;
+  border-top: 1px solid tokens.$linen-list-divider;
 }
 .event-mark {
   display: grid;
@@ -114,12 +116,12 @@ article {
   flex: 0 0 28px;
   height: 28px;
   border-radius: 50%;
-  color: #407451;
-  background: #edf5ee;
+  color: tokens.$leaf-activity-success;
+  background: var(--color-admin-success-surface);
 }
 .failed .event-mark {
-  color: #a33b2d;
-  background: #ffede8;
+  color: var(--color-activity-error-text);
+  background: tokens.$rose-activity-failure;
 }
 .event-content {
   flex: 1;
@@ -127,42 +129,42 @@ article {
   overflow-wrap: anywhere;
 }
 h3 {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: tokens.$font-size-message-row;
+  font-weight: tokens.$font-weight-semibold;
 }
 .failure-label {
-  color: #a33b2d;
-  font-size: 11px;
-  margin-left: 8px;
+  color: var(--color-activity-error-text);
+  font-size: tokens.$font-size-note;
+  margin-left: tokens.$space-8;
 }
 article p {
-  font-size: 12px;
-  margin-top: 5px;
+  font-size: tokens.$font-size-caption;
+  margin-top: tokens.$space-5;
 }
 article p span {
-  color: #97866b;
+  color: tokens.$sand-activity-detail;
 }
 small {
   display: block;
   font-size: 10px;
-  color: #918676;
-  margin-top: 5px;
+  color: tokens.$taupe-activity-meta;
+  margin-top: tokens.$space-5;
 }
 .event-time {
-  font-size: 11px;
-  color: #857967;
+  font-size: tokens.$font-size-note;
+  color: var(--color-admin-muted);
 }
 .empty {
   padding: 30px 0;
-  color: #857967;
-  font-size: 13px;
+  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-small;
 }
 .error {
-  padding: 16px;
-  margin-bottom: 16px;
-  background: #fff0eb;
-  color: #a33b2d;
-  border-radius: 12px;
+  padding: tokens.$space-16;
+  margin-bottom: tokens.$space-16;
+  background: var(--color-admin-error-surface);
+  color: var(--color-activity-error-text);
+  border-radius: tokens.$radius-12;
 }
 @media (min-width: 701px) {
   .activity-page {

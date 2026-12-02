@@ -1,3 +1,6 @@
+@use 'app/shared/components/offer-preview/offer-panel' as panel;
+@use 'app/shared/components/offer-preview/draft-lines' as lines;
+
 app-shell .workspace-shell {
   .header-shell {
     background: var(--color-header-background);
@@ -65,7 +68,7 @@ app-shell .workspace-shell {
     .project-result:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
   }
 
-  :is(.customers-page, .activity-page, .users-page, .offer-page, .company-profile) {
+  :is(.customers-page, .activity-page, .users-page, .company-profile) {
     max-width: calc(var(--workspace-width) + 2 * var(--workspace-gutter));
     padding: clamp(24px, 4vw, 44px) var(--workspace-gutter) 40px;
     background: transparent;
@@ -119,9 +122,7 @@ app-shell .workspace-shell {
   .customers-page :is(button.primary, .new-customer-project),
   .activity-page button,
   .users-page button:not(.secondary, .danger),
-  .company-profile button[type='submit'],
-  .offer-page .download-pdf-button,
-  .project-workspace app-project-tools .tool-dialog button.primary {
+  .company-profile button[type='submit'] {
     background: var(--site-accent);
     border-color: var(--site-accent);
     border-radius: 7px;
@@ -130,37 +131,6 @@ app-shell .workspace-shell {
     &:hover:not(:disabled) {
       background: var(--site-accent-hover);
       color: var(--workspace-card);
-    }
-  }
-
-  .offer-page .summary-card {
-    background: var(--color-metric-background);
-    border-color: var(--color-metric-background);
-    border-radius: var(--workspace-radius);
-    color: var(--color-metric-text);
-
-    .summary-eyebrow { color: var(--workspace-card); }
-    .summary-total { font-variant-numeric: tabular-nums; }
-    :is(.summary-total > span, .tax-label, .summary-breakdown span, .download-note) { color: inherit; }
-    .summary-breakdown { border-color: #ffffff47; }
-    .download-pdf-button {
-      background: var(--workspace-card);
-      color: var(--workspace-ink);
-
-      span { color: inherit; }
-      &:hover:not(:disabled) { background: var(--workspace-soft); }
-    }
-  }
-
-  .offer-page .status-controls {
-    background: var(--workspace-card);
-    border-color: var(--workspace-line);
-    box-shadow: var(--workspace-shadow);
-
-    select {
-      background: var(--site-input);
-      border-color: var(--site-control-line);
-      color: var(--site-ink);
     }
   }
 
@@ -205,112 +175,11 @@ app-shell .workspace-shell {
       color: var(--color-workspace-text);
     }
 
-    .quotation-tabs { background: var(--color-tab-background); }
-    .quotation-tabs button[aria-selected='true'] {
-      background: var(--color-tab-active-surface);
-      border-bottom-color: var(--color-tab-active-indicator);
-    }
-    .quotation-tabs button { color: var(--color-tab-text); }
-
-    .draft-row {
-      background: var(--workspace-input);
-      border-color: var(--workspace-line);
-      box-shadow: var(--workspace-shadow);
-    }
-
-    .draft-trade-heading { background: var(--workspace-soft); }
-    .column-total { background: var(--workspace-success); color: var(--workspace-success-ink); }
-    .draft-add-line button { background: var(--workspace-deep); }
+    @include lines.workspace-theme;
     :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--color-workspace-text); }
     .quotation-summary-heading { border-color: var(--color-workspace-border); }
 
-    .draft-fields :is(input[type='number'], input[type='text']) {
-      border-color: var(--workspace-control-line);
-      background: var(--workspace-input);
-    }
+    @include panel.workspace-panel;
 
-    @media (min-width: 901px) {
-      .work-columns :is(.draft-hours-input, .draft-rate, .draft-line-total),
-      .draft-column-headings.work-columns > :not(:first-child) {
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-      }
-
-    }
-
-    .draft-price-details { background: transparent; }
-    .quotation-summary-heading > span {
-      background: var(--color-workspace-subtle);
-      color: var(--color-workspace-text);
-    }
-
-    .pricing-row {
-      border-bottom: 1px solid var(--workspace-line);
-      color: var(--workspace-muted);
-      font-variant-numeric: tabular-nums;
-
-      strong { color: var(--workspace-ink); }
-    }
-
-    .quotation-grand-total {
-      display: grid;
-      gap: 6px;
-      margin: 0 0 12px;
-      background: var(--color-metric-background);
-      color: var(--color-metric-text);
-
-      > span {
-        color: var(--color-metric-text);
-        font-size: .72rem;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-      }
-
-      strong {
-        color: inherit;
-        font-size: 1.65rem;
-        line-height: 1.1;
-        letter-spacing: -.035em;
-        font-variant-numeric: tabular-nums;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-    }
-
-    .finalize-buttons button:not(.history-link), .view-offer-button {
-      background: var(--workspace-ink);
-      border-color: var(--workspace-ink);
-      border-radius: 7px;
-    }
-
-    .offer-footer .draft-readiness:not(.is-ready) {
-      background: var(--workspace-warm);
-      border-color: #f4dbc8;
-      color: var(--workspace-warm-ink);
-    }
-
-    .finalize-buttons button:not(.history-link) {
-      background: var(--workspace-action);
-      border-color: var(--workspace-action);
-      color: var(--workspace-ink);
-
-      &:hover:not(:disabled) { background: var(--workspace-action-hover); }
-      &:disabled {
-        background: var(--color-action-disabled-surface);
-        border-color: var(--color-action-disabled-border);
-        color: var(--color-action-disabled-text);
-        opacity: 1;
-        cursor: not-allowed;
-      }
-    }
   }
-}
-
-app-shell app-new-project-dialog .start-dialog .continue-button {
-  background: var(--site-accent);
-  border-color: var(--site-accent);
-  border-radius: 7px;
-  color: var(--workspace-card);
-
-  &:hover:not(:disabled) { background: var(--site-accent-hover); }
 }

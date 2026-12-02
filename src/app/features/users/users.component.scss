@@ -1,38 +1,40 @@
+@use '../../../styles/tokens';
+
 .users-page {
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px 16px 48px;
-  color: #302c26;
+  color: tokens.$charcoal-admin-text;
 }
 header {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 24px;
+  gap: tokens.$space-18;
+  margin-bottom: tokens.$space-24;
 }
 .eyebrow {
-  color: #9b7a3c;
+  color: var(--color-admin-label);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: tokens.$font-weight-bold;
   letter-spacing: 2px;
 }
 h1 {
   margin: 8px 0;
   font-size: 28px;
-  font-weight: 700;
+  font-weight: tokens.$font-weight-bold;
 }
 header p,
 .scope {
-  color: #857967;
-  font-size: 13px;
+  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-small;
   line-height: 1.7;
 }
 .search {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: tokens.$font-size-small;
+  font-weight: tokens.$font-weight-semibold;
 }
 .search input {
   display: block;
@@ -40,18 +42,18 @@ header p,
   max-width: 480px;
   margin: 8px 0 12px;
   padding: 14px;
-  font-size: 16px;
-  border: 1px solid #ded4c2;
-  border-radius: 10px;
-  background: white;
+  font-size: tokens.$font-size-body;
+  border: 1px solid tokens.$trial-border;
+  border-radius: tokens.$radius-10;
+  background: var(--color-surface);
 }
 button {
   padding: 11px 18px;
   border: 1px solid transparent;
-  border-radius: 10px;
-  background: #292923;
-  color: white;
-  font-size: 13px;
+  border-radius: tokens.$radius-10;
+  background: tokens.$charcoal-action;
+  color: var(--color-surface);
+  font-size: tokens.$font-size-small;
   cursor: pointer;
 }
 button:disabled {
@@ -59,19 +61,19 @@ button:disabled {
   cursor: default;
 }
 .secondary {
-  background: white;
-  color: #655943;
-  border-color: #ded4c2;
+  background: var(--color-surface);
+  color: tokens.$umber-user-secondary;
+  border-color: tokens.$trial-border;
 }
 .danger {
-  background: #a04432;
+  background: var(--color-user-error-text);
 }
 .user-list {
-  margin-top: 24px;
+  margin-top: tokens.$space-24;
   padding: 0 20px;
-  border: 1px solid #eee7db;
-  border-radius: 16px;
-  background: white;
+  border: 1px solid tokens.$linen-list-border;
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
 }
 article {
   display: flex;
@@ -79,7 +81,7 @@ article {
   flex-wrap: wrap;
   gap: 14px;
   padding: 24px 0;
-  border-bottom: 1px solid #f0ede7;
+  border-bottom: 1px solid tokens.$linen-list-divider;
 }
 article:last-child {
   border-bottom: 0;
@@ -91,61 +93,61 @@ article:last-child {
 }
 h2 {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: tokens.$font-weight-semibold;
 }
 article p {
-  color: #857967;
-  font-size: 12px;
+  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-caption;
   margin: 5px 0 8px;
 }
 small {
   display: block;
-  color: #9b9183;
-  font-size: 11px;
+  color: tokens.$taupe-user-meta;
+  font-size: tokens.$font-size-note;
   line-height: 1.8;
 }
 .status {
   padding: 7px 10px;
   border-radius: 20px;
-  font-size: 11px;
-  background: #edf5ee;
-  color: #376647;
+  font-size: tokens.$font-size-note;
+  background: var(--color-admin-success-surface);
+  color: var(--color-user-success-text);
 }
 .status.blocked {
-  background: #fff0eb;
-  color: #a04432;
+  background: var(--color-admin-error-surface);
+  color: var(--color-user-error-text);
 }
 .error,
 .notice,
 .confirm {
-  margin-top: 18px;
-  padding: 18px;
-  border-radius: 12px;
-  font-size: 13px;
+  margin-top: tokens.$space-18;
+  padding: tokens.$space-18;
+  border-radius: tokens.$radius-12;
+  font-size: tokens.$font-size-small;
   line-height: 1.7;
 }
 .error {
-  color: #a04432;
-  background: #fff0eb;
+  color: var(--color-user-error-text);
+  background: var(--color-admin-error-surface);
 }
 .notice {
-  color: #376647;
-  background: #edf5ee;
+  color: var(--color-user-success-text);
+  background: var(--color-admin-success-surface);
 }
 .confirm {
-  border: 1px solid #e4c9bb;
-  background: #fff8f2;
+  border: 1px solid tokens.$rose-confirm-border;
+  background: tokens.$rose-confirm-surface;
 }
 .confirm div {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: tokens.$space-10;
   margin-top: 14px;
 }
 .empty {
   padding: 30px 0;
-  color: #857967;
-  font-size: 13px;
+  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-small;
 }
 @media (min-width: 701px) {
   .users-page {
@@ -154,6 +156,6 @@ small {
 }
 
 .status.pending {
-  color: #8d6524;
-  background: #fbf0d7;
+  color: var(--color-user-pending-text);
+  background: var(--color-user-pending-surface);
 }

@@ -58,8 +58,8 @@ Arbejdsrum og demo deler baggrunds-, panel-, kontrol- og faneroller. Header og �
 
 ### Kompatibilitet og udfasning
 
-- De 13 resterende `--site-*`-aliaser på `:root` er `bg`, `card`, `input`, `soft`, `hover`, `line`, `control-line`, `ink`, `muted`, `deep`, `accent`, `accent-hover` og `menu-shadow`. De bruges blandt andet i dialoger og øvrige endnu umigrerede sider. `--brand-shadow` bruges af ældre globale regler for tilbud, virksomhedsprofil og juridiske sider.
-- De 20 resterende `--workspace-*`-aliaser på `app-shell` og `app-ai-demo` er `card`, `input`, `soft`, `line`, `control-line`, `ink`, `muted`, `accent`, `focus`, `deep`, `action`, `action-hover`, `warm`, `warm-ink`, `success`, `success-ink`, `radius`, `shadow`, `gutter` og `title`. De bruges blandt andet af samtalen, kladderækker, dialoger og arbejdsrummets øvrige ruter. `--workspace-width` er et layoutmål på samme scope.
+- De 12 resterende `--site-*`-aliaser på `:root` er `card`, `input`, `soft`, `hover`, `line`, `control-line`, `ink`, `muted`, `deep`, `accent`, `accent-hover` og `menu-shadow`. De bruges blandt andet i dialoger og øvrige endnu umigrerede sider.
+- De 13 resterende `--workspace-*`-aliaser på `app-shell` og `app-ai-demo` er `card`, `input`, `soft`, `line`, `control-line`, `ink`, `accent`, `focus`, `deep`, `radius`, `shadow`, `gutter` og `title`. De bruges blandt andet af samtalen, kladderækker, dialoger og arbejdsrummets øvrige ruter. `--workspace-width` er et layoutmål på samme scope.
 - Skift til semantiske roller efterhånden som en produktflade migreres. Søg efter alle referencer, inklusive globale styles, inline CSS og TypeScript, inden et alias fjernes. Indfør ikke nye forbrugere af aliaserne.
 - Arbejdsrummets ramme, projekter og demo er migreret i trin 4. Trin 5A flytter samtalepanelets header, flader, beskeder, avatarer, tidsangivelser og velkomsttilstande til centrale tokens.
 - Trin 5B flytter composerens ramme, beskedfelt og knapper samt demoens eksempelvælger til centrale tokens. Send bruger arbejdsrummets handlingsfarver. Mikrofon og vedhæftning deler knapstyles, og fokusmarkeringen genbruger den fælles Sass-mixin. Placering, felthøjde og fallback for flerlinjet tekst styres fortsat i komponenten. Projektbilleder og øvrige statustilstande følger i trin 5C.
@@ -70,7 +70,7 @@ Arbejdsrum og demo deler baggrunds-, panel-, kontrol- og faneroller. Header og �
 
 `npm run check:style-colors` kontrollerer author-styles i `src` og `public`. Den kører også som `prebuild`. `npm run test:style-colors` kører scriptets tests. Kontrollen matcher CSS-deklarationer, style-attributter, bindings, inline Angular-styles, CSSOM-kald og relevante farvefelter i TypeScript. Den analyserer direkte literaler og udfører ikke applikationskode eller vilkårlig dataflowanalyse.
 
-Paletfilen er godkendt til nye værdier. Den godkendte PDF-service er undtaget, fordi den bruger sin egen dokumentdefinition. SVG-illustration, PWA-metadata og brugerlogoets standardfarve er registreret som begrænsede undtagelser med en begrundelse og et antal. Selvstændige brandaktiver og manifestet ligger uden for kontrollens filformater. Behold farvevalg fra brugere og tredjepartsdata som runtime-data.
+Paletfilen er godkendt til nye værdier. PDF-koden kontrolleres også for konkrete farveliteraler. Kontrollen accepterer de to genererede paletfiler og afviser dem, hvis deres indhold afviger fra kilden. SVG-illustration, PWA-metadata og brugerlogoets standardfarve er registreret som begrænsede undtagelser med en begrundelse og et antal. Selvstændige brandaktiver og manifestet ligger uden for kontrollens filformater. Behold farvevalg fra brugere og tredjepartsdata som runtime-data.
 
 Baseline i `scripts/style-colors-baseline.json` registrerer eksisterende fund med sti, kontekst og farveværdi. Linjeforskydninger ændrer ikke nøglen. Fjern posten, når dens sidste forekomst forsvinder, eller sænk antallet ved delvis migrering. Ved en ny legitim undtagelse skal nøglen, det præcise antal og begrundelsen gennemgås. Kontrollen føjer aldrig selv forekomster til baseline.
 
@@ -81,3 +81,29 @@ Ved trin 1 blev skærmbilleder og beregnede styles optaget i Chromium på 1.440 
 Trin 3 udvider referencen for de gratis værktøjer til bredderne 320, 390, 768 og 1.440 px. De lokale optagelser og beregnede styles ligger i `step3-before` og `step3-after` under samme mappe. Sammenligningen kan læses i `comparison-step3.json`.
 
 Trin 4 bruger de samme bredder til arbejdsrum og demo. Lokale projektfixtures med mockede projektsvar dækker blandt andet lange titler, projektvalg, faner og redigering. Sammenligningen ligger under `tmp/design-system/` sammen med optagelserne.
+
+### Arbejdsopgaver og materialer
+
+Trin 6A samler liste-, felt- og handlingsstyles under `offer-preview`. Arbejdsrum og demo bruger de samme roller for linjer, felter, validering og godkendte totaler. Sass-mixins indlæses i de etablerede globale lag for at bevare rækkefølge og specificitet. Mobilmål og den dynamiske bundafstand til tilbudspanelet styres fortsat lokalt.
+
+### Tilbudspanel og historik
+
+Trin 6B samler tilbudsoversigtens styles og kravtjek i `offer-preview`. Arbejdsrum og demo deler roller til prisoversigt, total og badge. Færdiggørelse bruger arbejdsrummets handlings- og disabled-roller, og historikkens liste og handlinger bruger temaet. Panel, formular og historik har ingen lokale `--offer-*`-variabler. Den målte footerhøjde bruger fortsat `--draft-footer-height`.
+
+### Det færdige webtilbud
+
+Trin 6C definerer dokumentets papir, tekst, overskrifter, accent, flader, skillelinjer og sektionsnumre i `src/styles/themes/_document.scss`. Roller til tilbudsstatus, fejl og prisoversigten omkring dokumentet ligger i workspace-temaet. De fem lokale `--offer-*`-farver er erstattet af dokumentroller. Print- og tabelregler ligger i `offer-detail.component.scss`.
+
+### Dialoger og modaler
+
+Trin 6D samler den fælles ramme for åbne native dialoger i `src/styles/components/_dialogs.scss`. Den ejer scroll-lås, ramme, skygge, backdrop, lukkeknap og scrollbar for projekt-, tilbuds-, historik- og gennemgangsdialoger. `src/styles/themes/_dialogs.scss` definerer rollerne med den fælles primitive palet. Installation, billedfremvisning og navigation bruger deres eksisterende varianter. Komponenterne styrer fortsat deres egne felter, størrelser og responsive layout. Abonnementsindholdet i projektflowet bruger de samme tokens som abonnementsvisningen. Browserens native slettebekræftelse håndteres fortsat af browseren.
+
+### Afsluttet webmigrering
+
+Trin 6E afslutter farvebaselinen for web. Aktivitet, brugeradministration, virksomhedsprofil, kundeliste og kundedetaljer, juridiske sider, forslagsbadge og loading- og rutefremdrift bruger centrale tokens. De fire dokumenterede undtagelser er browserens PWA-temafarve, to farver i brandillustrationen og standardværdien for brugerens logofarve. Den samlede konsolidering af tokenpaletten følger i et separat trin.
+
+### Dokumentpalet for web og PDF
+
+Trin 7 bruger `src/styles/tokens/document-palette.json` som fælles kilde. `colors` indeholder dokumentfarverne, og `pdf` knytter PDFMake-roller til farverne. Web bruger kobbertonen `web-section-number` til sektionsnumre. PDF bruger fortsat farven `accent` til samme formål. Dokumentfarverne har ingen afhængighed af arbejdsrummets aktive tema.
+
+Kør `npm run generate:document-palette` efter en ændring, og medtag både `_document-palette.scss` og `document-palette.generated.ts`. `npm run check:document-palette` kontrollerer filerne uden at skrive til dem. Den samme kontrol kører som del af `npm run check:style-colors`.

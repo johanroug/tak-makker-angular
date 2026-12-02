@@ -61,8 +61,7 @@ small {
   color: #fffaf0;
 }
 .inverse img {
-  background: #fffaf0;
-  border-radius: 50%;
+  filter: brightness(0) invert(1);
 }
 @media (max-width: 600px) {
   strong {

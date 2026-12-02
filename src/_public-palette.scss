@@ -56,6 +56,12 @@ body {
 }
 
 app-landing .marketing-page.marketing-page {
+  .walkthrough {
+    background: var(--site-bg);
+
+    .step-icon { background: var(--site-bg); }
+  }
+
   .trade-showcase {
     background: var(--site-card);
 
@@ -90,10 +96,6 @@ app-landing .marketing-page.marketing-page {
 
     em { color: var(--site-on-deep-accent); }
     .story-rule { background: var(--site-on-deep-accent); }
-    .trial-highlight {
-      background: #ffffff10;
-      border-color: var(--site-on-deep-accent);
-    }
   }
 
   :is(button[type='submit'], .primary) {

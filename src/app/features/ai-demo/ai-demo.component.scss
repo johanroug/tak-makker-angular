@@ -3,7 +3,7 @@
 :host {
   display: block;
   min-height: 100dvh;
-  color: #16362b;
+  color: var(--site-ink);
 }
 
 .demo-header {
@@ -47,7 +47,7 @@
   background: #ffffff1c;
 
   span {
-    color: #ffcf55;
+    color: var(--site-on-deep-accent);
   }
 }
 
@@ -59,10 +59,10 @@
   gap: 14px 24px;
   margin-bottom: 16px;
   padding: 14px 18px;
-  border: 1px solid #e8e0d4;
+  border: 1px solid var(--site-line);
   border-radius: 16px;
   background: var(--site-card);
-  box-shadow: var(--brand-shadow);
+  box-shadow: var(--site-shadow);
 
   h2 {
     margin: 0 0 4px;
@@ -90,7 +90,7 @@
     gap: 5px;
     padding: 4px 8px 4px 4px;
     border-radius: 999px;
-    background: #e5ecd9;
+    background: var(--site-soft);
     font-size: 12px;
     font-weight: 700;
   }
@@ -114,7 +114,7 @@
 
 .example-badge {
   background: var(--site-accent-soft);
-  color: #8b350a;
+  color: var(--site-accent-hover);
 }
 
 .demo-recap {
@@ -249,7 +249,7 @@
 }
 
 .demo-welcome {
-  border-bottom: 1px solid #e9e1d5;
+  border-bottom: 1px solid var(--site-line);
 
   h3 {
     margin: 10px 0 4px;
@@ -261,7 +261,7 @@
 
   p {
     margin: 0;
-    color: #4c5e53;
+    color: var(--site-muted);
     font-size: 13px;
     line-height: 1.5;
   }
@@ -274,7 +274,7 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: #e1eddb;
+  background: var(--site-soft);
   color: var(--site-deep);
 
   app-workspace-icon:first-child {
@@ -287,8 +287,8 @@
     inset: 4px 4px auto auto;
     width: 16px;
     height: 16px;
-    color: #9e5c00;
-    background: #e1eddb;
+    color: var(--site-accent-hover);
+    background: var(--site-soft);
   }
 }
 
@@ -317,7 +317,7 @@
   width: 100%;
   min-height: 58px;
   padding: 8px;
-  border: 1px solid #dcded3;
+  border: 1px solid var(--site-line);
   border-radius: 12px;
   background: var(--site-card);
   color: var(--site-ink);
@@ -327,18 +327,18 @@
   cursor: pointer;
 
   &:hover {
-    border-color: #81977e;
+    border-color: var(--site-control-line);
   }
 
   &[aria-pressed='true'] {
-    border-color: #26723f;
-    box-shadow: inset 0 0 0 1px #26723f;
-    background: #ecf4e7;
+    border-color: var(--site-accent);
+    box-shadow: inset 0 0 0 1px var(--site-accent);
+    background: var(--site-accent-soft);
   }
 
   &[aria-pressed='true'] .example-check {
-    border-color: #20733d;
-    background: #20733d;
+    border-color: var(--site-accent);
+    background: var(--site-accent);
     color: #fff;
   }
 }
@@ -353,7 +353,7 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: #edf1e6;
+  background: var(--site-soft);
   color: var(--site-deep);
 }
 
@@ -364,14 +364,14 @@
 
   span {
     font-size: 11px;
-    color: #4c5e53;
+    color: var(--site-muted);
   }
 }
 
 .example-check {
   width: 19px;
   height: 19px;
-  border: 1px solid #829080;
+  border: 1px solid var(--site-control-line);
   border-radius: 50%;
   font-size: 12px;
   font-weight: 800;
@@ -392,7 +392,7 @@
 
   p {
     margin: 2px 0 8px;
-    color: #4c5e53;
+    color: var(--site-muted);
     line-height: 1.45;
   }
 }
@@ -415,7 +415,7 @@
   cursor: pointer;
 
   app-workspace-icon {
-    color: #ffcf55;
+    color: var(--site-on-deep-accent);
   }
 
   &:hover {
@@ -450,7 +450,7 @@
 
 .demo-next {
   padding-top: 12px;
-  border-top: 1px solid #e9e1d5;
+  border-top: 1px solid var(--site-line);
 
   h3 {
     margin: 0 0 4px;

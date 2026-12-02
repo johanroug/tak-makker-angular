@@ -97,9 +97,9 @@
   input { flex: 1; min-width: 0; }
   button {
     flex-shrink: 0;
-    border: 1px solid #dedfd4;
+    border: 1px solid var(--site-line);
     border-radius: 6px;
-    background: #eef5e6;
+    background: #e6ecfa;
     color: #12372a;
     padding: 8px 14px;
     font: inherit;
@@ -146,8 +146,8 @@
 }
 .login-notice {
   color: #567443;
-  background: #eef5e6;
-  border-color: #d8e4cc;
+  background: #e6ecfa;
+  border-color: var(--site-line);
 }
 .login-card > .login-notice,
 .login-card > .login-error {

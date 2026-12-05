@@ -9,10 +9,10 @@
     margin: 0 auto;
     grid-template-columns: .9fr 1.1fr;
     gap: 48px;
-    .eyebrow { font-size: 11px; font-weight: var(--type-display-weight); letter-spacing: .24em; margin: 0 0 24px; }
+    .eyebrow { font-size: tokens.$font-size-caption; font-weight: var(--type-display-weight); letter-spacing: .24em; margin: 0 0 24px; }
     h2 { font-size: clamp(32px, 3.3vw, 48px); font-weight: var(--type-display-weight); letter-spacing: -1.8px; line-height: 1.12; }
-    .trade-focus-copy > p:not(.eyebrow) { font-size: var(--type-body-size); line-height: var(--type-copy-line-height); max-width: none; color: var(--color-public-text-green); margin: 10px 0; }
-    .trade-focus-link { border: 1px solid var(--color-border-control); border-radius: var(--radius-panel); padding: var(--space-panel-gap) 22px; margin-top: 16px; gap: var(--space-section-gap); font-size: 17px; font-weight: var(--type-action-emphasis-weight); min-height: 48px; box-sizing: border-box; }
+    .trade-focus-copy > p:not(.eyebrow) { font-size: var(--type-body-size); line-height: var(--type-copy-line-height); max-width: none; color: var(--color-text); margin: 10px 0; }
+    .trade-focus-link { border: 1px solid var(--color-border-control); border-radius: var(--radius-panel); padding: var(--space-panel-gap) 22px; margin-top: tokens.$space-16; gap: var(--space-section-gap); font-size: 17px; font-weight: var(--type-heading-weight); min-height: 48px; box-sizing: border-box; }
     .trade-focus-link:hover { background: var(--color-surface-subtle); }
     .trade-focus-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
     .trade-focus-link span { font-size: 26px; line-height: 1; }
@@ -27,27 +27,27 @@
     padding-top: 56px;
     .trade-focus-link { color: var(--color-surface); background: var(--color-accent); border-color: var(--color-accent); }
     .trade-focus-link:hover { background: var(--color-action-hover); }
-    .trade-focus-example { background: var(--color-surface); color: var(--color-public-text-green-2); border: 1px solid var(--color-border); box-shadow: var(--shadow-public-panel); padding-right: 210px; min-height: 300px; }
-    .trade-focus-caption { color: var(--color-public-text-green-3); }
-    .trade-focus-tags span { background: var(--color-surface-subtle); border: 0; color: var(--color-public-text-green-4); padding: 6px 14px; font-size: 17px; }
-    .trade-focus-example ul { color: var(--color-public-text-green-3); }
-    .trade-focus-example li::before { color: var(--color-public-text-green-5); }
-    .trade-focus-example > p { color: var(--color-public-text-green-3); border-color: var(--color-public-border-red); margin-top: 18px; font-size: 15px; line-height: 1.5; }
+    .trade-focus-example { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); box-shadow: var(--shadow-card); padding-right: 210px; min-height: 300px; }
+    .trade-focus-caption { color: var(--color-text); }
+    .trade-focus-tags span { background: var(--color-surface-subtle); border: 0; color: var(--color-text); padding: 6px 14px; font-size: 17px; }
+    .trade-focus-example ul { color: var(--color-text); }
+    .trade-focus-example li::before { color: var(--color-text-muted); }
+    .trade-focus-example > p { color: var(--color-text); border-color: var(--color-border); margin-top: tokens.$space-16; font-size: 15px; line-height: 1.5; }
     .trade-illustration { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 185px; height: 220px; }
   }
   .customer-showcase {
     padding-bottom: 60px;
-    .trade-focus-example { display: grid; grid-template-columns: 100px 1fr; gap: var(--space-section-gap); overflow: hidden; background: var(--color-primary); color: var(--color-public-text-red); box-shadow: none; }
+    .trade-focus-example { display: grid; grid-template-columns: 100px 1fr; gap: var(--space-section-gap); overflow: hidden; background: var(--color-primary); color: var(--color-surface); box-shadow: none; }
     .trade-focus-example::after { content: ''; position: absolute; width: 220px; height: 150px; border-radius: 100% 0 0; background: var(--gradient-public-surface); right: -110px; bottom: -95px; transform: rotate(-20deg); }
     .customer-illustration { align-self: center; width: 88px; height: 128px; }
-    .customer-example-copy { border-left: 1px solid var(--color-public-border-neutral-alpha); padding-left: 26px; }
+    .customer-example-copy { border-left: 1px solid var(--color-on-primary-overlay-strong); padding-left: 26px; }
     .trade-focus-caption { color: var(--color-on-primary-accent); }
-    .trade-focus-example ul { color: var(--color-public-text-red); }
-    .trade-focus-example li::before { color: var(--color-public-text-warm); }
-    .customer-flow { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--color-public-border-neutral-alpha); padding: 22px 0 0; margin: 0; list-style: none; }
-    .customer-flow li { display: flex; align-items: center; gap: 9px; padding: 0; margin: 0; font-size: 14px; font-weight: var(--type-label-emphasis-weight); }
+    .trade-focus-example ul { color: var(--color-surface); }
+    .trade-focus-example li::before { color: var(--color-text-muted); }
+    .customer-flow { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--color-on-primary-overlay-strong); padding: 22px 0 0; margin: 0; list-style: none; }
+    .customer-flow li { display: flex; align-items: center; gap: tokens.$space-8; padding: 0; margin: 0; font-size: tokens.$font-size-medium; font-weight: var(--type-label-weight); }
     .customer-flow li::before { display: none; }
-    .customer-flow li:not(:last-child)::after { content: '→'; color: var(--color-on-primary-accent); font-size: 24px; margin-left: 5px; }
+    .customer-flow li:not(:last-child)::after { content: '→'; color: var(--color-on-primary-accent); font-size: 24px; margin-left: tokens.$space-4; }
     .customer-flow app-workspace-icon { width: 28px; height: 28px; color: var(--color-on-primary-accent); flex-shrink: 0; }
   }
 }
@@ -57,7 +57,7 @@
   .marketing-page .trade-showcase .trade-illustration { width: 125px; right: 4px; }
   .marketing-page .customer-showcase .trade-focus-example { grid-template-columns: 64px 1fr; gap: var(--space-panel-padding); padding: var(--space-section-gap); }
   .marketing-page .customer-showcase .customer-illustration { width: 64px; }
-  .marketing-page .customer-showcase .customer-example-copy { padding-left: 18px; }
+  .marketing-page .customer-showcase .customer-example-copy { padding-left: tokens.$space-16; }
   .marketing-page .customer-showcase .customer-flow { flex-wrap: wrap; gap: var(--space-panel-gap); }
 }
 @media (max-width: tokens.$public-max) {
@@ -71,3 +71,5 @@
   .marketing-page .customer-showcase .customer-illustration { display: none; }
   .marketing-page .customer-showcase .customer-example-copy { border: 0; padding: 0; }
 }
+
+app-landing .marketing-page.marketing-page app-marketing-customers .customer-showcase { background: transparent; }

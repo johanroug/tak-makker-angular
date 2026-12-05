@@ -14,7 +14,7 @@ button.mode-link { justify-self: start; border: 0; background: transparent; padd
 label { display: grid; gap: .3rem; font-weight: tokens.$font-weight-semibold; }
 .field-label { font-size: inherit; }
 input { width: 100%; min-width: 0; padding: .65rem .8rem; border: 1px solid var(--color-border-control); border-radius: .5rem; background: var(--color-surface); color: var(--color-text); }
-input:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+input:focus {  outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .customer-fields { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); }
 .customer-fields label { align-content: end; }
 .customer-location-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,2fr); gap: .65rem; }
@@ -25,4 +25,4 @@ button { padding: .65rem .8rem; border: 1px solid var(--color-border); border-ra
 .customer-suggestions button:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
 button:disabled { opacity: .5; cursor: default; }
 span,p { font-size: .875rem; overflow-wrap: anywhere; }
-[role=alert] { color: var(--color-customer-error-text); }
+[role=alert] { color: var(--color-error-text); }

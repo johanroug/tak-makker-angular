@@ -3,28 +3,28 @@
 
 :host { display: block; }
 .install-footer { padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); text-align: center; }
-.install-footer button { border: 0; padding: tokens.$space-8; background: transparent; color: var(--color-offer-detail-muted); font: inherit; font-size: tokens.$font-size-caption; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-dialog { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; padding: 26px 20px 20px; border: 1px solid var(--color-line-card-border); border-radius: 24px; background: var(--color-surface); color: var(--color-navigation-text); box-shadow: 0 16px 48px tokens.$forest-install-shadow; }
-dialog::backdrop { background: var(--color-dialog-install-backdrop, #{tokens.$forest-install-backdrop}); backdrop-filter: blur(3px); }
-.dismiss { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: tokens.$sage-install-dismiss; font-size: 30px; cursor: pointer; }
-.eyebrow { display: block; padding-right: 28px; margin-bottom: tokens.$space-10; font-size: 10px; font-weight: tokens.$font-weight-bold; letter-spacing: .06em; text-transform: uppercase; color: tokens.$sage-install-label; }
+.install-footer button { border: 0; padding: tokens.$space-8; background: transparent; color: var(--color-text-muted); font: inherit; font-size: tokens.$font-size-caption; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+dialog { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; padding: 26px 20px 20px; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-dialog); }
+dialog::backdrop { background: var(--color-dialog-backdrop, #{tokens.$backdrop}); backdrop-filter: blur(3px); }
+.dismiss { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--color-text-muted); font-size: 30px; cursor: pointer; }
+.eyebrow { display: block; padding-right: 28px; margin-bottom: tokens.$space-8; font-size: 10px; font-weight: tokens.$font-weight-bold; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
 h2 { margin: 0; font-size: 25px; line-height: 1.2; letter-spacing: -.025em; padding-right: 26px; }
 h2 span { display: block; margin-top: 4px; font-size: 17px; font-weight: 500; letter-spacing: 0; }
 #install-intro { margin: 14px 0 18px; font-size: 15px; line-height: 1.5; }
 .steps { list-style: none; display: grid; gap: tokens.$space-8; padding: 0; margin: 0; }
-.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 38px; align-items: center; gap: tokens.$space-10; padding: tokens.$space-12; border-radius: tokens.$radius-14; background: tokens.$sage-install-step; font-size: tokens.$font-size-message-row; line-height: 1.4; }
-.step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: tokens.$pine; color: var(--color-surface); font-size: tokens.$font-size-small; font-weight: tokens.$font-weight-label-emphasis; }
-small { display: block; margin-top: 4px; font-size: tokens.$font-size-caption; line-height: 1.45; color: var(--color-offer-detail-muted); }
-.step-icon { display: grid; place-items: center; width: 38px; height: 40px; border-radius: tokens.$radius-10; background: var(--color-surface); color: var(--color-navigation-text); font-size: 26px; box-shadow: 0 2px 5px tokens.$green-alpha-tone-3; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 38px; align-items: center; gap: tokens.$space-8; padding: tokens.$space-12; border-radius: tokens.$radius-16; background: var(--color-surface-subtle); font-size: tokens.$font-size-medium; line-height: 1.4; }
+.step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary); color: var(--color-surface); font-size: tokens.$font-size-medium; font-weight: tokens.$font-weight-semibold; }
+small { display: block; margin-top: 4px; font-size: tokens.$font-size-caption; line-height: tokens.$line-height-compact; color: var(--color-text-muted); }
+.step-icon { display: grid; place-items: center; width: 38px; height: 40px; border-radius: tokens.$radius-12; background: var(--color-surface); color: var(--color-text); font-size: 26px; box-shadow: 0 2px 5px tokens.$overlay-low; }
 .step-icon svg { width: 27px; height: 27px; }
 .share { color: tokens.$blue-install-share; }
-.homescreen { display: grid; grid-template-columns: repeat(3, 1fr); gap: tokens.$space-18; align-items: start; margin-top: tokens.$space-18; padding: 20px 16px 14px; border-radius: tokens.$radius-18; background: radial-gradient(ellipse at 5% 100%, tokens.$amber-install-wallpaper, transparent 65%), linear-gradient(125deg, tokens.$plum-install-wallpaper, tokens.$blue-install-wallpaper 70%, tokens.$teal-install-wallpaper); }
-.app-tile { display: grid; justify-items: center; gap: tokens.$space-6; text-align: center; }
-.app-tile img { display: block; border-radius: tokens.$radius-15; box-shadow: 0 3px 8px tokens.$pine-install-tile-shadow; }
-.app-tile span { color: var(--color-surface); font-size: tokens.$font-size-note; font-weight: tokens.$font-weight-semibold; line-height: 1.25; text-shadow: 0 1px 3px tokens.$black-install-text-shadow; }
-.placeholder { width: 100%; max-width: 64px; aspect-ratio: 1; justify-self: center; border-radius: tokens.$radius-15; background: tokens.$white-install-tile; }
-.help { margin: 14px 0; font-size: tokens.$font-size-caption; line-height: 1.5; color: tokens.$sage-install-help; }
-.confirm { width: 100%; min-height: 46px; padding: 10px 18px; border: 0; border-radius: tokens.$radius-11; background: tokens.$pine; color: var(--color-surface); font: inherit; font-size: 15px; font-weight: tokens.$font-weight-label-emphasis; cursor: pointer; }
-button:focus-visible { @include focus.ring(3px, var(--color-media-control-focus)); }
+.homescreen { display: grid; grid-template-columns: repeat(3, 1fr); gap: tokens.$space-16; align-items: start; margin-top: tokens.$space-16; padding: 20px 16px 14px; border-radius: tokens.$radius-16; background: radial-gradient(ellipse at 5% 100%, tokens.$amber-install-wallpaper, transparent 65%), linear-gradient(125deg, tokens.$plum-install-wallpaper, tokens.$blue-install-wallpaper 70%, tokens.$teal-install-wallpaper); }
+.app-tile { display: grid; justify-items: center; gap: tokens.$space-8; text-align: center; }
+.app-tile img { display: block; border-radius: tokens.$radius-16; box-shadow: 0 3px 8px tokens.$overlay-medium; }
+.app-tile span { color: var(--color-surface); font-size: tokens.$font-size-caption; font-weight: tokens.$font-weight-semibold; line-height: 1.25; text-shadow: 0 1px 3px tokens.$black-install-text-shadow; }
+.placeholder { width: 100%; max-width: 64px; aspect-ratio: 1; justify-self: center; border-radius: tokens.$radius-16; background: tokens.$overlay-white-medium; }
+.help { margin: 14px 0; font-size: tokens.$font-size-caption; line-height: 1.5; color: var(--color-text-muted); }
+.confirm { width: 100%; min-height: 46px; padding: 10px 18px; border: 0; border-radius: tokens.$radius-12; background: var(--color-primary); color: var(--color-surface); font: inherit; font-size: 15px; font-weight: tokens.$font-weight-semibold; cursor: pointer; }
+button:focus-visible { @include focus.ring(3px, var(--color-focus)); }
 @media (display-mode: standalone), (display-mode: fullscreen) { .install-footer { display: none; } }
-@media (max-width: 900px) { :host-context(app-root:has(.mobile-workspace-nav)) .install-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: tokens.$workspace-max) { :host-context(app-root:has(.mobile-workspace-nav)) .install-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } }

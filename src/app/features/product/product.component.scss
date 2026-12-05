@@ -13,8 +13,8 @@ p, li { font-size: 15px; line-height: 1.85; color: var(--color-text-muted); }
 section a:not(.marketing-button) { text-decoration: underline; text-underline-offset: 3px; }
 blockquote { margin: 24px 0; padding: 20px var(--space-section-gap); border-left: 3px solid var(--color-accent); background: var(--color-surface-subtle); line-height: 1.85; }
 .table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-caption { text-align: left; margin-bottom: 12px; color: var(--color-text-muted); }
+table { width: 100%; border-collapse: collapse; font-size: tokens.$font-size-medium; }
+caption { text-align: left; margin-bottom: tokens.$space-12; color: var(--color-text-muted); }
 th, td { padding: 14px var(--space-panel-gap); text-align: left; border-bottom: 1px solid var(--color-border); }
 thead, tfoot { background: var(--color-surface-subtle); }
 td:last-child { white-space: nowrap; }

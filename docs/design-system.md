@@ -1,109 +1,110 @@
 # Designsystem
 
-## Struktur
+Designsystemet har 100 primitive tokens og 92 semantiske roller. Webpaletten deles af offentlige sider, demo og arbejdsrum. Webtilbud og PDFMake deler en selvstændig dokumentpalet.
 
-| Placering | Ansvar |
+## Find den rigtige fil
+
+| Placering under `src/` | Ansvar |
 | --- | --- |
-| `src/styles/styles.scss` | Angulars globale Sass-indgangspunkt. Indlæser standardtemaet og de eksisterende globale moduler i den etablerede rækkefølge. |
-| `src/styles/tokens/` | Konkrete farver, typografi, afstande, radier, skygger og responsive grænser. `_index.scss` eksponerer modulerne via `@forward`. |
-| `src/styles/themes/_default.scss` | Semantiske roller og midlertidige kompatibilitetsnavne. |
-| `src/styles/themes/_public.scss` | Offentlige roller og eksisterende visuelle varianter for marketing, illustrationer og autentifikation. Standardtemaet udsteder dem på dokumentroden. |
-| `src/styles/themes/_workspace.scss` | Fælles tema for arbejdsrum og demo, inklusive navigation, projektvælger, abonnementsindikator og projektdetaljernes felter. |
-| `src/styles/base/_typography.scss` | Registrering af projektets selvhostede Inter-font. |
-| `src/styles/components/_focus.scss` | Fælles fokusmarkering for offentlige sider, auth og samtykkepanelet med et lokalt offset. |
-| `src/styles/components/_buttons.scss` | Den kompakte primærknap, som begge gratis værktøjer bruger. |
-| `src/tailwind.css` | Eksisterende globalt Tailwind-indgangspunkt. |
-| Komponenternes stylesheets | Layout, positionering, lokal responsiv adfærd og komponentens egne visuelle regler. |
+| `styles/tokens/` | Konkrete Sass-værdier for farver, typografi, afstande, radier, skygger og breakpoints. `_index.scss` videresender de seks webmoduler med `@forward`. Dokumentpaletten har sin egen indgang. |
+| `styles/themes/` | `_default.scss` udsteder CSS-roller på `:root`. Den inkluderer `_public.scss` til bl.a. hero-overlay, masker og marketingeffekter, `_workspace.scss` til bl.a. samtaleoverskrift og talefokus, og `_document.scss` til webtilbuddets papir, tekst og øvrige dokumentroller. |
+| `styles/base/` | `_typography.scss` registrerer den selvhostede Inter-font. |
+| `styles/components/` | `_focus.scss` og `_buttons.scss` tilbyder Sass-mixins. `_dialogs.scss` håndterer bl.a. scroll-lås, ramme, backdrop og lukkeknap for de native dialoger, der deler rammen. |
+| `app/` | Angular-komponenternes stylesheets ejer komponenternes layout, lokale tilstande og responsive regler. |
 
-Marketing bruger fælles regler for knapper, links, FAQ og navigation. Login, registrering og de to gendannelsessider deler formularstyles i `login.scss`. Bevar disse kontrakter og træk flere styles ud, når flere komponenter faktisk deler dem. Globale regler, der krydser Angulars komponentgrænser, ligger fortsat i de etablerede moduler og samme indlæsningsrækkefølge. Tilføj Sass-moduler med `@use`, og brug `@forward` til et moduls offentlige indgang.
+### Globale indgange og lag
 
-## Tokens og tema
+Angular indlæser `src/tailwind.css` og derefter `src/styles/styles.scss`. Sass-indgangen samler temaet og regler, der skal gælde på tværs af Angulars komponentgrænser. Rækkefølgen i filen er en del af kaskaden.
 
-Primitive tokens ejer konkrete værdier. Farverne står som Sass-variabler i `tokens/_colors.scss`. Samme konkrete farve skal kun have ét navn i den centrale palet. To næsten ens farver kan få hver sit navn, hvis begge er nødvendige for at bevare designet. Søg efter den eksisterende værdi, inden du tilføjer en ny.
+| Globalt stylesheet under `src/` | Ansvar |
+| --- | --- |
+| `tailwind.css` og `route-motion.scss` | Tailwind-indgang og ruteovergange. |
+| `_public-pages.scss` | Fælles grundstyling for marketing og auth, herunder navigation, knapper, links, FAQ og fokus. Indlæser også typografimodulet fra `styles/base/`. |
+| `_reference-design.scss` | Fælles regler for landing, auth og tilbudsboardet, som bruger Sass-mixins fra tilbudskomponenten. |
+| `_marketing-showcases.scss` | Tværgående layout og placering af marketingsektioner og produktillustrationer. |
+| `_workspace-design.scss` | Fælles fokus- og layoutregler for arbejdsrummet, dets undersider og dele af tilbudsboardet. |
+| `styles/components/_dialogs.scss` og indlæste partials under `app/shared/components/` | Delt dialogramme samt målrettede regler for tilbudslinjer, mobilvisning, linjehandlinger, kravtjek og projektcomposer. De direkte imports står i `styles/styles.scss`. |
 
-Semantiske tokens beskriver en funktion, eksempelvis `--color-button-primary`, `--color-focus` og `--color-tab-active-indicator`. Brug rollebegreber for farver og funktionelle navne for typografi, afstande, radier og skygger. Navne skal give mening, selv hvis værdien ændres.
+## Webpalet og temaskift
+
+Farveværdierne ligger i `src/styles/tokens/_colors.scss`. Vælg en rolle efter dens funktion, så komponenten følger temaet.
+
+| Formål | Roller i standardtemaet |
+| --- | --- |
+| Flader og tekst | `--color-background`, `--color-surface`, `--color-surface-subtle`, `--color-surface-hover`, `--color-input-surface`, `--color-text` og `--color-text-muted`. Brug `--color-border` til skillelinjer og `--color-border-control` til kanter, som gør kontroller tydelige. |
+| Marineblå primærflader | `--color-primary` bruger `$navy` (`#243457`). Headeren og aktiv navigation har egne roller, `--color-header-background` og `--color-navigation-active`. |
+| Handlinger | `--color-accent` bruger `$violet` (`#6d28d9`) sammen med `--color-action-hover` og `--color-action-pressed`. Fremhævede arbejdsrumshandlinger bruger `--color-workspace-action` (`#ff7417`), dens hover- og pressed-roller og `--color-on-workspace-action` til tekst. Brug de fælles `--color-action-disabled-*`-roller til deaktiverede handlinger. |
+| Status og fokus | Brug `--color-{success,warning,error,info}-{surface,text}` som par. Brug `--color-focus` på lyse flader og `--color-focus-inverse` på mørke. |
+| Brand, diagrammer og overlays | Behold brandrollerne til brand og diagramrollerne til serier. Brug `--color-on-primary-overlay` og `--color-on-primary-overlay-strong` på mørke flader og de særskilte backdrop-roller til dialog og billedfremviser. |
+
+Ændr en primitiv værdi, når alle dens forbrugere skal følge med. Ændr koblingen i `themes/_default.scss`, når ændringen kun gælder én rolle. Eksempelvis kan du ændre violet på tværs af paletten via `$violet`, eller koble `--color-accent` til en anden primitiv og beholde `--color-chart-profit` på `$violet`. Opdatér samtidigt relevante hover-, pressed-, fokus- og tekstroller, så kontrast og tilstandsforskelle bevares.
+
+Det overordnede tema ændres ved at opdatere de fælles roller på `:root`. Ved en senere temavariant kan et mere specifikt rodscope som `html[data-theme='…']` overskrive de samme roller efter standardtemaet. Gennemgå også afhængige roller, herunder `--color-chart-salary`, der bruger `--color-primary`. Dokumentrollerne følger deres egen palet.
+
+## Skalaer og komponentstyling
+
+| Skala | Brug |
+| --- | --- |
+| Typografi | 12, 14, 16, 20, 24, 32 og 48 px. Vægte 400, 600, 700 og 800. Linjehøjder 1,2 til overskrifter, 1,45 til kompakt tekst og 1,6 til brødtekst. Bevar rem- og clamp-tokens, hvor skalering er en del af adfærden. |
+| Afstand og radier | Afstande 4, 8, 12, 16, 24 og 32 px. Radier 8, 12 og 16 px samt pill. `--space-workspace-gutter` er flydende. |
+| Skygger | `--shadow-card`, `--shadow-menu` og `--shadow-dialog`. En fokusring har sin egen rolle. |
+| Breakpoints | Offentlig smal visning op til 420 px (`$public-narrow-max`), auth op til 650 px (`$auth-max`), offentlig mobil/desktop ved 800/801 px (`$public-max`/`$public-min`) og arbejdsrum ved 900/901 px (`$workspace-max`/`$workspace-min`). |
+
+Start i komponentens stylesheet. Genbrug CSS-roller til visuelle egenskaber og Sass-tokens til fx media queries. `@use` indlæser et modul med namespace i det aktuelle stylesheet. `@forward` gør værdier tilgængelige fra en fælles Sass-indgang. Importér kun de moduler, du bruger, og tilpas de relative stier til komponentens placering.
 
 ```scss
 @use '../../../styles/tokens';
+@use '../../../styles/components/focus';
 
 .example-panel {
   background: var(--color-surface);
   color: var(--color-text);
-  padding: var(--space-panel-padding);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-panel);
+  padding: var(--space-panel-padding);
+  box-shadow: var(--shadow-card);
+
+  button:focus-visible {
+    @include focus.ring(3px);
+  }
 
   @media (max-width: tokens.$workspace-max) {
-    display: block;
+    padding: var(--space-panel-gap);
   }
 }
 ```
 
-Tilpas stien i `@use` til stylesheetets placering. Brug Sass til fælles breakpoints, da almindelige CSS custom properties ikke kan bruges som breddegrænser i media queries. Behold enkeltstående containergrænser og dynamiske mål ved den komponent, der ejer adfærden.
+På en mørk flade bruges `@include focus.ring(3px, var(--color-focus-inverse))`. De gratis værktøjer genbruger `buttons.compact-primary` til den kompakte knap.
 
-### Skift den overordnede farvepalet
+Opret et nyt semantisk token, når et selvstændigt visuelt formål eller en interaktionstilstand skal kunne ændres uafhængigt. Genbrug en eksisterende primitiv værdi, hvis den dækker behovet. Tilføj først en ny primitiv værdi, når skalaen eller paletten mangler en værdi med et konkret formål. Dokumentér, hvor den bruges. Behold mål som `--workspace-width`, `--draft-footer-height` og illustrationers dimensioner hos deres ejer. Del adfærd via en mixin ved reelt genbrug. Brug global styling til dokumentroden, fælles grundstyling og regler, der kræver adgang på tværs af komponentgrænser.
 
-Redigér den primitive værdi i `tokens/_colors.scss`, hvis alle roller, der deler farven, skal følge med. Ret koblingen i `themes/_default.scss`, hvis kun en rolle skal ændres. Eksempelvis ændrer `--color-accent` standardaccenten på offentlige sider, mens `--color-workspace-action` styrer den orange handling i arbejdsrummet. Diagrammet har tre selvstændige serieroller.
+## Dokumentpalet
 
-Brug de fælles public-roller til nye sider. `_public.scss` bevarer farver, skygger og gradienter fra det eksisterende design, blandt andet kontrast i hero-overlay, loginformularens kant og fokustilstand og produktpreviewets illustration. Tilpas også de relevante varianter, hvis et tema skal ændre disse elementer. Landing og produktpreview bruger Sass-tokens til noget typografi, spacing og radius for at holde begge stylesheets inden for Angulars eksisterende komponentbudget. Farverne forbliver knyttet til CSS-roller.
+`src/styles/tokens/document-palette.json` ejer otte farveværdier i `colors`. Feltet `pdf` knytter PDFMake-navne til de samme værdier. Eksempelvis peger `"copper": "accent"` på dokumentets accent. `OfferPdfService` får den konkrete værdi som `pdfDocumentColors.copper`, mens webtilbuddet bruger `var(--color-document-accent)`. Webtilbuddets sektionsnumre har rollen `--color-document-section-number` med deres egen dokumentnuance.
 
-Timeprisberegnerens resultatpanel og sliders følger `--color-primary`. Diagrammet bruger særskilte roller for løn, omkostninger og overskud. TypeScript beregner stadig procentstoppene ud fra indtastningen. Temaet ejer både diagramserier og farverne på valideringsbeskeder. Den primære flades svage overlay har en selvstændig rolle, så minimumsbeløbet kan fremhæves på et nyt tema.
+Redigér JSON-kilden og kør `npm run generate:document-palette`. Medtag de to genererede filer i ændringen:
 
-Tilbudsskabeloner bruger de fælles flade-, kant- og knaproller. Word og Excel har egne dokumentroller og dæmpede varianter til beregnerens formatbadges. PDF-ikonerne følger den fælles accent. Dokumentpreviewets kant og trinnenes skillelinje bevarer deres eksisterende nuancer. Ved afsluttende konsolidering kan de sammenlignes med standardkanten. Sammenlign også den diskrete grønne kortskygge med den fælles blå kortskygge og valideringsnuancerne med de øvrige fejlroller.
+- `src/styles/tokens/_document-palette.scss`, som `themes/_document.scss` indlæser med `@use`.
+- `src/app/core/offers/document-palette.generated.ts`, som `OfferPdfService` importerer.
 
-Kandidater til senere konsolidering er de varme papirflader som `#fffaf3` og `#fffaf4`, de næsten hvide previewflader og de orange gradienter til handlinger. Sammenlæg kun farver, hvis den visuelle rolle, tilstand og kontrast er den samme.
+`npm run check:document-palette` sammenligner de genererede filer med kilden uden at skrive til dem.
 
-Standardtemaets roller defineres på `:root`, også når en rolle kun bruges i arbejdsrummet. Det gør temaet til ejer af både offentlige og arbejdsrumsspecifikke værdier. En fremtidig variant kan overskrive rollerne på dokumentroden, eksempelvis via `html[data-theme='…']`. Sæt temavarianten på dokumentroden, så sammensatte roller og root-aliaser viderefører samme værdi gennem arven. Inline styles fra komponenter bør kun angive runtime-data som diagramprocenter og målte panelhøjder.
+## Stylingkontrol og undtagelser
 
-Arbejdsrum og demo deler baggrunds-, panel-, kontrol- og faneroller. Header og økonomisk total bruger arbejdsrummets primærfarve. Demoheaderen, navigationsskuffen og projektlistens mørke flader bruger `--color-workspace-deep-surface`, som bevarer den eksisterende dybe nuance. Ved en ny arbejdsrumspalet indstilles begge mørke roller på dokumentroden. Headerkontrollernes gennemsigtige flader, abonnementsikonet og projektfelternes neutrale kant og fokus kan justeres selvstændigt. Kandidater til konsolidering er de nærtliggende hvide overlays i header og navigationsskuffe og de forskellige lysegrønne flader i arbejdsrummets statusvisninger.
+`npm run check:style-colors` kontrollerer direkte farveliteraler i styles, templates og relevante TypeScript-deklarationer i `src` og `public`, inklusive PDF-koden. Den verificerer også dokumentpalettens genererede filer og kører som `prebuild`. Sæt nye faste webfarver i den centrale webpalet. Brugerens egne farvevalg behandles som runtime-data.
 
-### Kompatibilitet og udfasning
+Baseline er tom. `scripts/style-colors-baseline.json` registrerer fire godkendte undtagelser, én forekomst af hver.
 
-- De 12 resterende `--site-*`-aliaser på `:root` er `card`, `input`, `soft`, `hover`, `line`, `control-line`, `ink`, `muted`, `deep`, `accent`, `accent-hover` og `menu-shadow`. De bruges blandt andet i dialoger og øvrige endnu umigrerede sider.
-- De 13 resterende `--workspace-*`-aliaser på `app-shell` og `app-ai-demo` er `card`, `input`, `soft`, `line`, `control-line`, `ink`, `accent`, `focus`, `deep`, `radius`, `shadow`, `gutter` og `title`. De bruges blandt andet af samtalen, kladderækker, dialoger og arbejdsrummets øvrige ruter. `--workspace-width` er et layoutmål på samme scope.
-- Skift til semantiske roller efterhånden som en produktflade migreres. Søg efter alle referencer, inklusive globale styles, inline CSS og TypeScript, inden et alias fjernes. Indfør ikke nye forbrugere af aliaserne.
-- Arbejdsrummets ramme, projekter og demo er migreret i trin 4. Trin 5A flytter samtalepanelets header, flader, beskeder, avatarer, tidsangivelser og velkomsttilstande til centrale tokens.
-- Trin 5B flytter composerens ramme, beskedfelt og knapper samt demoens eksempelvælger til centrale tokens. Send bruger arbejdsrummets handlingsfarver. Mikrofon og vedhæftning deler knapstyles, og fokusmarkeringen genbruger den fælles Sass-mixin. Placering, felthøjde og fallback for flerlinjet tekst styres fortsat i komponenten. Projektbilleder og øvrige statustilstande følger i trin 5C.
-- Trin 5C flytter billedgalleri og billedfremviser til egne stylesheets. Billed- og talefejl deler fejlrollen. Samtalens indikatorer, talestatus og AI-feedback bruger temaroller med de eksisterende statusnuancer. Demoen deler AI-feedback med arbejdsrummet. Billedmål, scroll-snap og animationer styres fortsat i komponenterne.
-- Trin 5D placerer samtaleheaderens abonnementsstyles i abonnementsindikatoren og panelets desktopplacering i projektdetaljerne. Arbejdsrum og demo deler samtalestyles og temaroller. `--chat-avatar-size` styrer avatarens bredde og beskedens gridkolonne lokalt. `--conversation-height` viderefører den målte højde, og `--project-image-grid-width` og `--usage-label-basis` styrer lokale layoutvarianter.
+| Placering og kontekst | Værdi og formål |
+| --- | --- |
+| `src/index.html`, `content` | `#003b2d` til browserens PWA-temafarve. |
+| `src/app/features/landing/landing.component.html`, `fill` | `#e9eadc` i brandillustrationen. |
+| Samme landingtemplate, `stroke` | `#ff6908` i brandillustrationen. |
+| `src/app/features/company-profile/company-profile.html`, `[value]` | `#302c26` som standardfarve for brugerens eget logo. |
 
-## Farvekontrol
+## Afsluttende visuel kvalitetssikring
 
-`npm run check:style-colors` kontrollerer author-styles i `src` og `public`. Den kører også som `prebuild`. `npm run test:style-colors` kører scriptets tests. Kontrollen matcher CSS-deklarationer, style-attributter, bindings, inline Angular-styles, CSSOM-kald og relevante farvefelter i TypeScript. Den analyserer direkte literaler og udfører ikke applikationskode eller vilkårlig dataflowanalyse.
-
-Paletfilen er godkendt til nye værdier. PDF-koden kontrolleres også for konkrete farveliteraler. Kontrollen accepterer de to genererede paletfiler og afviser dem, hvis deres indhold afviger fra kilden. SVG-illustration, PWA-metadata og brugerlogoets standardfarve er registreret som begrænsede undtagelser med en begrundelse og et antal. Selvstændige brandaktiver og manifestet ligger uden for kontrollens filformater. Behold farvevalg fra brugere og tredjepartsdata som runtime-data.
-
-Baseline i `scripts/style-colors-baseline.json` registrerer eksisterende fund med sti, kontekst og farveværdi. Linjeforskydninger ændrer ikke nøglen. Fjern posten, når dens sidste forekomst forsvinder, eller sænk antallet ved delvis migrering. Ved en ny legitim undtagelse skal nøglen, det præcise antal og begrundelsen gennemgås. Kontrollen føjer aldrig selv forekomster til baseline.
-
-## Visuel reference
-
-Ved trin 1 blev skærmbilleder og beregnede styles optaget i Chromium på 1.440 × 900 og 390 × 844. Offentlige sider blev serveret fra den lokale produktionsbuild. Beskyttede ruter brugte lokale fixtures og mockede Supabase-svar. De lokale artefakter ligger under `tmp/design-system/`. Hovedoptagelserne er i `before` og `after`, og de supplerende tilstande er i `before-states` og `after-states`. Resultaterne ligger i `comparison.json` og `comparison-states.json`.
-
-Trin 3 udvider referencen for de gratis værktøjer til bredderne 320, 390, 768 og 1.440 px. De lokale optagelser og beregnede styles ligger i `step3-before` og `step3-after` under samme mappe. Sammenligningen kan læses i `comparison-step3.json`.
-
-Trin 4 bruger de samme bredder til arbejdsrum og demo. Lokale projektfixtures med mockede projektsvar dækker blandt andet lange titler, projektvalg, faner og redigering. Sammenligningen ligger under `tmp/design-system/` sammen med optagelserne.
-
-### Arbejdsopgaver og materialer
-
-Trin 6A samler liste-, felt- og handlingsstyles under `offer-preview`. Arbejdsrum og demo bruger de samme roller for linjer, felter, validering og godkendte totaler. Sass-mixins indlæses i de etablerede globale lag for at bevare rækkefølge og specificitet. Mobilmål og den dynamiske bundafstand til tilbudspanelet styres fortsat lokalt.
-
-### Tilbudspanel og historik
-
-Trin 6B samler tilbudsoversigtens styles og kravtjek i `offer-preview`. Arbejdsrum og demo deler roller til prisoversigt, total og badge. Færdiggørelse bruger arbejdsrummets handlings- og disabled-roller, og historikkens liste og handlinger bruger temaet. Panel, formular og historik har ingen lokale `--offer-*`-variabler. Den målte footerhøjde bruger fortsat `--draft-footer-height`.
-
-### Det færdige webtilbud
-
-Trin 6C definerer dokumentets papir, tekst, overskrifter, accent, flader, skillelinjer og sektionsnumre i `src/styles/themes/_document.scss`. Roller til tilbudsstatus, fejl og prisoversigten omkring dokumentet ligger i workspace-temaet. De fem lokale `--offer-*`-farver er erstattet af dokumentroller. Print- og tabelregler ligger i `offer-detail.component.scss`.
-
-### Dialoger og modaler
-
-Trin 6D samler den fælles ramme for åbne native dialoger i `src/styles/components/_dialogs.scss`. Den ejer scroll-lås, ramme, skygge, backdrop, lukkeknap og scrollbar for projekt-, tilbuds-, historik- og gennemgangsdialoger. `src/styles/themes/_dialogs.scss` definerer rollerne med den fælles primitive palet. Installation, billedfremvisning og navigation bruger deres eksisterende varianter. Komponenterne styrer fortsat deres egne felter, størrelser og responsive layout. Abonnementsindholdet i projektflowet bruger de samme tokens som abonnementsvisningen. Browserens native slettebekræftelse håndteres fortsat af browseren.
-
-### Afsluttet webmigrering
-
-Trin 6E afslutter farvebaselinen for web. Aktivitet, brugeradministration, virksomhedsprofil, kundeliste og kundedetaljer, juridiske sider, forslagsbadge og loading- og rutefremdrift bruger centrale tokens. De fire dokumenterede undtagelser er browserens PWA-temafarve, to farver i brandillustrationen og standardværdien for brugerens logofarve. Den samlede konsolidering af tokenpaletten følger i et separat trin.
-
-### Dokumentpalet for web og PDF
-
-Trin 7 bruger `src/styles/tokens/document-palette.json` som fælles kilde. `colors` indeholder dokumentfarverne, og `pdf` knytter PDFMake-roller til farverne. Web bruger kobbertonen `web-section-number` til sektionsnumre. PDF bruger fortsat farven `accent` til samme formål. Dokumentfarverne har ingen afhængighed af arbejdsrummets aktive tema.
-
-Kør `npm run generate:document-palette` efter en ændring, og medtag både `_document-palette.scss` og `document-palette.generated.ts`. `npm run check:document-palette` kontrollerer filerne uden at skrive til dem. Den samme kontrol kører som del af `npm run check:style-colors`.
+- Kontrollér kontrast og tastaturfokus på lyse og mørke flader, især header, navigation, auth, dialoger og billedfremviser. Gennemgå hover, pressed, selected og disabled, herunder tekst på orange handlinger.
+- Kontrollér landingssidens hero-overlay, læsbarhed oven på foto og produktillustrationer på mobil og desktop.
+- Se efter ombrydning og overløb i samtalen, tætte formularer og tilbudsboardet med lange danske tekster og flere linjer. Kontrollér scrolling og begge sider af de responsive grænser.
+- Sammenlign det færdige webtilbud, print og en genereret PDF. Kontrollér dokumentfarver, tabelombrydning, sidestørrelser og sideskift. Brug eksisterende visuelle optagelser i `tmp/design-system/`, hvor de er tilgængelige.

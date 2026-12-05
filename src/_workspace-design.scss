@@ -1,99 +1,38 @@
 @use 'app/shared/components/offer-preview/offer-panel' as panel;
 @use 'app/shared/components/offer-preview/draft-lines' as lines;
 
+.project-workspace :is(input, textarea, select, button, a):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 app-shell .workspace-shell {
-  .header-shell {
-    background: var(--color-header-background);
-    border-bottom: 1px solid var(--color-header-background);
-    color: var(--color-header-text);
-    padding: var(--space-compact) var(--space-workspace-gutter);
-  }
-
-  .header-shell .project-picker {
-    background: var(--color-header-control-surface);
-    border-color: var(--color-header-control-border);
-    border-radius: 7px;
-    color: var(--color-workspace-text);
-  }
-
-  .header-shell .project-selector {
-    color: var(--color-workspace-surface);
-    min-height: 42px;
-    background-image: none;
-
-    @media (min-width: 768px) {
-      padding-right: 12px;
-
-      &::after {
-        content: '';
-        width: 7px;
-        height: 7px;
-        flex: none;
-        margin-left: auto;
-        border: solid currentColor;
-        border-width: 0 1px 1px 0;
-        rotate: 45deg;
-      }
-    }
-  }
-
-  .header-shell :is(.header-account, .menu-toggle, .header-customers) {
-    background: var(--color-header-control-surface);
-    border-color: var(--color-header-control-border);
-    border-radius: 7px;
-    color: var(--color-workspace-surface);
-
-    &:hover { background: var(--color-header-control-hover); }
-  }
-
-  .header-shell .project-picker:hover { background: var(--color-header-control-hover); }
-
-  .header-shell .new-project-button {
-    background: var(--color-workspace-action);
-    border-radius: 7px;
-    color: var(--color-workspace-text);
-    line-height: 1;
-
-    &:hover { background: var(--color-workspace-action-hover); }
-  }
-
-  .activity-notice {
-    color: var(--color-workspace-muted);
-  }
-
-  .project-dropdown {
-    input { background: var(--color-workspace-input); border-color: var(--color-workspace-control-border); }
-    .project-result { color: var(--color-text); }
-    .project-result[aria-current='page'] { background: var(--color-surface-subtle); }
-    .project-result:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
-  }
-
   :is(.customers-page, .activity-page, .users-page, .company-profile) {
-    max-width: calc(var(--workspace-width) + 2 * var(--workspace-gutter));
-    padding: clamp(24px, 4vw, 44px) var(--workspace-gutter) 40px;
+    max-width: calc(var(--workspace-width) + 2 * var(--space-workspace-gutter));
+    padding: clamp(24px, 4vw, 44px) var(--space-workspace-gutter) 40px;
     background: transparent;
-    color: var(--workspace-ink);
+    color: var(--color-text);
 
     h1 {
-      font-size: var(--workspace-title);
+      font-size: var(--type-workspace-title-size);
       line-height: 1.12;
       letter-spacing: -.045em;
       overflow-wrap: anywhere;
     }
 
     .eyebrow {
-      color: var(--workspace-accent);
-      letter-spacing: .14em;
+      color: var(--color-accent);
+      letter-spacing: var(--type-tracking-uppercase);
     }
   }
 
   :is(.customers-page, .activity-page, .users-page, .company-profile) :is(
     .customer-row, .customer-panel, .timeline, .stats > div, .user-list, .profile-section
   ) {
-    border-color: var(--workspace-line);
-    border-radius: var(--workspace-radius);
-    background: var(--workspace-card);
-    box-shadow: var(--workspace-shadow);
+    border-color: var(--color-border);
+    border-radius: var(--radius-workspace-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
   }
 
   .customers-page .expand {
@@ -102,20 +41,14 @@ app-shell .workspace-shell {
 
   .activity-page .stats > div,
   .customers-page .offer-status {
-    background: var(--workspace-soft);
-  }
-
-  .company-profile .profile-card {
-    background: transparent;
-    box-shadow: none;
-    padding: 0;
+    background: var(--color-surface-subtle);
   }
 
   :is(.customers-page, .activity-page, .users-page, .company-profile) :is(
     input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select
   ) {
-    background: var(--workspace-input);
-    border-color: var(--workspace-control-line);
+    background: var(--color-input-surface);
+    border-color: var(--color-border-control);
     border-radius: 7px;
   }
 
@@ -123,63 +56,74 @@ app-shell .workspace-shell {
   .activity-page button,
   .users-page button:not(.secondary, .danger),
   .company-profile button[type='submit'] {
-    background: var(--site-accent);
-    border-color: var(--site-accent);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
     border-radius: 7px;
-    color: var(--workspace-card);
+    color: var(--color-surface);
 
     &:hover:not(:disabled) {
-      background: var(--site-accent-hover);
-      color: var(--workspace-card);
+      background: var(--color-action-hover);
+      color: var(--color-surface);
     }
   }
 
   .route-content :is(a, button, input, select, textarea, summary):focus-visible {
-    outline: 2px solid var(--color-workspace-focus);
-    outline-offset: 3px;
-  }
-
-  .header-shell :is(.header-account, .menu-toggle, .header-customers, .new-project-button, .project-selector, .header-identity a):focus-visible {
-    outline: 2px solid var(--color-workspace-on-deep-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
 }
 
 :is(app-shell .workspace-shell, app-ai-demo) .project-workspace {
-  background: var(--color-workspace-background);
-  color: var(--color-workspace-text);
-
   .project-shell { padding-inline: var(--space-workspace-gutter); }
 
-  .workspace-heading h1 { color: var(--color-workspace-text); }
-
   .heading-actions :is(.project-details-button, .history-button, .tools-menu > summary) {
-    background: var(--color-workspace-input);
-    border-color: var(--color-workspace-control-border);
-    color: var(--color-workspace-text);
+    background: var(--color-input-surface);
+    border-color: var(--color-border-control);
+    color: var(--color-text);
     box-shadow: var(--shadow-card);
 
-    &:hover { background: var(--color-workspace-subtle); }
+    &:hover { background: var(--color-surface-subtle); }
   }
 
   .heading-actions .history-button > span { color: var(--color-warning-text); }
 
-  .workspace-heading > div:first-child > p { color: var(--workspace-accent); }
-
   app-offer-preview .offer-preview.compact-draft.board-draft {
     :is(.quotation-editor, .quotation-summary) {
-      background: var(--color-workspace-surface);
-      border-color: var(--color-workspace-border);
+      background: var(--color-surface);
+      border-color: var(--color-border);
       border-radius: var(--radius-workspace-panel);
       box-shadow: var(--shadow-card);
-      color: var(--color-workspace-text);
+      color: var(--color-text);
     }
 
     @include lines.workspace-theme;
-    :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--color-workspace-text); }
-    .quotation-summary-heading { border-color: var(--color-workspace-border); }
+    :is(.draft-fields, .draft-line-total, .quotation-summary-heading h2) { color: var(--color-text); }
+    .quotation-summary-heading { border-color: var(--color-border); }
 
     @include panel.workspace-panel;
+  }
+}
 
+@media (max-width: 900px) {
+  .project-workspace .project-layout[data-mobile-section='chat'] .offer-preview.compact-draft.board-draft,
+  .project-workspace .project-layout[data-mobile-section='tasks'] .board-draft .draft-section.materials-column,
+  .project-workspace .project-layout[data-mobile-section='materials'] .board-draft .draft-section.tasks-column,
+  .project-workspace .project-layout[data-mobile-section='offer'] .offer-preview.compact-draft.board-draft .draft-columns,
+  .project-workspace .project-layout:is([data-mobile-section='tasks'], [data-mobile-section='materials'])
+    .offer-preview.compact-draft.board-draft :is(.draft-terms, .draft-price-details, .offer-footer) {
+    display: none;
+  }
+
+  // Keep the same usable page width throughout the signed-in workspace.
+  .workspace-shell .route-content :is(
+    .projects-dashboard,
+    .customers-page,
+    .customer-detail,
+    .company-profile,
+    .activity-page,
+    .users-page
+  ),
+  .workspace-shell .route-content .project-workspace .project-shell {
+    padding-inline: 12px;
   }
 }

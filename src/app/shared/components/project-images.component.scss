@@ -6,8 +6,8 @@
 }
 .note {
   margin: 4px 0;
-  font-size: tokens.$font-size-note;
-  color: var(--color-image-muted);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
 }
 .image-heading {
   display: flex;
@@ -15,7 +15,7 @@
   justify-content: space-between;
   gap: tokens.$space-8;
   min-height: 44px;
-  color: var(--color-image-muted);
+  color: var(--color-text-muted);
 }
 .image-count {
   display: inline-flex;
@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 .image-count:focus-visible {
-  @include focus.ring(2px, var(--color-media-control-focus));
+  @include focus.ring(2px, var(--color-focus));
   border-radius: 6px;
 }
 .image-chevron.expanded {
@@ -41,8 +41,8 @@
   display: none;
 }
 .image-count strong {
-  color: var(--color-media-control-text);
-  font-size: tokens.$font-size-message-row;
+  color: var(--color-text);
+  font-size: tokens.$font-size-medium;
 }
 .image-count svg,
 .info-button svg {
@@ -61,13 +61,13 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-image-muted);
+  color: var(--color-text-muted);
   font: inherit;
   font-size: 24px;
   cursor: pointer;
 }
 .info-button:focus-visible {
-  @include focus.ring(-2px, var(--color-media-control-focus));
+  @include focus.ring(-2px, var(--color-focus-inverse));
 }
 .image-info-dialog {
   box-sizing: border-box;
@@ -76,14 +76,14 @@
   max-height: calc(100dvh - 32px);
   padding: 0;
   margin: auto;
-  border: 1px solid var(--color-media-border);
-  border-radius: tokens.$radius-14;
-  background: var(--color-media-surface);
-  color: var(--color-media-control-text);
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
+  color: var(--color-text);
   overflow-y: auto;
 }
 .image-info-dialog::backdrop {
-  background: var(--color-image-info-backdrop, #{tokens.$forest-overlay-medium});
+  background: var(--color-dialog-backdrop, #{tokens.$backdrop});
 }
 .image-info-dialog header {
   display: flex;
@@ -98,8 +98,8 @@
 }
 .info-content {
   padding: 0 20px tokens.$space-16;
-  font-size: tokens.$font-size-small;
-  line-height: tokens.$line-height-message-row;
+  font-size: tokens.$font-size-medium;
+  line-height: tokens.$line-height-copy;
 }
 .info-content p {
   margin: tokens.$space-12 0;
@@ -111,7 +111,7 @@
 }
 figure {
   position: relative;
-  margin: tokens.$space-6 0;
+  margin: tokens.$space-8 0;
 }
 img {
   width: 76px;
@@ -129,10 +129,10 @@ img {
   width: 25px;
   height: 25px;
   padding: 0;
-  border: 1px solid var(--color-media-border);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   background: var(--color-surface);
-  color: var(--color-media-control-text);
+  color: var(--color-text);
   cursor: pointer;
 }
 .image-remove svg {
@@ -156,7 +156,7 @@ img {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: var(--project-image-grid-width, 296px);
-  gap: tokens.$space-10;
+  gap: tokens.$space-8;
   padding: 0;
   margin: tokens.$space-8 0 14px;
 }
@@ -167,8 +167,8 @@ img {
   margin: 0;
 }
 .composer-images .image-remove {
-  top: tokens.$space-5;
-  right: tokens.$space-5;
+  top: tokens.$space-4;
+  right: tokens.$space-4;
   width: 26px;
   height: 26px;
   font-size: 18px;
@@ -186,13 +186,13 @@ img {
   border-radius: tokens.$radius-12;
 }
 .image-open:focus-visible {
-  @include focus.ring(2px, var(--color-media-control-focus));
+  @include focus.ring(2px, var(--color-focus));
 }
 .error {
   color: var(--color-error-text);
   font-size: tokens.$font-size-caption;
 }
 .missing {
-  font-size: tokens.$font-size-note;
-  color: var(--color-image-muted);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
 }

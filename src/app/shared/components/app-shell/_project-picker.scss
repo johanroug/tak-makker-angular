@@ -1,15 +1,15 @@
 @use '../../../../styles/tokens' as tokens;
 .project-picker {
   position: relative;
-  border: 1px solid var(--color-workspace-border);
-  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-8;
   background: var(--color-surface);
   min-width: 0;
 }
 .project-selector {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: tokens.$space-8;
   box-sizing: border-box;
   cursor: pointer;
   list-style: none;
@@ -18,11 +18,11 @@
   max-width: 100%;
   padding: 10px 40px 10px 8px;
   border: 0;
-  border-radius: 9px;
+  border-radius: tokens.$radius-8;
   background: url('/icons/chevron-down.svg') right 14px center / 16px 16px no-repeat;
-  color: var(--color-picker-default-text);
+  color: var(--color-text);
   font: inherit;
-  font-size: tokens.$font-size-small;
+  font-size: tokens.$font-size-medium;
   &::-webkit-details-marker { display: none; }
   app-workspace-icon { flex: none; }
   span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -34,10 +34,10 @@
   right: 0;
   width: min(420px, calc(100vw - 28px));
   box-sizing: border-box;
-  padding: 10px;
-  border: 1px solid var(--color-workspace-border);
-  border-radius: tokens.$radius-14;
-  background: var(--color-workspace-surface);
+  padding: tokens.$space-8;
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow-menu);
   input {
@@ -45,17 +45,17 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid var(--color-workspace-control-border);
+    border: 1px solid var(--color-border-control);
     border-radius: tokens.$radius-8;
-    background: var(--color-workspace-surface);
+    background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
     font-size: tokens.$font-size-body;
   }
-  :is(input, a):focus-visible { outline: 2px solid var(--color-workspace-control-focus); outline-offset: -2px; }
+  :is(input, a):focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 }
 .project-results {
-  margin-top: 8px;
+  margin-top: tokens.$space-8;
   max-height: min(360px, 50dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -63,19 +63,19 @@
 .project-result {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: tokens.$space-4;
   padding: 10px 12px;
   border-radius: tokens.$radius-8;
   color: var(--color-text);
   text-decoration: none;
-  font-size: 14px;
+  font-size: tokens.$font-size-medium;
   overflow-wrap: anywhere;
   &[aria-current='page'] { background: var(--color-surface-subtle); }
   &:is(:hover, :focus-visible) { background: var(--color-surface-hover); }
 }
-.project-number { color: var(--color-workspace-muted); font-size: tokens.$font-size-caption; }
-.project-empty { margin: 0; padding: 16px 12px; font-size: 14px; }
+.project-number { color: var(--color-text-muted); font-size: tokens.$font-size-caption; }
+.project-empty { margin: 0; padding: 16px 12px; font-size: tokens.$font-size-medium; }
 .project-selector:focus-visible {
-  outline: 2px solid var(--color-workspace-control-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }

@@ -14,15 +14,15 @@
 .review-state {
   display: inline-flex;
   align-items: center;
-  gap: tokens.$space-5;
-  font-size: tokens.$font-size-note;
-  color: tokens.$ochre-review-text;
+  gap: tokens.$space-4;
+  font-size: tokens.$font-size-caption;
+  color: tokens.$ink-muted;
 }
 .accepted {
-  color: tokens.$sage-review-text;
+  color: tokens.$ink-muted;
 }
 .rejected {
-  color: tokens.$stone-review-text;
+  color: tokens.$ink-muted;
 }
 .review-actions {
   display: flex;
@@ -32,32 +32,32 @@ button {
   min-height: 36px;
   padding: 7px 10px;
   border-radius: 6px;
-  border: 1px solid tokens.$sage-review-border;
+  border: 1px solid tokens.$divider;
   font: inherit;
-  font-size: tokens.$font-size-note;
+  font-size: tokens.$font-size-caption;
   cursor: pointer;
 }
 .approve {
   color: var(--color-surface);
-  background: tokens.$pine-approve;
-  border-color: tokens.$pine-approve;
+  background: tokens.$success-ink;
+  border-color: tokens.$success-ink;
 }
 .reject {
-  color: var(--color-line-reject-text);
+  color: var(--color-error-text);
   background: var(--color-surface);
-  border-color: tokens.$rose-review-border;
+  border-color: tokens.$divider;
 }
 button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 button:focus-visible {
-  outline: 2px solid var(--color-workspace-control-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .review-help {
   margin: 6px 0 0;
-  color: tokens.$sand-review-text;
+  color: tokens.$ink-muted;
   font-size: 10px;
 }
 @media (pointer: coarse) {

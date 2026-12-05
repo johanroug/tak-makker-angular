@@ -5,13 +5,13 @@ app-new-project-dialog .start-dialog #new-project-form app-speech-input {
     flex: 1;
     display: flex;
     min-height: 120px;
-    border: 1.5px solid tokens.$sage-prompt-border;
+    border: 1.5px solid tokens.$divider;
     border-radius: tokens.$radius-16;
-    background: tokens.$warm-prompt-surface;
+    background: tokens.$white;
   }
   .speech-composer:focus-within {
-    border-color: var(--color-dialog-prompt-focus);
-    box-shadow: 0 0 0 2px tokens.$ochre-prompt-shadow;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px tokens.$focus;
   }
   .speech-toolbar {
     right: 14px;
@@ -21,10 +21,10 @@ app-new-project-dialog .start-dialog #new-project-form app-speech-input {
   .speech-controls button {
     width: 48px;
     height: 48px;
-    background: tokens.$sage-microphone-surface;
+    background: tokens.$page;
   }
   .speech-controls button.recording {
-    background: var(--color-speech-recording);
+    background: var(--color-error-text);
   }
   .speech-controls svg {
     width: 25px;
@@ -33,4 +33,6 @@ app-new-project-dialog .start-dialog #new-project-form app-speech-input {
   .speech-visual {
     padding-left: 0;
   }
+
+  .speech-composer.is-busy textarea { padding-right: 114px; }
 }

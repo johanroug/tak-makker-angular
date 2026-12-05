@@ -1,16 +1,16 @@
 @use '../../../../styles/tokens';
 
 :host { display: block; margin: 1rem 0; }
-.project-customer { padding: 1rem; border: 1px solid tokens.$sage-customer-border; border-radius: .75rem; display: grid; gap: 1rem; background: var(--color-surface); }
+.project-customer { padding: 1rem; border: 1px solid tokens.$divider; border-radius: .75rem; display: grid; gap: 1rem; background: var(--color-surface); }
 .customer-heading,.customer-mode-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .customer-heading { justify-content: space-between; }
-.customer-edit-link,button { padding: .65rem .9rem; border: 1px solid tokens.$sage-customer-control-border; border-radius: .5rem; color: var(--color-navigation-text); font-size: .875rem; font-weight: tokens.$font-weight-label-emphasis; text-decoration: none; background: var(--color-surface); }
-.customer-edit-link { background: var(--color-line-mobile-value-surface); }
+.customer-edit-link,button { padding: .65rem .9rem; border: 1px solid tokens.$control-border; border-radius: .5rem; color: var(--color-text); font-size: .875rem; font-weight: tokens.$font-weight-semibold; text-decoration: none; background: var(--color-surface); }
+.customer-edit-link { background: var(--color-warning-surface); }
 button { cursor: pointer; }
-button[aria-pressed=true] { background: var(--color-navigation-text); border-color: var(--color-navigation-text); color: var(--color-surface); }
-a:focus-visible,button:focus-visible { outline: 2px solid var(--color-line-group-marker); outline-offset: 3px; }
+button[aria-pressed=true] { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
+a:focus-visible,button:focus-visible {  outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .customer-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin: 0; }
-dt { font-size: .8rem; color: tokens.$sage-customer-muted; margin-bottom: .2rem; }
+dt { font-size: .8rem; color: tokens.$ink-muted; margin-bottom: .2rem; }
 dd { margin: 0; font-weight: tokens.$font-weight-semibold; overflow-wrap: anywhere; }
-.customer-draft-note { font-size: .85rem; color: tokens.$sage-customer-muted; margin: 0; }
+.customer-draft-note { font-size: .85rem; color: tokens.$ink-muted; margin: 0; }
 @media(max-width:500px) { .customer-summary { grid-template-columns: 1fr; } .customer-mode-actions button { flex: 1; } }

@@ -4,20 +4,20 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px 16px 40px;
-  color: tokens.$charcoal-admin-text;
+  color: tokens.$ink;
 }
 header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: tokens.$space-18;
-  margin-bottom: tokens.$space-18;
+  gap: tokens.$space-16;
+  margin-bottom: tokens.$space-16;
 }
 .eyebrow {
   font-size: 10px;
   letter-spacing: 2px;
-  color: var(--color-admin-label);
+  color: var(--color-text-muted);
   font-weight: tokens.$font-weight-bold;
 }
 h1 {
@@ -27,14 +27,14 @@ h1 {
 }
 header p,
 .scope {
-  color: var(--color-admin-muted);
-  font-size: tokens.$font-size-small;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
   line-height: 1.7;
 }
 button {
   padding: 12px 20px;
-  border-radius: tokens.$radius-10;
-  background: tokens.$charcoal-action;
+  border-radius: tokens.$radius-12;
+  background: tokens.$navy;
   color: var(--color-surface);
   cursor: pointer;
 }
@@ -49,13 +49,13 @@ button:disabled {
   margin: 24px 0;
 }
 label {
-  font-size: tokens.$font-size-small;
+  font-size: tokens.$font-size-medium;
 }
 select {
   display: block;
   margin-top: tokens.$space-8;
-  border: 1px solid tokens.$sand-filter-border;
-  border-radius: tokens.$radius-10;
+  border: 1px solid tokens.$divider;
+  border-radius: tokens.$radius-12;
   padding: tokens.$space-12;
   background: var(--color-surface);
   max-width: 100%;
@@ -73,14 +73,14 @@ select {
 }
 .stats div {
   padding: 20px;
-  border: 1px solid tokens.$linen-stat-border;
-  border-radius: tokens.$radius-14;
-  background: tokens.$linen-stat-surface;
+  border: 1px solid tokens.$divider;
+  border-radius: tokens.$radius-16;
+  background: tokens.$page;
 }
 .stats span {
   display: block;
-  color: tokens.$sand-stat-text;
-  font-size: tokens.$font-size-note;
+  color: tokens.$ink-muted;
+  font-size: tokens.$font-size-caption;
 }
 .stats strong {
   display: block;
@@ -89,7 +89,7 @@ select {
 }
 .timeline {
   padding: 20px;
-  border: 1px solid tokens.$linen-list-border;
+  border: 1px solid tokens.$divider;
   border-radius: tokens.$radius-16;
   background: var(--color-surface);
 }
@@ -100,7 +100,7 @@ h2 {
 }
 h2 span {
   font-size: tokens.$font-size-caption;
-  color: var(--color-admin-label);
+  color: var(--color-text-muted);
 }
 article {
   display: flex;
@@ -108,7 +108,7 @@ article {
   flex-wrap: wrap;
   gap: tokens.$space-12;
   padding: 20px 0;
-  border-top: 1px solid tokens.$linen-list-divider;
+  border-top: 1px solid tokens.$divider;
 }
 .event-mark {
   display: grid;
@@ -116,12 +116,12 @@ article {
   flex: 0 0 28px;
   height: 28px;
   border-radius: 50%;
-  color: tokens.$leaf-activity-success;
-  background: var(--color-admin-success-surface);
+  color: tokens.$success-ink;
+  background: var(--color-success-surface);
 }
 .failed .event-mark {
-  color: var(--color-activity-error-text);
-  background: tokens.$rose-activity-failure;
+  color: var(--color-error-text);
+  background: tokens.$page;
 }
 .event-content {
   flex: 1;
@@ -129,41 +129,41 @@ article {
   overflow-wrap: anywhere;
 }
 h3 {
-  font-size: tokens.$font-size-message-row;
+  font-size: tokens.$font-size-medium;
   font-weight: tokens.$font-weight-semibold;
 }
 .failure-label {
-  color: var(--color-activity-error-text);
-  font-size: tokens.$font-size-note;
+  color: var(--color-error-text);
+  font-size: tokens.$font-size-caption;
   margin-left: tokens.$space-8;
 }
 article p {
   font-size: tokens.$font-size-caption;
-  margin-top: tokens.$space-5;
+  margin-top: tokens.$space-4;
 }
 article p span {
-  color: tokens.$sand-activity-detail;
+  color: tokens.$ink-muted;
 }
 small {
   display: block;
   font-size: 10px;
-  color: tokens.$taupe-activity-meta;
-  margin-top: tokens.$space-5;
+  color: tokens.$ink-muted;
+  margin-top: tokens.$space-4;
 }
 .event-time {
-  font-size: tokens.$font-size-note;
-  color: var(--color-admin-muted);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
 }
 .empty {
   padding: 30px 0;
-  color: var(--color-admin-muted);
-  font-size: tokens.$font-size-small;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
 }
 .error {
   padding: tokens.$space-16;
   margin-bottom: tokens.$space-16;
-  background: var(--color-admin-error-surface);
-  color: var(--color-activity-error-text);
+  background: var(--color-error-surface);
+  color: var(--color-error-text);
   border-radius: tokens.$radius-12;
 }
 @media (min-width: 701px) {

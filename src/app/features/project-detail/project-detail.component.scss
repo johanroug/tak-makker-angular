@@ -1,4 +1,10 @@
 @use '../../../styles/tokens' as tokens;
+.project-workspace {
+  min-height: 80vh;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
 .suggestion-notice {
   position: fixed;
   top: 20px;
@@ -29,58 +35,62 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: tokens.$space-16;
   margin: 0 0 22px;
   p {
     margin: 0 0 6px;
     font-size: 10px;
-    color: var(--color-project-eyebrow);
+    color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
+  > div:first-child > p { color: var(--color-accent); }
   h1 {
+    color: var(--color-text);
     margin: 0;
     font-size: clamp(23px, 2.2vw, 30px);
-    font-weight: tokens.$font-weight-action-emphasis;
+    font-weight: tokens.$font-weight-bold;
     line-height: 1.25;
     letter-spacing: -0.8px;
   }
 }
+.project-workspace .workspace-heading { margin-bottom: 14px; }
+
 .history-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: tokens.$space-8;
   flex: none;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid var(--color-navigation-text);
+  border: 1px solid var(--color-text);
   border-radius: tokens.$radius-8;
-  background: var(--color-navigation-text);
+  background: var(--color-text);
   color: var(--color-surface);
-  font-size: tokens.$font-size-small;
-  font-weight: tokens.$font-weight-label-emphasis;
+  font-size: tokens.$font-size-medium;
+  font-weight: tokens.$font-weight-semibold;
   cursor: pointer;
-  &:hover { background: var(--color-project-history-hover); }
-  > span { color: var(--color-project-history-highlight); }
+  &:hover { background: var(--color-surface-hover); }
+  > span { color: var(--color-text-muted); }
 }
 .workspace-error {
   margin: 0 0 16px;
-  padding: 12px;
-  border: 1px solid var(--color-project-error-border);
+  padding: tokens.$space-12;
+  border: 1px solid var(--color-border);
   border-radius: tokens.$radius-8;
-  color: var(--color-project-error-text);
-  background: var(--color-project-error-surface);
+  color: var(--color-error-text);
+  background: var(--color-error-surface);
   font-size: tokens.$font-size-caption;
 }
 :is(button, a):focus-visible {
-  outline: 2px solid var(--color-workspace-control-focus);
+  outline: 2px solid var(--color-focus-inverse);
   outline-offset: 3px;
 }
-@media (min-width: 901px) {
+@media (min-width: tokens.$workspace-min) {
   .project-layout {
     grid-template-columns: clamp(280px, 23vw, 340px) minmax(0, 1fr);
-    gap: 24px;
+    gap: tokens.$space-24;
   }
   app-project-sidebar {
     position: sticky;
@@ -91,47 +101,47 @@
 }
 @media (max-width: 600px) {
   .project-shell {
-    padding: 12px;
+    padding: tokens.$space-12;
   }
   .workspace-heading {
     align-items: start;
     flex-wrap: wrap;
-    margin-bottom: 16px;
+    margin-bottom: tokens.$space-16;
   }
   .history-button {
     min-height: 44px;
     width: 100%;
   }
 }
-.heading-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
-.project-details-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-project-action-border); border-radius: 9px; background: var(--color-project-action-surface); color: var(--color-navigation-text); font-weight: tokens.$font-weight-semibold; cursor: pointer; }
-.project-details-button:hover { background: var(--color-project-action-hover); }
-.project-details-button:focus-visible { outline: 2px solid var(--color-workspace-control-focus-warm); outline-offset: 3px; }
+.heading-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: tokens.$space-8; }
+.project-details-button { display: inline-flex; align-items: center; justify-content: center; gap: tokens.$space-8; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: tokens.$radius-8; background: var(--color-background); color: var(--color-text); font-weight: tokens.$font-weight-semibold; cursor: pointer; }
+.project-details-button:hover { background: var(--color-surface-hover); }
+.project-details-button:focus-visible { outline: 2px solid var(--color-focus-inverse); outline-offset: 3px; }
 @media (max-width: 600px) {
   .heading-actions { width: 100%; }
   .heading-actions .history-button { width: auto; flex: 1; }
 }
-@media (max-width: 900px) {
+@media (max-width: tokens.$workspace-max) {
   .project-shell { padding: 12px 14px calc(88px + env(safe-area-inset-bottom, 0px)); }
-  .project-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .project-layout { grid-template-columns: minmax(0, 1fr); gap: tokens.$space-8; }
   .project-layout[data-mobile-section='chat'] { row-gap: 0; }
   .project-main { grid-row: 1; }
-  .workspace-heading { flex-wrap: nowrap; align-items: center; margin-bottom: 12px; }
+  .workspace-heading { flex-wrap: nowrap; align-items: center; margin-bottom: tokens.$space-12; }
   .workspace-heading > div:first-child { min-width: 0; }
   .workspace-heading .heading-actions { width: auto; flex: none; }
   .heading-actions > :is(.project-details-button, .history-button),
   .workspace-heading .desktop-heading { display: none; }
   .workspace-heading .mobile-heading { display: block; }
-  .workspace-heading .heading-actions { gap: 5px; }
+  .workspace-heading .heading-actions { gap: tokens.$space-4; }
   .mobile-progress {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: tokens.$space-4;
     padding: 6px 9px;
-    border-radius: 999px;
-    background: var(--color-progress-surface);
-    color: var(--color-navigation-text);
-    font-size: tokens.$font-size-small;
+    border-radius: tokens.$radius-pill;
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+    font-size: tokens.$font-size-medium;
     white-space: nowrap;
     app-workspace-icon { width: 16px; height: 16px; }
   }
@@ -143,8 +153,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--color-navigation-border);
-    background: var(--color-navigation-background);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
     button {
       display: grid;
       justify-items: center;
@@ -155,13 +165,13 @@
       border: 0;
       border-radius: var(--radius-panel);
       background: transparent;
-      color: var(--color-navigation-text);
+      color: var(--color-text);
       font: inherit;
       font-size: tokens.$font-size-caption;
-      font-weight: tokens.$font-weight-label-emphasis;
+      font-weight: tokens.$font-weight-semibold;
       cursor: pointer;
     }
-    button[aria-pressed='true'] { background: var(--color-navigation-active); color: var(--color-navigation-active-text); }
+    button[aria-pressed='true'] { background: var(--color-text); color: var(--color-surface); }
   }
   .project-workspace:has(:is(input, textarea):focus) .mobile-workspace-nav {
     visibility: hidden;

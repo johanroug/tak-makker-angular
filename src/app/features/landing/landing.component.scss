@@ -100,7 +100,7 @@ h1 {
   flex: none;
   width: clamp(25px, 1.9vw, 34px);
   height: clamp(25px, 1.9vw, 34px);
-  padding-left: 2px;
+  padding-left: tokens.$space-4;
   border: 2px solid currentColor;
   border-radius: 50%;
 
@@ -110,8 +110,8 @@ h1 {
   }
 }
 .access-note {
-  font-size: 11px;
-  color: var(--color-public-text-green-15);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
   margin: 24px 0 0;
 }
 .product-control-note { margin: 16px 0 0; font-size: tokens.$font-size-caption; line-height: 1.5; color: inherit; }
@@ -139,7 +139,7 @@ h1 {
   height: 550px;
   top: -30px;
   left: -100px;
-  background: radial-gradient(ellipse, var(--color-public-hero-warm-alpha-2) 0%, var(--color-public-hero-warm-alpha) 45%, transparent 72%);
+  background: radial-gradient(ellipse, var(--color-overlay-medium) 0%, var(--color-overlay-medium) 45%, transparent 72%);
 }
 .hero-blueprint {
   position: absolute;
@@ -158,7 +158,7 @@ h1 {
   bottom: -9px;
   right: 0;
   z-index: 1;
-  color: var(--color-public-text-green-16);
+  color: var(--color-text-muted);
   font-size: 8px;
 }
 .value-strip {
@@ -168,7 +168,7 @@ h1 {
   justify-content: center;
   gap: 48px;
   padding: tokens.$space-24 40px 30px;
-  border-bottom: 1px solid var(--color-public-border-red-2);
+  border-bottom: 1px solid var(--color-border);
   p {
     display: flex;
     align-items: center;
@@ -178,7 +178,7 @@ h1 {
   }
   p + p {
     padding-left: 40px;
-    border-left: 1px solid var(--color-public-border-red-3);
+    border-left: 1px solid var(--color-border);
   }
   span {
     font-size: 24px;
@@ -229,21 +229,21 @@ h1 {
 
   li {
     display: flex;
-    gap: tokens.$space-10;
+    gap: tokens.$space-8;
     align-items: baseline;
   }
 
   li::before {
     content: '✓' / '';
     color: var(--color-accent);
-    font-weight: tokens.$font-weight-action-emphasis;
+    font-weight: tokens.$font-weight-bold;
   }
 }
 
 .proof-paper {
   padding: clamp(16px, 3vw, 32px);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: tokens.$radius-16;
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 
@@ -251,7 +251,7 @@ h1 {
     margin: 18px 0 4px;
     font-size: clamp(22px, 2.4vw, 32px);
     line-height: 1.15;
-    font-weight: tokens.$font-weight-action-emphasis;
+    font-weight: tokens.$font-weight-bold;
   }
 
   p {
@@ -268,18 +268,18 @@ h1 {
     display: flex;
     justify-content: space-between;
     gap: tokens.$space-8 tokens.$space-16;
-    padding-block: 9px;
+    padding-block: tokens.$space-8;
     border-bottom: 1px solid var(--color-border);
   }
 
   dd {
     margin: 0;
     text-align: right;
-    font-weight: tokens.$font-weight-label-emphasis;
+    font-weight: tokens.$font-weight-semibold;
   }
 
   dl > .proof-total {
-    margin-top: 12px;
+    margin-top: tokens.$space-12;
     padding: tokens.$space-12;
     border: 0;
     border-radius: tokens.$radius-8;
@@ -291,7 +291,7 @@ h1 {
 
 h2 {
   font-size: clamp(32px, 3.3vw, 46px);
-  font-weight: tokens.$font-weight-action-emphasis;
+  font-weight: tokens.$font-weight-bold;
   line-height: 1.05;
   letter-spacing: -1.8px;
   margin: 0 0 30px;
@@ -317,7 +317,7 @@ h2 {
   }
   button > span:last-child {
     display: block;
-    font-size: 11px;
+    font-size: tokens.$font-size-caption;
     line-height: 1.8;
     color: var(--color-text-muted);
   }
@@ -326,7 +326,7 @@ h2 {
   margin: 0 0 32px;
   a { display: block; border-radius: tokens.$radius-12; overflow: hidden; }
   img { display: block; width: 100%; height: auto; }
-  figcaption { margin: 12px 0 0; color: var(--color-public-text-green-7); font-size: tokens.$font-size-small; line-height: tokens.$line-height-copy; }
+  figcaption { margin: 12px 0 0; color: var(--color-text-muted); font-size: tokens.$font-size-medium; line-height: tokens.$line-height-copy; }
 }
 .step-screenshot {
   display: block;
@@ -334,28 +334,28 @@ h2 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: var(--color-public-surface-neutral);
-  border: 1px solid var(--color-public-border-green-3);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
   border-radius: tokens.$radius-8;
-  margin-bottom: 18px;
+  margin-bottom: tokens.$space-16;
 }
 .hero-product-screenshot {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--color-public-border-green-3);
-  box-shadow: var(--shadow-public-panel-4);
+  border-radius: tokens.$radius-12;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 .demo-screenshot {
   display: block;
-  border: 1px solid var(--color-public-border-green-3);
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-12;
   overflow: hidden;
   img { display: block; width: 100%; height: auto; }
 }
 .step-number {
-  color: var(--color-public-text-warm-2);
+  color: var(--color-text-muted);
   font-size: 18px;
   display: flex;
   align-items: center;
@@ -364,7 +364,7 @@ h2 {
   i {
     height: 1px;
     width: 50px;
-    background: var(--color-public-surface-teal);
+    background: var(--color-surface-subtle);
   }
 }
 .demo-poster {
@@ -374,7 +374,7 @@ h2 {
   height: 245px;
   padding: 30px tokens.$space-24;
   border: 0;
-  border-radius: 10px;
+  border-radius: tokens.$radius-12;
   background: url('/marketing/craft-still-life.jpg') center / cover;
   cursor: pointer;
   text-align: left;
@@ -399,7 +399,7 @@ h2 {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: var(--color-public-surface-green-alpha);
+  background: var(--color-overlay-medium);
   color: var(--color-surface);
   font-size: 20px;
   box-shadow: var(--shadow-public-panel-5);
@@ -408,10 +408,10 @@ h2 {
   position: absolute;
   bottom: 13px;
   left: 16px;
-  color: var(--color-public-text-green-17);
-  background: var(--color-public-surface-red-alpha);
+  color: var(--color-text);
+  background: var(--color-on-primary-overlay-strong);
   border-radius: 4px;
-  padding: 6px tokens.$space-10;
+  padding: 6px tokens.$space-8;
   font:
     10px 'Marketing Inter',
     Arial,
@@ -444,7 +444,7 @@ h2 {
   justify-content: space-between;
   gap: 20px;
   .eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: tokens.$space-8;
   }
   h2 {
     font-size: 28px;
@@ -459,17 +459,17 @@ h2 {
   button {
     min-height: 44px;
     padding: tokens.$space-8 tokens.$space-12;
-    border: 1px solid var(--color-public-action-border-green-2);
-    border-radius: 7px;
+    border: 1px solid var(--color-border);
+    border-radius: tokens.$radius-8;
     background: var(--color-surface);
-    color: var(--color-public-action-text-green-2);
+    color: var(--color-text-muted);
     font: inherit;
-    font-size: 11px;
+    font-size: tokens.$font-size-caption;
     cursor: pointer;
   }
   button.active {
-    background: var(--color-public-action-surface-green);
-    border-color: var(--color-public-action-border-green-3);
+    background: var(--color-surface-subtle);
+    border-color: var(--color-border);
   }
 }
 .demo-explanation,
@@ -477,7 +477,7 @@ h2 {
   font-size: tokens.$font-size-caption;
   line-height: 1.8;
   margin: 12px 0 20px;
-  color: var(--color-public-text-green-18);
+  color: var(--color-text-muted);
 }
 @media (max-width: 1000px) {
   .hero {
@@ -591,10 +591,37 @@ h2 {
   .steps {
     gap: tokens.$space-12;
     strong {
-      font-size: 11px;
+      font-size: tokens.$font-size-caption;
     }
     button > span:last-child {
       font-size: 10px;
     }
   }
+}
+
+.marketing-page.marketing-page {
+  .walkthrough {
+    background: var(--color-background);
+
+    .step-icon { background: var(--color-background); }
+  }
+
+  .trade-showcase {
+    background: var(--color-surface);
+
+    .trade-focus-example { background: var(--color-background); }
+  }
+
+  app-marketing-customers {
+    display: block;
+    background: var(--color-accent-subtle);
+
+  }
+
+  .hero { background-color: var(--color-primary); }
+  .hero::before { background: var(--gradient-home-hero); }
+  .hero h1 em, .hero .hero-benefits li::before { color: var(--color-on-primary-accent); }
+  .steps button { background: var(--color-surface); border-color: var(--color-border); }
+  .steps button:is(:hover, :focus-visible) { background: var(--color-input-surface); border-color: var(--color-border-control); }
+  .step-number { background: var(--color-accent); }
 }

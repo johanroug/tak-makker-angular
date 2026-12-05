@@ -6,29 +6,29 @@
   .offer-footer
   .draft-readiness {
   padding: 0;
-  border: 1px solid var(--color-offer-checklist-border);
+  border: 1px solid var(--color-border-control);
   border-radius: tokens.$radius-12;
-  background: var(--color-speech-warning-surface);
-  color: var(--color-offer-checklist-text);
-  font-size: tokens.$font-size-small;
+  background: var(--color-warning-surface);
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
   line-height: 1.5;
   summary {
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) 16px;
     align-items: center;
-    gap: tokens.$space-9;
+    gap: tokens.$space-8;
     min-height: 48px;
     padding: 12px 14px;
-    font-weight: tokens.$font-weight-label-emphasis;
+    font-weight: tokens.$font-weight-semibold;
     list-style: none;
     cursor: pointer;
     &::-webkit-details-marker {
       display: none;
     }
     &:focus-visible {
-      outline: 2px solid var(--color-media-control-focus);
+      outline: 2px solid var(--color-focus);
       outline-offset: 2px;
-      border-radius: tokens.$radius-10;
+      border-radius: tokens.$radius-12;
     }
   }
   :is(.readiness-icon, .readiness-chevron) {
@@ -54,7 +54,7 @@
     padding: 0;
   }
   li + li {
-    border-top: 1px solid var(--color-offer-checklist-divider);
+    border-top: 1px solid var(--color-overlay-medium);
   }
   li > button {
     display: flex;
@@ -69,18 +69,18 @@
     border-radius: 6px;
     background: transparent;
     box-shadow: none;
-    color: var(--color-speech-warning-text);
+    color: var(--color-warning-text);
     font: inherit;
     font-weight: 550;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
     &:hover {
-      background: var(--color-workspace-subtle);
-      color: var(--color-workspace-text);
+      background: var(--color-surface-subtle);
+      color: var(--color-text);
     }
     &:focus-visible {
-      outline: 2px solid var(--color-media-control-focus);
+      outline: 2px solid var(--color-focus);
       outline-offset: 1px;
     }
   }
@@ -88,8 +88,8 @@
     padding: 8px 10px;
   }
   &.is-ready {
-    border-color: var(--color-offer-ready-border);
-    background: var(--color-offer-ready-surface);
-    color: var(--color-offer-ready-text);
+    border-color: var(--color-border);
+    background: var(--color-success-surface);
+    color: var(--color-success-text);
   }
 }

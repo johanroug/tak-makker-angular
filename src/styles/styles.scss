@@ -1,14 +1,12 @@
 @use '../route-motion';
 @use 'themes/default';
-@use '../workspace-theme';
+@use '../app/shared/components/offer-preview/draft-lines';
 @use '../public-pages';
 @use '../reference-design';
 @use '../marketing-showcases';
 @use '../app/shared/components/offer-preview/draft-lines-mobile';
-@use '../mobile-page-spacing';
 @use '../app/shared/components/offer-preview/draft-line-actions';
 @use '../app/shared/components/offer-preview/offer-readiness';
 @use 'components/dialogs';
 @use '../app/shared/components/new-project-dialog/project-composer';
 @use '../workspace-design';
-@use '../public-palette';

@@ -11,20 +11,24 @@
   max-width: 420px;
   min-width: 0;
   margin: auto;
-  color: var(--color-public-ink);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 .login-header {
   margin-bottom: 28px;
   h1 {
     margin: 0 0 10px;
     font-size: 30px;
-    font-weight: var(--type-action-emphasis-weight);
+    font-weight: var(--type-heading-weight);
     letter-spacing: -1px;
     line-height: 1.2;
   }
   p {
     margin: 0;
-    color: var(--color-auth-description);
+    color: var(--color-text-muted);
     font-size: var(--type-caption-size);
     line-height: 1.7;
   }
@@ -44,26 +48,26 @@
     padding: 11px var(--space-panel-gap);
     box-sizing: border-box;
     background: var(--color-input-surface);
-    color: var(--color-auth-input-text);
-    border: 1px solid var(--color-auth-input-border);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-control);
     border-radius: 6px;
     font: inherit;
     font-size: var(--type-small-size);
-    box-shadow: var(--shadow-public-panel-6);
+    box-shadow: var(--shadow-card);
     &::placeholder {
-      color: var(--color-auth-input-placeholder);
+      color: var(--color-text-muted);
     }
     &:focus-visible {
-      outline: 2px solid var(--color-auth-input-focus);
+      outline: 2px solid var(--color-focus);
       outline-offset: 1px;
-      border-color: var(--color-auth-input-focus-border);
+      border-color: var(--color-accent);
     }
   }
   small {
     margin-top: -9px;
     font-size: 10px;
-    font-weight: 400;
-    color: var(--color-auth-help-text);
+    font-weight: tokens.$font-weight-regular;
+    color: var(--color-text-muted);
     line-height: 1.7;
   }
   button[type='submit'] {
@@ -71,13 +75,13 @@
     padding: var(--space-panel-gap) 18px;
     border: 0;
     border-radius: var(--radius-panel);
-    color: var(--color-surface);
-    background: var(--gradient-public-action-surface-2);
+    color: var(--color-on-workspace-action);
+    background: var(--color-workspace-action);
     font: inherit;
-    font-size: 14px;
-    font-weight: var(--type-action-emphasis-weight);
+    font-size: tokens.$font-size-medium;
+    font-weight: var(--type-heading-weight);
     cursor: pointer;
-    margin-top: 3px;
+    margin-top: tokens.$space-4;
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -87,8 +91,8 @@
 .forgot-password {
   justify-self: end;
   margin-top: -8px;
-  font-size: 11px;
-  color: var(--color-auth-recovery-link);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
   &:hover {
     text-decoration: underline;
   }
@@ -102,8 +106,8 @@
     flex-shrink: 0;
     border: 1px solid var(--color-border);
     border-radius: 6px;
-    background: var(--color-workspace-subtle);
-    color: var(--color-public-action-text-green-3);
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
     padding: var(--space-compact) 14px;
     font: inherit;
     cursor: pointer;
@@ -113,12 +117,12 @@
 .auth-switch {
   margin: 26px 0 0;
   text-align: center;
-  font-size: 11px;
-  color: var(--color-auth-description);
+  font-size: tokens.$font-size-caption;
+  color: var(--color-text-muted);
   a {
-    color: var(--color-auth-switch-link);
+    color: var(--color-text);
     font-weight: var(--type-label-weight);
-    margin-left: 5px;
+    margin-left: tokens.$space-4;
     &:hover {
       text-decoration: underline;
     }
@@ -129,7 +133,7 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 7px;
-  color: var(--color-auth-help-text);
+  color: var(--color-text-muted);
   font-size: 9px;
   margin: 16px 0 0;
   line-height: 1.8;
@@ -140,16 +144,16 @@
   ul { margin: 4px 0 0; padding-left: 20px; }
   margin: 0;
   padding: var(--space-panel-gap);
-  border: 1px solid var(--color-auth-feedback-border);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: var(--type-caption-size);
   line-height: 1.7;
-  color: var(--color-auth-error-text);
-  background: var(--color-auth-error-surface);
+  color: var(--color-error-text);
+  background: var(--color-error-surface);
 }
 .login-notice {
-  color: var(--color-auth-notice-text);
-  background: var(--color-workspace-subtle);
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
   border-color: var(--color-border);
 }
 .login-card > .login-notice,
@@ -168,5 +172,5 @@
     font-size: 28px;
   }
 }
-:host .legal-notice { font-size: 14px; line-height: 1.65; margin-top: 24px; }
+:host .legal-notice { font-size: tokens.$font-size-medium; line-height: 1.65; margin-top: tokens.$space-24; }
 :host .legal-notice a { text-decoration: underline; text-underline-offset: 3px; }

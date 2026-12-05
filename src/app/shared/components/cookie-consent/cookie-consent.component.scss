@@ -13,11 +13,11 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px 28px;
-  border: 1px solid var(--color-public-border-green-7);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   background: var(--color-surface);
-  color: var(--color-public-ink);
-  box-shadow: var(--shadow-public-panel-7);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
   font: 400 .9375rem / 1.55 'Marketing Inter', Arial, sans-serif;
 }
 
@@ -28,12 +28,12 @@ a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 button {
   min-height: 44px;
   padding: var(--space-compact) 14px;
-  border: 1px solid var(--color-public-action-border-green);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-control);
   background: var(--color-surface-subtle);
-  color: var(--color-public-action-text-green-3);
+  color: var(--color-text);
   font: inherit;
-  font-weight: var(--type-label-emphasis-weight);
+  font-weight: var(--type-label-weight);
   cursor: pointer;
 }
 button:hover { background: var(--color-surface-subtle); }

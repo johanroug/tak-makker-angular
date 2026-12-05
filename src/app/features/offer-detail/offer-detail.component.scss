@@ -4,7 +4,7 @@
   max-width: calc(var(--workspace-width) + 2 * var(--space-workspace-gutter));
   margin: 0 auto;
   padding: clamp(24px, 4vw, 44px) var(--space-workspace-gutter) 40px;
-  color: var(--color-workspace-text);
+  color: var(--color-text);
 }
 .offer-page-inner {
   min-width: 0;
@@ -17,18 +17,18 @@
   margin-bottom: tokens.$space-24;
   > span {
     font-size: 9px;
-    color: var(--color-offer-detail-breadcrumb);
+    color: var(--color-text-muted);
     letter-spacing: 0.12em;
   }
 }
 .back-button {
   min-height: 40px;
   padding: 8px 0;
-  color: var(--color-offer-detail-muted);
-  font-size: tokens.$font-size-small;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
   cursor: pointer;
   &:hover {
-    color: var(--color-navigation-text);
+    color: var(--color-text);
   }
 }
 .page-heading {
@@ -45,13 +45,13 @@
     margin: 10px 0;
     font-size: clamp(28px, 3.5vw, 38px);
     line-height: 1.2;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--type-tracking-heading-tight);
     font-weight: tokens.$font-weight-bold;
     overflow-wrap: anywhere;
   }
   p {
-    color: var(--color-offer-detail-muted);
-    font-size: tokens.$font-size-small;
+    color: var(--color-text-muted);
+    font-size: tokens.$font-size-medium;
     line-height: 1.8;
     span {
       margin: 0 6px;
@@ -62,10 +62,10 @@
 .summary-eyebrow {
   font-size: 10px;
   font-weight: tokens.$font-weight-bold;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--type-tracking-uppercase);
 }
-.eyebrow { color: var(--color-workspace-accent); }
-.summary-eyebrow { color: var(--color-workspace-surface); }
+.eyebrow { color: var(--color-accent); }
+.summary-eyebrow { color: var(--color-surface); }
 
 .offer-status {
   display: inline-flex;
@@ -73,11 +73,11 @@
   gap: 7px;
   flex-shrink: 0;
   padding: tokens.$space-8 tokens.$space-12;
-  border: 1px solid var(--color-offer-status-border);
+  border: 1px solid var(--color-border);
   border-radius: tokens.$radius-pill;
-  background: var(--color-offer-status-finalized-surface);
-  color: var(--color-offer-status-finalized-text);
-  font-size: tokens.$font-size-note;
+  background: var(--color-success-surface);
+  color: var(--color-success-text);
+  font-size: tokens.$font-size-caption;
   font-weight: tokens.$font-weight-semibold;
   &::before {
     content: '';
@@ -87,19 +87,19 @@
     background: currentColor;
   }
   &[data-status='sent'] {
-    background: var(--color-offer-status-sent-surface);
-    color: var(--color-offer-status-sent-text);
-    border-color: var(--color-offer-status-sent-border);
+    background: var(--color-info-surface);
+    color: var(--color-info-text);
+    border-color: var(--color-border);
   }
   &[data-status='accepted'] {
-    background: var(--color-offer-status-accepted-surface);
-    color: var(--color-offer-status-accepted-text);
-    border-color: var(--color-offer-status-accepted-border);
+    background: var(--color-success-surface);
+    color: var(--color-success-text);
+    border-color: var(--color-border);
   }
   &[data-status='rejected'] {
-    background: var(--color-offer-status-rejected-surface);
-    color: var(--color-offer-status-rejected-text);
-    border-color: var(--color-offer-status-rejected-border);
+    background: var(--color-error-surface);
+    color: var(--color-error-text);
+    border-color: var(--color-border);
   }
 }
 .offer-layout {
@@ -109,15 +109,15 @@
 }
 .offer-summary {
   display: grid;
-  gap: tokens.$space-18;
+  gap: tokens.$space-16;
   min-width: 0;
 }
 .summary-card {
   padding: tokens.$space-24;
-  border: 1px solid var(--color-metric-background);
+  border: 1px solid var(--color-header-background);
   border-radius: var(--radius-workspace-panel);
-  background: var(--color-metric-background);
-  color: var(--color-metric-text);
+  background: var(--color-header-background);
+  color: var(--color-surface);
 }
 .summary-total {
   margin: 18px 0 4px;
@@ -132,18 +132,18 @@
     font-weight: 500;
   }
 }
-.tax-label { font-size: tokens.$font-size-note; }
+.tax-label { font-size: tokens.$font-size-caption; }
 .summary-breakdown {
   margin: 24px 0;
   padding-top: 20px;
-  border-top: 1px solid var(--color-offer-summary-divider);
+  border-top: 1px solid var(--color-on-primary-overlay-strong);
   > div {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: tokens.$space-8;
     margin: 10px 0;
-    font-size: tokens.$font-size-note;
+    font-size: tokens.$font-size-caption;
   }
   strong {
     font-weight: tokens.$font-weight-semibold;
@@ -158,18 +158,18 @@
   min-height: 48px;
   padding: tokens.$space-12 tokens.$space-16;
   border-color: var(--color-accent);
-  border-radius: tokens.$radius-7;
-  background: var(--color-workspace-surface);
-  color: var(--color-workspace-text);
-  font-size: tokens.$font-size-small;
+  border-radius: tokens.$radius-8;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: tokens.$font-size-medium;
   font-weight: tokens.$font-weight-semibold;
   cursor: pointer;
   > span {
     font-size: 20px;
   }
   &:hover:not(:disabled) {
-    background: var(--color-workspace-subtle);
-    color: var(--color-workspace-surface);
+    background: var(--color-surface-subtle);
+    color: var(--color-surface);
   }
   &:disabled {
     opacity: 0.6;
@@ -183,22 +183,22 @@
 }
 .status-controls {
   padding: 22px;
-  border: 1px solid var(--color-workspace-border);
-  border-radius: tokens.$radius-14;
-  background: var(--color-workspace-surface);
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-16;
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
   label {
     display: block;
     margin-bottom: 14px;
-    font-size: tokens.$font-size-small;
+    font-size: tokens.$font-size-medium;
     font-weight: tokens.$font-weight-semibold;
   }
   select {
     width: 100%;
     min-height: 44px;
-    padding: tokens.$space-10 tokens.$space-12;
+    padding: tokens.$space-8 tokens.$space-12;
     border: 1px solid var(--color-border-control);
-    border-radius: tokens.$radius-9;
+    border-radius: tokens.$radius-8;
     background: var(--color-input-surface);
     color: var(--color-text);
     font: inherit;
@@ -206,32 +206,32 @@
   }
   p {
     margin: 12px 0 0;
-    color: var(--color-offer-detail-muted);
-    font-size: tokens.$font-size-note;
+    color: var(--color-text-muted);
+    font-size: tokens.$font-size-caption;
     line-height: 1.8;
   }
 }
 .saved-note {
   display: flex;
   align-items: flex-start;
-  gap: tokens.$space-10;
+  gap: tokens.$space-8;
   padding: 0 8px;
-  color: var(--color-offer-detail-muted);
+  color: var(--color-text-muted);
   > span {
-    color: var(--color-line-group-marker);
+    color: var(--color-accent);
   }
   p {
-    font-size: tokens.$font-size-note;
+    font-size: tokens.$font-size-caption;
     line-height: 1.8;
   }
 }
 .offer-error {
   margin-top: tokens.$space-12;
   padding: tokens.$space-16;
-  border: 1px solid var(--color-offer-detail-error-border);
-  border-radius: tokens.$radius-10;
-  background: var(--color-offer-detail-error-surface);
-  color: var(--color-offer-detail-error-text);
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-12;
+  background: var(--color-error-surface);
+  color: var(--color-error-text);
   font-size: tokens.$font-size-caption;
   button {
     margin: 10px 12px 0 0;
@@ -268,7 +268,7 @@
   border: 1px solid var(--color-document-rule);
   border-radius: tokens.$radius-12;
   overflow-wrap: anywhere;
-  font-size: tokens.$font-size-small;
+  font-size: tokens.$font-size-medium;
   line-height: tokens.$line-height-compact;
 
   p { margin: 0; white-space: pre-wrap; }
@@ -310,7 +310,7 @@
   align-items: center;
   gap: tokens.$space-8;
   color: var(--color-document-heading);
-  font-size: tokens.$font-size-note;
+  font-size: tokens.$font-size-caption;
   font-weight: tokens.$font-weight-bold;
 
   &::before {
@@ -349,7 +349,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: tokens.$space-12;
-  font-size: tokens.$font-size-note;
+  font-size: tokens.$font-size-caption;
   color: var(--color-document-muted);
 }
 
@@ -362,7 +362,7 @@
   display: none;
   margin: 0 0 6px;
   color: var(--color-document-muted);
-  font-size: tokens.$font-size-note;
+  font-size: tokens.$font-size-caption;
 }
 
 @container (width < 440px) {
@@ -377,7 +377,7 @@
   border-collapse: collapse;
 
   th, td {
-    padding: tokens.$space-6 tokens.$space-8;
+    padding: tokens.$space-8 tokens.$space-8;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--color-document-rule);
@@ -386,7 +386,7 @@
   thead th {
     background: var(--color-document-tint);
     color: var(--color-document-heading);
-    font-size: tokens.$font-size-note;
+    font-size: tokens.$font-size-caption;
     white-space: nowrap;
   }
 
@@ -422,7 +422,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: tokens.$space-10;
+  gap: tokens.$space-8;
   text-align: left;
 
   > :last-child {
@@ -442,7 +442,7 @@
   strong { color: var(--color-document-heading); font-size: clamp(20px, 3vw, 31px); }
 }
 
-.document-terms p { margin-bottom: tokens.$space-10; }
+.document-terms p { margin-bottom: tokens.$space-8; }
 
 .document-footer {
   display: flex;

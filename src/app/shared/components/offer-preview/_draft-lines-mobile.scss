@@ -8,7 +8,7 @@ app-offer-preview .material-edit-fields {
   display: contents;
 }
 
-@media (max-width: 900px) {
+@media (max-width: tokens.$workspace-max) {
   .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft .materials-column {
     .draft-row {
       display: grid;
@@ -40,12 +40,12 @@ app-offer-preview .material-edit-fields {
       border: 0;
       border-radius: tokens.$radius-8;
       background: transparent;
-      color: var(--color-line-reject-text);
+      color: var(--color-error-text);
       font: inherit;
       font-size: tokens.$font-size-caption;
       cursor: pointer;
       &:hover:not(:disabled) {
-        background: var(--color-line-reject-hover);
+        background: var(--color-error-surface);
       }
       &:disabled {
         opacity: 0.45;
@@ -83,15 +83,15 @@ app-offer-preview .material-edit-fields {
         color: inherit;
         font: inherit;
         font-size: tokens.$font-size-body;
-        font-weight: tokens.$font-weight-label-emphasis;
+        font-weight: tokens.$font-weight-semibold;
         line-height: 1.4;
         field-sizing: content;
         resize: none;
         overflow-wrap: break-word;
         word-break: normal;
         &:focus {
-          border-color: var(--color-line-edit-border);
-          outline: 2px solid var(--color-media-control-focus);
+          border-color: var(--color-border-control);
+          outline: 2px solid var(--color-focus);
           outline-offset: 1px;
         }
       }
@@ -108,7 +108,7 @@ app-offer-preview .material-edit-fields {
         display: grid;
         grid-area: 2 / 1 / auto / -1;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 80px), 1fr));
-        gap: tokens.$space-10;
+        gap: tokens.$space-8;
         min-width: 0;
         container: material-fields / inline-size;
       }
@@ -121,7 +121,7 @@ app-offer-preview .material-edit-fields {
         display: grid;
         align-items: start;
         align-content: start;
-        gap: tokens.$space-6;
+        gap: tokens.$space-8;
         grid-area: auto;
         min-width: 0;
         width: auto;
@@ -132,7 +132,7 @@ app-offer-preview .material-edit-fields {
           order: initial;
           margin: 0;
           font-size: tokens.$font-size-caption;
-          font-weight: tokens.$font-weight-label-emphasis;
+          font-weight: tokens.$font-weight-semibold;
           line-height: 1.4;
           text-align: left;
           white-space: nowrap;
@@ -158,7 +158,7 @@ app-offer-preview .material-edit-fields {
         padding: 0;
         box-shadow: none;
         background: transparent;
-        font-size: tokens.$font-size-note;
+        font-size: tokens.$font-size-caption;
         white-space: normal;
       }
       .draft-line-total {
@@ -173,13 +173,13 @@ app-offer-preview .material-edit-fields {
         min-height: 40px;
         margin: 0;
         padding: 10px 0 0;
-        border-top: 1px solid var(--color-line-total-divider);
+        border-top: 1px solid var(--color-border);
         border-radius: 0;
         background: transparent;
         .field-caption {
           display: block;
           margin: 0;
-          font-size: tokens.$font-size-small;
+          font-size: tokens.$font-size-medium;
           font-weight: 500;
           white-space: nowrap;
         }
@@ -189,7 +189,7 @@ app-offer-preview .material-edit-fields {
         .mobile-price {
           margin-left: auto;
           font-size: 18px;
-          font-weight: tokens.$font-weight-action-emphasis;
+          font-weight: tokens.$font-weight-bold;
           white-space: nowrap;
         }
       }
@@ -208,7 +208,7 @@ app-offer-preview .work-edit-fields {
   display: contents;
 }
 
-@media (max-width: 900px) {
+@media (max-width: tokens.$workspace-max) {
   .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft .tasks-column {
     .draft-trade-group {
       margin-top: tokens.$space-12;
@@ -253,12 +253,12 @@ app-offer-preview .work-edit-fields {
       border: 0;
       border-radius: tokens.$radius-8;
       background: transparent;
-      color: var(--color-line-reject-text);
+      color: var(--color-error-text);
       font: inherit;
       font-size: tokens.$font-size-caption;
       cursor: pointer;
       &:hover:not(:disabled) {
-        background: var(--color-line-reject-hover);
+        background: var(--color-error-surface);
       }
       &:disabled {
         opacity: 0.45;
@@ -299,15 +299,15 @@ app-offer-preview .work-edit-fields {
         color: inherit;
         font: inherit;
         font-size: tokens.$font-size-body;
-        font-weight: tokens.$font-weight-label-emphasis;
+        font-weight: tokens.$font-weight-semibold;
         line-height: 1.4;
         field-sizing: content;
         resize: none;
         overflow-wrap: break-word;
         word-break: normal;
         &:focus {
-          border-color: var(--color-line-edit-border);
-          outline: 2px solid var(--color-media-control-focus);
+          border-color: var(--color-border-control);
+          outline: 2px solid var(--color-focus);
           outline-offset: 1px;
         }
       }
@@ -318,7 +318,7 @@ app-offer-preview .work-edit-fields {
         display: grid;
         align-items: start;
         align-content: start;
-        gap: tokens.$space-6;
+        gap: tokens.$space-8;
         position: static;
         grid-area: auto;
         min-width: 0;
@@ -333,7 +333,7 @@ app-offer-preview .work-edit-fields {
           order: initial;
           margin: 0;
           font-size: tokens.$font-size-caption;
-          font-weight: tokens.$font-weight-label-emphasis;
+          font-weight: tokens.$font-weight-semibold;
           line-height: 18px;
           min-height: 18px;
           text-align: left;
@@ -363,15 +363,15 @@ app-offer-preview .work-edit-fields {
         font: inherit;
         font-size: tokens.$font-size-body;
         text-align: left;
-        border: 1px solid tokens.$red-tone-23;
-        border-radius: tokens.$radius-9;
-        background: tokens.$neutral-tone-8;
+        border: 1px solid tokens.$divider;
+        border-radius: tokens.$radius-8;
+        background: tokens.$white;
         color: inherit;
       }
       .mobile-work-rate > button {
         display: inline-flex;
         align-items: center;
-        gap: tokens.$space-5;
+        gap: tokens.$space-4;
         width: fit-content;
         height: 48px;
         min-height: 48px;
@@ -383,7 +383,7 @@ app-offer-preview .work-edit-fields {
         color: inherit;
         font: inherit;
         font-size: tokens.$font-size-body;
-        font-weight: tokens.$font-weight-label-emphasis;
+        font-weight: tokens.$font-weight-semibold;
         text-align: left;
         cursor: pointer;
         app-workspace-icon {
@@ -393,7 +393,7 @@ app-offer-preview .work-edit-fields {
           opacity: 0.65;
         }
         &:focus-visible {
-          outline: 2px solid var(--color-media-control-focus);
+          outline: 2px solid var(--color-focus);
           outline-offset: 3px;
         }
         &:disabled {
@@ -408,7 +408,7 @@ app-offer-preview .work-edit-fields {
         padding: 0;
         box-shadow: none;
         background: transparent;
-        font-size: tokens.$font-size-note;
+        font-size: tokens.$font-size-caption;
         white-space: normal;
       }
       .draft-line-total {
@@ -418,7 +418,7 @@ app-offer-preview .work-edit-fields {
         align-items: flex-end;
         justify-content: flex-start;
         align-self: start;
-        gap: tokens.$space-6;
+        gap: tokens.$space-8;
         min-width: 0;
         width: 100%;
         min-height: 40px;
@@ -432,7 +432,7 @@ app-offer-preview .work-edit-fields {
           margin: 0;
           padding: 0;
           font-size: tokens.$font-size-caption;
-          font-weight: tokens.$font-weight-label-emphasis;
+          font-weight: tokens.$font-weight-semibold;
           line-height: 18px;
           min-height: 18px;
           white-space: nowrap;
@@ -448,7 +448,7 @@ app-offer-preview .work-edit-fields {
           margin: 0 0 0 auto;
           line-height: normal;
           font-size: 18px;
-          font-weight: tokens.$font-weight-action-emphasis;
+          font-weight: tokens.$font-weight-bold;
           white-space: nowrap;
         }
       }

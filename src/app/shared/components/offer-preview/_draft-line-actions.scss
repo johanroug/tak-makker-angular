@@ -14,9 +14,9 @@
     place-items: center;
     width: 26px;
     height: 26px;
-    border: 2px solid var(--color-line-check-border);
+    border: 2px solid var(--color-border-control);
     border-radius: 6px;
-    background: tokens.$neutral-tone-9;
+    background: tokens.$white;
     color: var(--color-surface);
     svg {
       display: block;
@@ -29,26 +29,26 @@
     border: 0;
     background: transparent;
     > span {
-      border-color: var(--color-line-accepted-surface);
-      background: var(--color-line-accepted-surface);
+      border-color: var(--color-success-text);
+      background: var(--color-success-text);
       svg {
         visibility: visible;
       }
     }
   }
   &:hover:not(:disabled) > span {
-    border-color: var(--color-line-accepted-surface);
+    border-color: var(--color-success-text);
   }
   &:focus-visible {
-    outline: 2px solid var(--color-media-control-focus);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: tokens.$workspace-min) {
   .project-workspace app-offer-preview .offer-preview.compact-draft.board-draft {
     .draft-row {
-      padding-right: 12px;
+      padding-right: tokens.$space-12;
     }
     .draft-row:has(:is(.mobile-work-reject, .mobile-material-reject)) {
       padding-right: 58px;
@@ -66,12 +66,12 @@
       border: 0;
       border-radius: tokens.$radius-8;
       background: transparent;
-      color: var(--color-line-reject-text);
+      color: var(--color-error-text);
       font: inherit;
       font-size: tokens.$font-size-caption;
       cursor: pointer;
       &:hover:not(:disabled) {
-        background: var(--color-line-reject-hover);
+        background: var(--color-error-surface);
       }
       &:disabled {
         opacity: 0.45;

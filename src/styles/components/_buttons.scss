@@ -1,6 +1,6 @@
 @mixin compact-primary {
-  background: var(--color-button-primary);
-  border-color: var(--color-button-primary);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   font-size: var(--type-action-compact-size);
   box-shadow: none;
 }

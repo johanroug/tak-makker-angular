@@ -1,12 +1,5 @@
 @use 'colors';
 
-$shadow-surface: 0 4px 16px colors.$navy-shadow-light;
-$shadow-menu: 0 8px 24px colors.$navy-shadow-medium;
-$shadow-brand: 0 5px 14px colors.$brown-shadow-light, 0 1px 3px colors.$brown-shadow-faint;
-$shadow-surface-subtle: 0 4px 16px colors.$pine-shadow-faint;
-$shadow-dialog: 0 28px 90px colors.$forest-modal-shadow;
-$shadow-preview-card: 0 12px 40px colors.$umber-preview-shadow;
-$shadow-save-bar: 0 8px 40px colors.$umber-save-shadow;
-$shadow-customer-panel: 0 4px 18px colors.$pine-customer-shadow, 0 1px 3px colors.$pine-customer-shadow-low;
-$shadow-loading-card: 0 8px 35px colors.$umber-loading-shadow;
-$shadow-loading-emblem: 0 0 24px colors.$amber-loading-glow;
+$shadow-surface: 0 4px 16px colors.$overlay-low;
+$shadow-menu: 0 8px 24px colors.$overlay-medium;
+$shadow-dialog: 0 28px 90px colors.$shadow-deep;

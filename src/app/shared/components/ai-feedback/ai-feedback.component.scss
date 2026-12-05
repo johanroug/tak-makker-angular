@@ -9,15 +9,15 @@
   .feedback {
     margin: 0;
     padding: 18px 44px 16px 18px;
-    border-color: var(--color-ai-notice-border);
-    background: var(--color-ai-notice-surface);
-    color: var(--color-navigation-text);
-    box-shadow: var(--shadow-ai-notice);
+    border-color: var(--color-border);
+    background: var(--color-info-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
   }
   .eyebrow, small { display: none; }
   .result-title { margin: 0; }
   .result-actions { margin: 10px 0 0; }
-  .result-actions button { border-color: var(--color-ai-notice-border); color: var(--color-ai-notice-action); }
+  .result-actions button { border-color: var(--color-border); color: var(--color-text-muted); }
   .result-actions .conversation-link {
     border-color: transparent;
     padding-left: 0;
@@ -29,22 +29,22 @@
   position: relative;
   margin-bottom: tokens.$space-16;
   padding: tokens.$space-16;
-  border: 1px solid var(--color-ai-result-border);
+  border: 1px solid var(--color-border);
   border-radius: tokens.$radius-12;
-  background: linear-gradient(125deg, var(--color-ai-result-surface), var(--color-surface));
-  color: var(--color-ai-result-text);
+  background: linear-gradient(125deg, var(--color-background), var(--color-surface));
+  color: var(--color-text);
 }
 .working {
   display: flex;
   align-items: center;
   gap: 14px;
-  border-color: var(--color-ai-working-border);
-  background: linear-gradient(125deg, var(--color-ai-working-surface), var(--color-surface));
-  color: var(--color-ai-working-text);
+  border-color: var(--color-border);
+  background: linear-gradient(125deg, var(--color-warning-surface), var(--color-surface));
+  color: var(--color-warning-text);
 }
 .eyebrow {
   display: block;
-  padding-right: 18px;
+  padding-right: tokens.$space-16;
   font-size: 9px;
   font-weight: tokens.$font-weight-bold;
   letter-spacing: 1.1px;
@@ -52,7 +52,7 @@
 .changing-text,
 .result-title {
   margin: 6px 0;
-  font-size: tokens.$font-size-message-row;
+  font-size: tokens.$font-size-medium;
   line-height: 1.4;
   font-weight: tokens.$font-weight-semibold;
 }
@@ -63,8 +63,8 @@
 }
 small {
   display: block;
-  color: var(--color-ai-status-muted);
-  font-size: tokens.$font-size-note;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-caption;
   line-height: 1.5;
 }
 .spark {
@@ -73,14 +73,14 @@ small {
   position: relative;
   flex: 0 0 36px;
   height: 36px;
-  color: var(--color-ai-spark);
+  color: var(--color-accent);
   font-size: 22px;
   &::after {
     content: '';
     position: absolute;
     inset: -3px;
-    border: 2px solid var(--color-ai-orbit-track);
-    border-top-color: var(--color-ai-orbit-indicator);
+    border: 2px solid var(--color-on-primary-accent);
+    border-top-color: var(--color-accent);
     border-radius: 50%;
     animation: orbit 1.3s linear infinite;
   }
@@ -92,10 +92,10 @@ small {
   margin: 12px 0;
   button {
     padding: 7px 10px;
-    border: 1px solid var(--color-ai-result-border);
-    border-radius: tokens.$radius-7;
+    border: 1px solid var(--color-border);
+    border-radius: tokens.$radius-8;
     background: var(--color-surface);
-    font-size: tokens.$font-size-note;
+    font-size: tokens.$font-size-caption;
     font-weight: tokens.$font-weight-semibold;
     cursor: pointer;
   }
@@ -117,12 +117,12 @@ small {
   border-radius: 6px;
   background: transparent;
   font-size: 20px;
-  color: var(--color-ai-status-muted);
+  color: var(--color-text-muted);
   cursor: pointer;
   &:hover { background: var(--color-surface-subtle); color: var(--color-text); }
 }
 button:focus-visible {
-  outline: 2px solid var(--color-ai-result-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .sr-only {
@@ -144,12 +144,12 @@ button:focus-visible {
 }
 .scope-warnings {
   margin: 8px 0 0;
-  color: var(--color-ai-scope-text);
-  font-size: tokens.$font-size-small;
-  line-height: 1.6;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
+  line-height: tokens.$line-height-copy;
   p { margin: 0; }
-  p + p { margin-top: 8px; }
-  a { color: var(--color-ai-notice-action); font-weight: tokens.$font-weight-semibold; text-decoration: underline; text-underline-offset: 3px; }
-  a:hover { color: var(--color-navigation-text); text-decoration-thickness: 2px; }
-  a:focus-visible { @include focus.ring(2px, var(--color-ai-scope-focus)); }
+  p + p { margin-top: tokens.$space-8; }
+  a { color: var(--color-text-muted); font-weight: tokens.$font-weight-semibold; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--color-text); text-decoration-thickness: 2px; }
+  a:focus-visible { @include focus.ring(2px, var(--color-accent)); }
 }

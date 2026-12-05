@@ -1,4 +1,4 @@
-@mixin ring($offset, $color: var(--color-public-focus-warm)) {
+@mixin ring($offset, $color: var(--color-focus)) {
   outline: 2px solid $color;
   outline-offset: $offset;
 }

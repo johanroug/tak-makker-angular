@@ -13,9 +13,12 @@ main {
   position: relative;
   overflow: hidden;
   min-height: 410px;
+  border-radius: 0 0 tokens.$radius-16 tokens.$radius-16;
   padding: 32px 56px 48px;
   margin-bottom: 40px;
 }
+.trade-hero .eyebrow { font-size: var(--type-small-size); }
+
 .trade-copy {
   position: relative;
   z-index: 1;
@@ -23,9 +26,9 @@ main {
 }
 .breadcrumb {
   display: flex;
-  gap: var(--space-control-gap);
+  gap: var(--space-compact);
   margin-bottom: 28px;
-  color: var(--color-public-text-green-25);
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 h1 {
@@ -40,10 +43,10 @@ h1 {
 }
 .intro {
   max-width: 460px;
-  font-size: 14px;
+  font-size: tokens.$font-size-medium;
   line-height: 1.85;
   margin: 0 0 24px;
-  color: var(--color-public-text-green-26);
+  color: var(--color-text-muted);
 }
 .trade-photo {
   position: absolute;
@@ -53,6 +56,7 @@ h1 {
   object-fit: cover;
   object-position: right center;
   opacity: 0.85;
+  mix-blend-mode: luminosity;
   mask-image: var(--gradient-public-mask-2);
 }
 .trade-blueprint {
@@ -69,7 +73,7 @@ h1 {
 .example-note {
   margin: 12px 0 0;
   text-align: center;
-  color: var(--color-public-text-green-27);
+  color: var(--color-text-muted);
   font-size: 9px;
 }
 .faq {
@@ -77,7 +81,7 @@ h1 {
   margin: auto;
   h2 {
     font-size: 25px;
-    font-weight: var(--type-action-emphasis-weight);
+    font-weight: var(--type-heading-weight);
     letter-spacing: -0.8px;
     margin: 0 0 12px;
   }
@@ -87,19 +91,19 @@ h1 {
   padding: 20px 56px 48px;
   h2 {
     font-size: 34px;
-    font-weight: var(--type-action-emphasis-weight);
+    font-weight: var(--type-heading-weight);
     letter-spacing: -1.2px;
     line-height: 1.1;
     margin: 0 0 20px;
   }
   .advice-intro {
     font-size: var(--type-small-size);
-    color: var(--color-public-text-green-28);
+    color: var(--color-text-muted);
     line-height: 1.9;
-    margin-bottom: 24px;
+    margin-bottom: tokens.$space-24;
   }
   details {
-    border-bottom: 1px solid var(--color-public-border-teal-2);
+    border-bottom: 1px solid var(--color-border);
     padding: 15px 0;
     font-size: var(--type-small-size);
     summary {
@@ -109,7 +113,7 @@ h1 {
     p,
     ol {
       line-height: 1.9;
-      color: var(--color-public-text-green-28);
+      color: var(--color-text-muted);
       font-size: var(--type-caption-size);
     }
     ol {
@@ -176,8 +180,9 @@ h1 {
 .trade-image-stage {
   position: relative;
   isolation: isolate;
+  box-shadow: var(--shadow-card);
   padding: clamp(10px, 2vw, 24px);
-  border-radius: 22px;
+  border-radius: tokens.$radius-16;
   background: var(--color-surface-subtle);
   &::before {
     content: '';
@@ -199,7 +204,7 @@ h1 {
   box-shadow: var(--shadow-card);
 }
 .trade-image-frame .trade-screenshot { border-radius: 6px; }
-.trade-example .example-note { margin-top: 24px; }
+.trade-example .example-note { margin-top: tokens.$space-24; }
 @media (max-width: 600px) {
   .trade-image-stage { border-radius: var(--radius-workspace-panel); }
   .trade-image-frame { border-radius: var(--radius-control); }

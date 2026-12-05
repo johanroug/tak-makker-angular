@@ -6,24 +6,24 @@
 .loading-label {
   display: flex;
   align-items: center;
-  gap: tokens.$space-10;
+  gap: tokens.$space-8;
   padding: 8px 0 20px;
-  color: var(--color-loading-text);
-  font-size: tokens.$font-size-small;
+  color: var(--color-text-muted);
+  font-size: tokens.$font-size-medium;
 }
 .loading-label small {
   display: block;
   margin-bottom: 4px;
   font-size: 9px;
-  letter-spacing: 0.14em;
-  color: tokens.$warm-tone-30;
+  letter-spacing: var(--type-tracking-uppercase);
+  color: tokens.$ink-muted;
   font-weight: tokens.$font-weight-bold;
 }
 .loading-label p {
   margin: 0;
-  font-size: tokens.$font-size-message-row;
+  font-size: tokens.$font-size-medium;
   font-weight: tokens.$font-weight-semibold;
-  color: tokens.$umber-loading-title;
+  color: tokens.$ink-muted;
 }
 .loading-emblem {
   display: grid;
@@ -31,15 +31,15 @@
   width: 40px;
   height: 40px;
   border-radius: 13px;
-  background: linear-gradient(135deg, tokens.$amber-loading-emblem, tokens.$red-tone-13);
-  color: tokens.$ochre-loading-icon;
+  background: linear-gradient(135deg, tokens.$page, tokens.$white);
+  color: tokens.$ink-muted;
   font-size: 24px;
   animation: emblem-breathe 1.8s ease-in-out infinite;
 }
 @keyframes emblem-breathe {
   50% {
     transform: rotate(12deg) scale(1.08);
-    box-shadow: tokens.$shadow-loading-emblem;
+    box-shadow: 0 0 24px tokens.$overlay-medium;
   }
 }
 .skeleton-layout {
@@ -49,16 +49,16 @@
 .skeleton-card {
   min-width: 0;
   padding: tokens.$space-24;
-  border: 1px solid tokens.$linen-loading-border;
-  border-radius: tokens.$radius-14;
+  border: 1px solid tokens.$divider;
+  border-radius: tokens.$radius-16;
   background: var(--color-surface);
-  box-shadow: tokens.$shadow-loading-card;
+  box-shadow: tokens.$shadow-menu;
 }
 .skeleton {
   height: 12px;
   margin: 14px 0;
   border-radius: 6px;
-  background: linear-gradient(100deg, var(--color-skeleton-base) 25%, var(--color-skeleton-highlight) 45%, var(--color-skeleton-base) 65%);
+  background: linear-gradient(100deg, var(--color-surface-subtle) 25%, var(--color-surface) 45%, var(--color-surface-subtle) 65%);
   background-size: 250% 100%;
   animation: skeleton-sweep 1.8s ease-in-out infinite;
 }
@@ -75,7 +75,7 @@
 }
 .skeleton-divider {
   height: 1px;
-  background: var(--color-skeleton-divider);
+  background: var(--color-border);
   margin: 28px 0;
 }
 .skeleton-row {
@@ -90,15 +90,15 @@
 .skeleton-tile {
   padding: tokens.$space-12;
   margin-top: tokens.$space-16;
-  border: 1px solid var(--color-skeleton-base);
-  border-radius: tokens.$radius-10;
+  border: 1px solid var(--color-surface-subtle);
+  border-radius: tokens.$radius-12;
 }
 @keyframes skeleton-sweep {
   to {
     background-position: -150% 0;
   }
 }
-@media (min-width: 901px) {
+@media (min-width: tokens.$workspace-min) {
   .skeleton-layout.project {
     grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
   }
